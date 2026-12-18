@@ -1,0 +1,963 @@
+{
+  "directed": true,
+  "edge_convention": "dependent -> dependency",
+  "edges": [
+    {
+      "count": 1,
+      "evidence": "proof:Expr.getUsedConstants",
+      "key": "proof_uses:argument:proof:Expr.getUsedConstants",
+      "origin": "lean_env",
+      "source": "decl:polyiso-synthetic:OAI.ErdosDistinctDistances.degree_physicalSeparator",
+      "target": "decl:external:Eq.mpr",
+      "target_role": "logic_infra",
+      "type": "proof_uses",
+      "usage_kind": "argument"
+    },
+    {
+      "count": 1,
+      "evidence": "proof:Expr.getUsedConstants",
+      "key": "proof_uses:argument:proof:Expr.getUsedConstants",
+      "origin": "lean_env",
+      "source": "decl:polyiso-synthetic:OAI.ErdosDistinctDistances.degree_physicalSeparator",
+      "target": "decl:polyiso-synthetic:OAI.ErdosDistinctDistances.degree_separatorFactor",
+      "target_role": "lemma",
+      "type": "proof_uses",
+      "usage_kind": "argument"
+    },
+    {
+      "count": 1,
+      "evidence": "type:Expr.getUsedConstants",
+      "key": "type_uses:type_level:type:Expr.getUsedConstants",
+      "origin": "lean_env",
+      "source": "decl:polyiso-synthetic:OAI.ErdosDistinctDistances.degree_physicalSeparator",
+      "target": "decl:polyiso-synthetic:OAI.ErdosDistinctDistances.physicalSeparator",
+      "target_role": "definition",
+      "type": "type_uses",
+      "usage_kind": "type_level"
+    },
+    {
+      "count": 1,
+      "evidence": "proof:Expr.getUsedConstants",
+      "key": "proof_uses:argument:proof:Expr.getUsedConstants",
+      "origin": "lean_env",
+      "source": "decl:polyiso-synthetic:OAI.ErdosDistinctDistances.degree_separatorFactor",
+      "target": "decl:polyiso-synthetic:OAI.ErdosDistinctDistances.degree_squaredDistancePolynomial",
+      "target_role": "lemma",
+      "type": "proof_uses",
+      "usage_kind": "argument"
+    },
+    {
+      "count": 1,
+      "evidence": "type:Expr.getUsedConstants",
+      "key": "type_uses:type_level:type:Expr.getUsedConstants",
+      "origin": "lean_env",
+      "source": "decl:polyiso-synthetic:OAI.ErdosDistinctDistances.degree_separatorFactor",
+      "target": "decl:polyiso-synthetic:OAI.ErdosDistinctDistances.separatorFactor",
+      "target_role": "definition",
+      "type": "type_uses",
+      "usage_kind": "type_level"
+    },
+    {
+      "count": 1,
+      "evidence": "type:Expr.getUsedConstants",
+      "key": "type_uses:type_level:type:Expr.getUsedConstants",
+      "origin": "lean_env",
+      "source": "decl:polyiso-synthetic:OAI.ErdosDistinctDistances.degree_squaredDistancePolynomial",
+      "target": "decl:polyiso-synthetic:OAI.ErdosDistinctDistances.squaredDistancePolynomial",
+      "target_role": "definition",
+      "type": "type_uses",
+      "usage_kind": "type_level"
+    },
+    {
+      "count": 1,
+      "evidence": "proof:Expr.getUsedConstants",
+      "key": "proof_uses:argument:proof:Expr.getUsedConstants",
+      "origin": "lean_env",
+      "source": "decl:polyiso-synthetic:OAI.ErdosDistinctDistances.distance_pos",
+      "target": "decl:external:dist_pos",
+      "target_role": "lemma",
+      "type": "proof_uses",
+      "usage_kind": "argument"
+    },
+    {
+      "count": 1,
+      "evidence": "type:Expr.getUsedConstants",
+      "key": "type_uses:type_level:type:Expr.getUsedConstants",
+      "origin": "lean_env",
+      "source": "decl:polyiso-synthetic:OAI.ErdosDistinctDistances.distance_pos",
+      "target": "decl:polyiso-synthetic:OAI.ErdosDistinctDistances.distances",
+      "target_role": "definition",
+      "type": "type_uses",
+      "usage_kind": "type_level"
+    },
+    {
+      "count": 1,
+      "evidence": "body:Expr.getUsedConstants",
+      "key": "body_uses:argument:body:Expr.getUsedConstants",
+      "origin": "lean_env",
+      "source": "decl:polyiso-synthetic:OAI.ErdosDistinctDistances.distances",
+      "target": "decl:external:Finset.card",
+      "target_role": "definition",
+      "type": "body_uses",
+      "usage_kind": "argument"
+    },
+    {
+      "count": 1,
+      "evidence": "proof:Expr.getUsedConstants",
+      "key": "proof_uses:argument:proof:Expr.getUsedConstants",
+      "origin": "lean_env",
+      "source": "decl:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound",
+      "target": "decl:external:LinearIndependent.fintype_card_le_finrank",
+      "target_role": "lemma",
+      "type": "proof_uses",
+      "usage_kind": "argument"
+    },
+    {
+      "count": 1,
+      "evidence": "proof:Expr.getUsedConstants",
+      "key": "proof_uses:argument:proof:Expr.getUsedConstants",
+      "origin": "lean_env",
+      "source": "decl:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound",
+      "target": "decl:external:MvPolynomial.restrictTotalDegree_le_restrictDegree",
+      "target_role": "lemma",
+      "type": "proof_uses",
+      "usage_kind": "argument"
+    },
+    {
+      "count": 1,
+      "evidence": "proof:Expr.getUsedConstants",
+      "key": "proof_uses:argument:proof:Expr.getUsedConstants",
+      "origin": "lean_env",
+      "source": "decl:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound",
+      "target": "decl:polyiso-synthetic:OAI.ErdosDistinctDistances.degree_physicalSeparator",
+      "target_role": "lemma",
+      "type": "proof_uses",
+      "usage_kind": "argument"
+    },
+    {
+      "count": 1,
+      "evidence": "type:Expr.getUsedConstants",
+      "key": "type_uses:type_level:type:Expr.getUsedConstants",
+      "origin": "lean_env",
+      "source": "decl:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound",
+      "target": "decl:polyiso-synthetic:OAI.ErdosDistinctDistances.distances",
+      "target_role": "definition",
+      "type": "type_uses",
+      "usage_kind": "type_level"
+    },
+    {
+      "count": 1,
+      "evidence": "proof:Expr.getUsedConstants",
+      "key": "proof_uses:argument:proof:Expr.getUsedConstants",
+      "origin": "lean_env",
+      "source": "decl:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound",
+      "target": "decl:polyiso-synthetic:OAI.ErdosDistinctDistances.finrank_restrictDegree",
+      "target_role": "lemma",
+      "type": "proof_uses",
+      "usage_kind": "argument"
+    },
+    {
+      "count": 1,
+      "evidence": "proof:Expr.getUsedConstants",
+      "key": "proof_uses:argument:proof:Expr.getUsedConstants",
+      "origin": "lean_env",
+      "source": "decl:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound",
+      "target": "decl:polyiso-synthetic:OAI.ErdosDistinctDistances.linearIndependent_physicalSeparator",
+      "target_role": "lemma",
+      "type": "proof_uses",
+      "usage_kind": "argument"
+    },
+    {
+      "count": 1,
+      "evidence": "proof:Expr.getUsedConstants",
+      "key": "proof_uses:argument:proof:Expr.getUsedConstants",
+      "origin": "lean_env",
+      "source": "decl:polyiso-synthetic:OAI.ErdosDistinctDistances.eval_physicalSeparator_ne",
+      "target": "decl:polyiso-synthetic:OAI.ErdosDistinctDistances.mem_distances",
+      "target_role": "lemma",
+      "type": "proof_uses",
+      "usage_kind": "argument"
+    },
+    {
+      "count": 1,
+      "evidence": "type:Expr.getUsedConstants",
+      "key": "type_uses:type_level:type:Expr.getUsedConstants",
+      "origin": "lean_env",
+      "source": "decl:polyiso-synthetic:OAI.ErdosDistinctDistances.eval_physicalSeparator_ne",
+      "target": "decl:polyiso-synthetic:OAI.ErdosDistinctDistances.physicalSeparator",
+      "target_role": "definition",
+      "type": "type_uses",
+      "usage_kind": "type_level"
+    },
+    {
+      "count": 1,
+      "evidence": "proof:Expr.getUsedConstants",
+      "key": "proof_uses:argument:proof:Expr.getUsedConstants",
+      "origin": "lean_env",
+      "source": "decl:polyiso-synthetic:OAI.ErdosDistinctDistances.eval_physicalSeparator_self",
+      "target": "decl:polyiso-synthetic:OAI.ErdosDistinctDistances.distance_pos",
+      "target_role": "lemma",
+      "type": "proof_uses",
+      "usage_kind": "argument"
+    },
+    {
+      "count": 1,
+      "evidence": "type:Expr.getUsedConstants",
+      "key": "type_uses:type_level:type:Expr.getUsedConstants",
+      "origin": "lean_env",
+      "source": "decl:polyiso-synthetic:OAI.ErdosDistinctDistances.eval_physicalSeparator_self",
+      "target": "decl:polyiso-synthetic:OAI.ErdosDistinctDistances.physicalSeparator",
+      "target_role": "definition",
+      "type": "type_uses",
+      "usage_kind": "type_level"
+    },
+    {
+      "count": 1,
+      "evidence": "type:Expr.getUsedConstants",
+      "key": "type_uses:type_level:type:Expr.getUsedConstants",
+      "origin": "lean_env",
+      "source": "decl:polyiso-synthetic:OAI.ErdosDistinctDistances.finrank_restrictDegree",
+      "target": "decl:external:MvPolynomial.restrictDegree",
+      "target_role": "definition",
+      "type": "type_uses",
+      "usage_kind": "type_level"
+    },
+    {
+      "count": 1,
+      "evidence": "proof:Expr.getUsedConstants",
+      "key": "proof_uses:argument:proof:Expr.getUsedConstants",
+      "origin": "lean_env",
+      "source": "decl:polyiso-synthetic:OAI.ErdosDistinctDistances.linearIndependent_physicalSeparator",
+      "target": "decl:polyiso-synthetic:OAI.ErdosDistinctDistances.eval_physicalSeparator_ne",
+      "target_role": "lemma",
+      "type": "proof_uses",
+      "usage_kind": "argument"
+    },
+    {
+      "count": 1,
+      "evidence": "proof:Expr.getUsedConstants",
+      "key": "proof_uses:argument:proof:Expr.getUsedConstants",
+      "origin": "lean_env",
+      "source": "decl:polyiso-synthetic:OAI.ErdosDistinctDistances.linearIndependent_physicalSeparator",
+      "target": "decl:polyiso-synthetic:OAI.ErdosDistinctDistances.eval_physicalSeparator_self",
+      "target_role": "lemma",
+      "type": "proof_uses",
+      "usage_kind": "argument"
+    },
+    {
+      "count": 1,
+      "evidence": "type:Expr.getUsedConstants",
+      "key": "type_uses:type_level:type:Expr.getUsedConstants",
+      "origin": "lean_env",
+      "source": "decl:polyiso-synthetic:OAI.ErdosDistinctDistances.mem_distances",
+      "target": "decl:polyiso-synthetic:OAI.ErdosDistinctDistances.distances",
+      "target_role": "definition",
+      "type": "type_uses",
+      "usage_kind": "type_level"
+    },
+    {
+      "count": 1,
+      "evidence": "body:Expr.getUsedConstants",
+      "key": "body_uses:argument:body:Expr.getUsedConstants",
+      "origin": "lean_env",
+      "source": "decl:polyiso-synthetic:OAI.ErdosDistinctDistances.physicalSeparator",
+      "target": "decl:external:Finset.prod",
+      "target_role": "definition",
+      "type": "body_uses",
+      "usage_kind": "argument"
+    },
+    {
+      "count": 1,
+      "evidence": "body:Expr.getUsedConstants",
+      "key": "body_uses:argument:body:Expr.getUsedConstants",
+      "origin": "lean_env",
+      "source": "decl:polyiso-synthetic:OAI.ErdosDistinctDistances.physicalSeparator",
+      "target": "decl:polyiso-synthetic:OAI.ErdosDistinctDistances.distances",
+      "target_role": "definition",
+      "type": "body_uses",
+      "usage_kind": "argument"
+    },
+    {
+      "count": 1,
+      "evidence": "body:Expr.getUsedConstants",
+      "key": "body_uses:argument:body:Expr.getUsedConstants",
+      "origin": "lean_env",
+      "source": "decl:polyiso-synthetic:OAI.ErdosDistinctDistances.physicalSeparator",
+      "target": "decl:polyiso-synthetic:OAI.ErdosDistinctDistances.separatorFactor",
+      "target_role": "definition",
+      "type": "body_uses",
+      "usage_kind": "argument"
+    },
+    {
+      "count": 1,
+      "evidence": "body:Expr.getUsedConstants",
+      "key": "body_uses:argument:body:Expr.getUsedConstants",
+      "origin": "lean_env",
+      "source": "decl:polyiso-synthetic:OAI.ErdosDistinctDistances.separatorFactor",
+      "target": "decl:polyiso-synthetic:OAI.ErdosDistinctDistances.squaredDistancePolynomial",
+      "target_role": "definition",
+      "type": "body_uses",
+      "usage_kind": "argument"
+    },
+    {
+      "count": 1,
+      "evidence": "body:Expr.getUsedConstants",
+      "key": "body_uses:argument:body:Expr.getUsedConstants",
+      "origin": "lean_env",
+      "source": "decl:polyiso-synthetic:OAI.ErdosDistinctDistances.squaredDistancePolynomial",
+      "target": "decl:external:HMul.hMul",
+      "target_role": "notation_infra",
+      "type": "body_uses",
+      "usage_kind": "argument"
+    }
+  ],
+  "nodes": [
+    {
+      "docstring": null,
+      "id": "decl:external:Eq.mpr",
+      "is_auto_generated": false,
+      "is_class": false,
+      "is_instance": false,
+      "is_projection": false,
+      "kind": "def",
+      "module": "Init.Core",
+      "name": "Eq.mpr",
+      "name_range": null,
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "",
+      "synthetic": true,
+      "target_role": "logic_infra",
+      "type_expr_id": "",
+      "type_pretty": ""
+    },
+    {
+      "docstring": null,
+      "id": "decl:external:Finset.card",
+      "is_auto_generated": false,
+      "is_class": false,
+      "is_instance": false,
+      "is_projection": false,
+      "kind": "def",
+      "module": "Mathlib.Data.Finset.Card",
+      "name": "Finset.card",
+      "name_range": null,
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "Finset α → ℕ",
+      "synthetic": true,
+      "target_role": "definition",
+      "type_expr_id": "",
+      "type_pretty": "Finset α → ℕ"
+    },
+    {
+      "docstring": null,
+      "id": "decl:external:Finset.prod",
+      "is_auto_generated": false,
+      "is_class": false,
+      "is_instance": false,
+      "is_projection": false,
+      "kind": "def",
+      "module": "Mathlib.Algebra.BigOperators.Group.Finset.Defs",
+      "name": "Finset.prod",
+      "name_range": null,
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "Finset α → (α → β) → β",
+      "synthetic": true,
+      "target_role": "definition",
+      "type_expr_id": "",
+      "type_pretty": "Finset α → (α → β) → β"
+    },
+    {
+      "docstring": null,
+      "id": "decl:external:HMul.hMul",
+      "is_auto_generated": false,
+      "is_class": false,
+      "is_instance": false,
+      "is_projection": false,
+      "kind": "def",
+      "module": "Init.Prelude",
+      "name": "HMul.hMul",
+      "name_range": null,
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "",
+      "synthetic": true,
+      "target_role": "notation_infra",
+      "type_expr_id": "",
+      "type_pretty": ""
+    },
+    {
+      "docstring": null,
+      "id": "decl:external:LinearIndependent.fintype_card_le_finrank",
+      "is_auto_generated": false,
+      "is_class": false,
+      "is_instance": false,
+      "is_projection": false,
+      "kind": "theorem",
+      "module": "Mathlib.LinearAlgebra.Dimension.Finite",
+      "name": "LinearIndependent.fintype_card_le_finrank",
+      "name_range": null,
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "LinearIndependent R b → Fintype.card ι ≤ finrank R M",
+      "synthetic": true,
+      "target_role": "lemma",
+      "type_expr_id": "",
+      "type_pretty": "LinearIndependent R b → Fintype.card ι ≤ finrank R M"
+    },
+    {
+      "docstring": null,
+      "id": "decl:external:MvPolynomial.restrictDegree",
+      "is_auto_generated": false,
+      "is_class": false,
+      "is_instance": false,
+      "is_projection": false,
+      "kind": "def",
+      "module": "Mathlib.RingTheory.MvPolynomial.Basic",
+      "name": "MvPolynomial.restrictDegree",
+      "name_range": null,
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "(σ R : Type) → ℕ → Submodule R (MvPolynomial σ R)",
+      "synthetic": true,
+      "target_role": "definition",
+      "type_expr_id": "",
+      "type_pretty": "(σ R : Type) → ℕ → Submodule R (MvPolynomial σ R)"
+    },
+    {
+      "docstring": null,
+      "id": "decl:external:MvPolynomial.restrictTotalDegree_le_restrictDegree",
+      "is_auto_generated": false,
+      "is_class": false,
+      "is_instance": false,
+      "is_projection": false,
+      "kind": "theorem",
+      "module": "Mathlib.RingTheory.MvPolynomial.Basic",
+      "name": "MvPolynomial.restrictTotalDegree_le_restrictDegree",
+      "name_range": null,
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "restrictTotalDegree σ R m ≤ restrictDegree σ R m",
+      "synthetic": true,
+      "target_role": "lemma",
+      "type_expr_id": "",
+      "type_pretty": "restrictTotalDegree σ R m ≤ restrictDegree σ R m"
+    },
+    {
+      "docstring": null,
+      "id": "decl:external:dist_pos",
+      "is_auto_generated": false,
+      "is_class": false,
+      "is_instance": false,
+      "is_projection": false,
+      "kind": "theorem",
+      "module": "Mathlib.Topology.MetricSpace.Pseudo.Defs",
+      "name": "dist_pos",
+      "name_range": null,
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "0 < dist x y ↔ x ≠ y",
+      "synthetic": true,
+      "target_role": "lemma",
+      "type_expr_id": "",
+      "type_pretty": "0 < dist x y ↔ x ≠ y"
+    },
+    {
+      "automation_summary": {},
+      "aux_claims": [],
+      "docstring": null,
+      "folded_into": null,
+      "id": "decl:polyiso-synthetic:OAI.ErdosDistinctDistances.degree_physicalSeparator",
+      "is_auto_generated": false,
+      "is_class": false,
+      "is_instance": false,
+      "is_projection": false,
+      "kind": "theorem",
+      "module": "PolynomialIsolation",
+      "name": "OAI.ErdosDistinctDistances.degree_physicalSeparator",
+      "name_range": null,
+      "origin": "lean_env",
+      "pretty": "(physicalSeparator P p).totalDegree ≤ 2 * (distances P).card",
+      "project": true,
+      "range": {
+        "end": {
+          "column": 0,
+          "line": 105
+        },
+        "start": {
+          "column": 0,
+          "line": 100
+        }
+      },
+      "range_origin": "lean",
+      "statement_pretty": "(physicalSeparator P p).totalDegree ≤ 2 * (distances P).card",
+      "synthetic": false,
+      "target_role": "lemma",
+      "type_expr_id": "",
+      "type_pretty": "(physicalSeparator P p).totalDegree ≤ 2 * (distances P).card"
+    },
+    {
+      "automation_summary": {},
+      "aux_claims": [],
+      "docstring": null,
+      "folded_into": null,
+      "id": "decl:polyiso-synthetic:OAI.ErdosDistinctDistances.degree_separatorFactor",
+      "is_auto_generated": false,
+      "is_class": false,
+      "is_instance": false,
+      "is_projection": false,
+      "kind": "theorem",
+      "module": "PolynomialIsolation",
+      "name": "OAI.ErdosDistinctDistances.degree_separatorFactor",
+      "name_range": null,
+      "origin": "lean_env",
+      "pretty": "(separatorFactor p r).totalDegree ≤ 2",
+      "project": true,
+      "range": {
+        "end": {
+          "column": 0,
+          "line": 95
+        },
+        "start": {
+          "column": 0,
+          "line": 90
+        }
+      },
+      "range_origin": "lean",
+      "statement_pretty": "(separatorFactor p r).totalDegree ≤ 2",
+      "synthetic": false,
+      "target_role": "lemma",
+      "type_expr_id": "",
+      "type_pretty": "(separatorFactor p r).totalDegree ≤ 2"
+    },
+    {
+      "automation_summary": {},
+      "aux_claims": [],
+      "docstring": null,
+      "folded_into": null,
+      "id": "decl:polyiso-synthetic:OAI.ErdosDistinctDistances.degree_squaredDistancePolynomial",
+      "is_auto_generated": false,
+      "is_class": false,
+      "is_instance": false,
+      "is_projection": false,
+      "kind": "theorem",
+      "module": "PolynomialIsolation",
+      "name": "OAI.ErdosDistinctDistances.degree_squaredDistancePolynomial",
+      "name_range": null,
+      "origin": "lean_env",
+      "pretty": "(squaredDistancePolynomial p).totalDegree ≤ 2",
+      "project": true,
+      "range": {
+        "end": {
+          "column": 0,
+          "line": 85
+        },
+        "start": {
+          "column": 0,
+          "line": 80
+        }
+      },
+      "range_origin": "lean",
+      "statement_pretty": "(squaredDistancePolynomial p).totalDegree ≤ 2",
+      "synthetic": false,
+      "target_role": "lemma",
+      "type_expr_id": "",
+      "type_pretty": "(squaredDistancePolynomial p).totalDegree ≤ 2"
+    },
+    {
+      "automation_summary": {},
+      "aux_claims": [],
+      "docstring": null,
+      "folded_into": null,
+      "id": "decl:polyiso-synthetic:OAI.ErdosDistinctDistances.distance_pos",
+      "is_auto_generated": false,
+      "is_class": false,
+      "is_instance": false,
+      "is_projection": false,
+      "kind": "theorem",
+      "module": "PolynomialIsolation",
+      "name": "OAI.ErdosDistinctDistances.distance_pos",
+      "name_range": null,
+      "origin": "lean_env",
+      "pretty": "r ∈ distances P → 0 < r",
+      "project": true,
+      "range": {
+        "end": {
+          "column": 0,
+          "line": 35
+        },
+        "start": {
+          "column": 0,
+          "line": 30
+        }
+      },
+      "range_origin": "lean",
+      "statement_pretty": "r ∈ distances P → 0 < r",
+      "synthetic": false,
+      "target_role": "lemma",
+      "type_expr_id": "",
+      "type_pretty": "r ∈ distances P → 0 < r"
+    },
+    {
+      "automation_summary": {},
+      "aux_claims": [],
+      "docstring": "Множество расстояний между различными точками P.",
+      "folded_into": null,
+      "id": "decl:polyiso-synthetic:OAI.ErdosDistinctDistances.distances",
+      "is_auto_generated": false,
+      "is_class": false,
+      "is_instance": false,
+      "is_projection": false,
+      "kind": "def",
+      "module": "PolynomialIsolation",
+      "name": "OAI.ErdosDistinctDistances.distances",
+      "name_range": null,
+      "origin": "lean_env",
+      "pretty": "Finset (Point d) → Finset ℝ",
+      "project": true,
+      "range": {
+        "end": {
+          "column": 0,
+          "line": 25
+        },
+        "start": {
+          "column": 0,
+          "line": 20
+        }
+      },
+      "range_origin": "lean",
+      "statement_pretty": "Finset (Point d) → Finset ℝ",
+      "synthetic": false,
+      "target_role": "definition",
+      "type_expr_id": "",
+      "type_pretty": "Finset (Point d) → Finset ℝ"
+    },
+    {
+      "automation_summary": {},
+      "aux_claims": [],
+      "docstring": null,
+      "folded_into": null,
+      "id": "decl:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound",
+      "is_auto_generated": false,
+      "is_class": false,
+      "is_instance": false,
+      "is_projection": false,
+      "kind": "theorem",
+      "module": "PolynomialIsolation",
+      "name": "OAI.ErdosDistinctDistances.elementary_card_bound",
+      "name_range": null,
+      "origin": "lean_env",
+      "pretty": "P.card ≤ (2 * (distances P).card + 1) ^ d",
+      "project": true,
+      "range": {
+        "end": {
+          "column": 0,
+          "line": 155
+        },
+        "start": {
+          "column": 0,
+          "line": 150
+        }
+      },
+      "range_origin": "lean",
+      "statement_pretty": "P.card ≤ (2 * (distances P).card + 1) ^ d",
+      "synthetic": false,
+      "target_role": "lemma",
+      "type_expr_id": "",
+      "type_pretty": "P.card ≤ (2 * (distances P).card + 1) ^ d"
+    },
+    {
+      "automation_summary": {},
+      "aux_claims": [],
+      "docstring": null,
+      "folded_into": null,
+      "id": "decl:polyiso-synthetic:OAI.ErdosDistinctDistances.eval_physicalSeparator_ne",
+      "is_auto_generated": false,
+      "is_class": false,
+      "is_instance": false,
+      "is_projection": false,
+      "kind": "theorem",
+      "module": "PolynomialIsolation",
+      "name": "OAI.ErdosDistinctDistances.eval_physicalSeparator_ne",
+      "name_range": null,
+      "origin": "lean_env",
+      "pretty": "q ∈ P → q ≠ p → eval q (physicalSeparator P p) = 0",
+      "project": true,
+      "range": {
+        "end": {
+          "column": 0,
+          "line": 125
+        },
+        "start": {
+          "column": 0,
+          "line": 120
+        }
+      },
+      "range_origin": "lean",
+      "statement_pretty": "q ∈ P → q ≠ p → eval q (physicalSeparator P p) = 0",
+      "synthetic": false,
+      "target_role": "lemma",
+      "type_expr_id": "",
+      "type_pretty": "q ∈ P → q ≠ p → eval q (physicalSeparator P p) = 0"
+    },
+    {
+      "automation_summary": {},
+      "aux_claims": [],
+      "docstring": null,
+      "folded_into": null,
+      "id": "decl:polyiso-synthetic:OAI.ErdosDistinctDistances.eval_physicalSeparator_self",
+      "is_auto_generated": false,
+      "is_class": false,
+      "is_instance": false,
+      "is_projection": false,
+      "kind": "theorem",
+      "module": "PolynomialIsolation",
+      "name": "OAI.ErdosDistinctDistances.eval_physicalSeparator_self",
+      "name_range": null,
+      "origin": "lean_env",
+      "pretty": "eval p (physicalSeparator P p) = 1",
+      "project": true,
+      "range": {
+        "end": {
+          "column": 0,
+          "line": 115
+        },
+        "start": {
+          "column": 0,
+          "line": 110
+        }
+      },
+      "range_origin": "lean",
+      "statement_pretty": "eval p (physicalSeparator P p) = 1",
+      "synthetic": false,
+      "target_role": "lemma",
+      "type_expr_id": "",
+      "type_pretty": "eval p (physicalSeparator P p) = 1"
+    },
+    {
+      "automation_summary": {},
+      "aux_claims": [],
+      "docstring": null,
+      "folded_into": null,
+      "id": "decl:polyiso-synthetic:OAI.ErdosDistinctDistances.finrank_restrictDegree",
+      "is_auto_generated": false,
+      "is_class": false,
+      "is_instance": false,
+      "is_projection": false,
+      "kind": "theorem",
+      "module": "PolynomialIsolation",
+      "name": "OAI.ErdosDistinctDistances.finrank_restrictDegree",
+      "name_range": null,
+      "origin": "lean_env",
+      "pretty": "finrank ℂ (restrictDegree (Fin d) ℂ L) = (L + 1) ^ d",
+      "project": true,
+      "range": {
+        "end": {
+          "column": 0,
+          "line": 145
+        },
+        "start": {
+          "column": 0,
+          "line": 140
+        }
+      },
+      "range_origin": "lean",
+      "statement_pretty": "finrank ℂ (restrictDegree (Fin d) ℂ L) = (L + 1) ^ d",
+      "synthetic": false,
+      "target_role": "lemma",
+      "type_expr_id": "",
+      "type_pretty": "finrank ℂ (restrictDegree (Fin d) ℂ L) = (L + 1) ^ d"
+    },
+    {
+      "automation_summary": {},
+      "aux_claims": [],
+      "docstring": null,
+      "folded_into": null,
+      "id": "decl:polyiso-synthetic:OAI.ErdosDistinctDistances.linearIndependent_physicalSeparator",
+      "is_auto_generated": false,
+      "is_class": false,
+      "is_instance": false,
+      "is_projection": false,
+      "kind": "theorem",
+      "module": "PolynomialIsolation",
+      "name": "OAI.ErdosDistinctDistances.linearIndependent_physicalSeparator",
+      "name_range": null,
+      "origin": "lean_env",
+      "pretty": "LinearIndependent ℂ (fun p : P => physicalSeparator P p)",
+      "project": true,
+      "range": {
+        "end": {
+          "column": 0,
+          "line": 135
+        },
+        "start": {
+          "column": 0,
+          "line": 130
+        }
+      },
+      "range_origin": "lean",
+      "statement_pretty": "LinearIndependent ℂ (fun p : P => physicalSeparator P p)",
+      "synthetic": false,
+      "target_role": "lemma",
+      "type_expr_id": "",
+      "type_pretty": "LinearIndependent ℂ (fun p : P => physicalSeparator P p)"
+    },
+    {
+      "automation_summary": {},
+      "aux_claims": [],
+      "docstring": null,
+      "folded_into": null,
+      "id": "decl:polyiso-synthetic:OAI.ErdosDistinctDistances.mem_distances",
+      "is_auto_generated": false,
+      "is_class": false,
+      "is_instance": false,
+      "is_projection": false,
+      "kind": "theorem",
+      "module": "PolynomialIsolation",
+      "name": "OAI.ErdosDistinctDistances.mem_distances",
+      "name_range": null,
+      "origin": "lean_env",
+      "pretty": "r ∈ distances P ↔ ∃ p ∈ P, ∃ q ∈ P, p ≠ q ∧ dist p q = r",
+      "project": true,
+      "range": {
+        "end": {
+          "column": 0,
+          "line": 45
+        },
+        "start": {
+          "column": 0,
+          "line": 40
+        }
+      },
+      "range_origin": "lean",
+      "statement_pretty": "r ∈ distances P ↔ ∃ p ∈ P, ∃ q ∈ P, p ≠ q ∧ dist p q = r",
+      "synthetic": false,
+      "target_role": "lemma",
+      "type_expr_id": "",
+      "type_pretty": "r ∈ distances P ↔ ∃ p ∈ P, ∃ q ∈ P, p ≠ q ∧ dist p q = r"
+    },
+    {
+      "automation_summary": {},
+      "aux_claims": [],
+      "docstring": null,
+      "folded_into": null,
+      "id": "decl:polyiso-synthetic:OAI.ErdosDistinctDistances.physicalSeparator",
+      "is_auto_generated": false,
+      "is_class": false,
+      "is_instance": false,
+      "is_projection": false,
+      "kind": "def",
+      "module": "PolynomialIsolation",
+      "name": "OAI.ErdosDistinctDistances.physicalSeparator",
+      "name_range": null,
+      "origin": "lean_env",
+      "pretty": "Finset (Point d) → Point d → MvPolynomial (Fin d) ℂ",
+      "project": true,
+      "range": {
+        "end": {
+          "column": 0,
+          "line": 75
+        },
+        "start": {
+          "column": 0,
+          "line": 70
+        }
+      },
+      "range_origin": "lean",
+      "statement_pretty": "Finset (Point d) → Point d → MvPolynomial (Fin d) ℂ",
+      "synthetic": false,
+      "target_role": "definition",
+      "type_expr_id": "",
+      "type_pretty": "Finset (Point d) → Point d → MvPolynomial (Fin d) ℂ"
+    },
+    {
+      "automation_summary": {},
+      "aux_claims": [],
+      "docstring": null,
+      "folded_into": null,
+      "id": "decl:polyiso-synthetic:OAI.ErdosDistinctDistances.separatorFactor",
+      "is_auto_generated": false,
+      "is_class": false,
+      "is_instance": false,
+      "is_projection": false,
+      "kind": "def",
+      "module": "PolynomialIsolation",
+      "name": "OAI.ErdosDistinctDistances.separatorFactor",
+      "name_range": null,
+      "origin": "lean_env",
+      "pretty": "Point d → ℝ → MvPolynomial (Fin d) ℂ",
+      "project": true,
+      "range": {
+        "end": {
+          "column": 0,
+          "line": 65
+        },
+        "start": {
+          "column": 0,
+          "line": 60
+        }
+      },
+      "range_origin": "lean",
+      "statement_pretty": "Point d → ℝ → MvPolynomial (Fin d) ℂ",
+      "synthetic": false,
+      "target_role": "definition",
+      "type_expr_id": "",
+      "type_pretty": "Point d → ℝ → MvPolynomial (Fin d) ℂ"
+    },
+    {
+      "automation_summary": {},
+      "aux_claims": [],
+      "docstring": null,
+      "folded_into": null,
+      "id": "decl:polyiso-synthetic:OAI.ErdosDistinctDistances.squaredDistancePolynomial",
+      "is_auto_generated": false,
+      "is_class": false,
+      "is_instance": false,
+      "is_projection": false,
+      "kind": "def",
+      "module": "PolynomialIsolation",
+      "name": "OAI.ErdosDistinctDistances.squaredDistancePolynomial",
+      "name_range": null,
+      "origin": "lean_env",
+      "pretty": "Point d → MvPolynomial (Fin d) ℂ",
+      "project": true,
+      "range": {
+        "end": {
+          "column": 0,
+          "line": 55
+        },
+        "start": {
+          "column": 0,
+          "line": 50
+        }
+      },
+      "range_origin": "lean",
+      "statement_pretty": "Point d → MvPolynomial (Fin d) ℂ",
+      "synthetic": false,
+      "target_role": "definition",
+      "type_expr_id": "",
+      "type_pretty": "Point d → MvPolynomial (Fin d) ℂ"
+    }
+  ],
+  "profile": "full",
+  "project_id": "polyiso-synthetic",
+  "schema_version": 2
+}

@@ -1,0 +1,694 @@
+{
+  "decl_name": "OAI.ErdosDistinctDistances.zero_not_mem_distances",
+  "directed": true,
+  "edge_convention": "claim -> inference -> claim",
+  "edges": [
+    {
+      "kind": "premise",
+      "source": "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.zero_not_mem_distances:variable:0",
+      "target": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.zero_not_mem_distances:1"
+    },
+    {
+      "kind": "premise",
+      "source": "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.zero_not_mem_distances:variable:0",
+      "target": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.zero_not_mem_distances:2"
+    },
+    {
+      "kind": "premise",
+      "source": "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.zero_not_mem_distances:variable:1",
+      "target": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.zero_not_mem_distances:1"
+    },
+    {
+      "kind": "premise",
+      "source": "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.zero_not_mem_distances:variable:1",
+      "target": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.zero_not_mem_distances:2"
+    },
+    {
+      "kind": "premise",
+      "source": "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.zero_not_mem_distances:intermediate:1:4",
+      "target": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.zero_not_mem_distances:2"
+    },
+    {
+      "kind": "conclusion",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.zero_not_mem_distances:1",
+      "target": "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.zero_not_mem_distances:intermediate:1:4"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.zero_not_mem_distances:1",
+      "target": "decl:external:Finset"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.zero_not_mem_distances:1",
+      "target": "decl:external:Finset.instSetLike"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.zero_not_mem_distances:1",
+      "target": "decl:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.distances"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.zero_not_mem_distances:1",
+      "target": "decl:external:Real"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.zero_not_mem_distances:1",
+      "target": "decl:external:Real.instZero"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.zero_not_mem_distances:1",
+      "target": "decl:external:SetLike.instMembership"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.zero_not_mem_distances:1",
+      "target": "decl:external:Zero.toOfNat0"
+    },
+    {
+      "kind": "next_step",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.zero_not_mem_distances:1",
+      "target": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.zero_not_mem_distances:2"
+    },
+    {
+      "kind": "conclusion",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.zero_not_mem_distances:2",
+      "target": "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.zero_not_mem_distances:final"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.zero_not_mem_distances:2",
+      "target": "decl:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.distance_pos"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.zero_not_mem_distances:2",
+      "target": "decl:external:Real"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.zero_not_mem_distances:2",
+      "target": "decl:external:Real.instPreorder"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.zero_not_mem_distances:2",
+      "target": "decl:external:Real.instZero"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.zero_not_mem_distances:2",
+      "target": "decl:external:Zero.toOfNat0"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.zero_not_mem_distances:2",
+      "target": "decl:external:lt_irrefl"
+    }
+  ],
+  "nodes": [
+    {
+      "branch_tag": null,
+      "fan_out": 2,
+      "formal": "d : ℕ",
+      "id": "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.zero_not_mem_distances:variable:0",
+      "importance": 0.7166666666666667,
+      "importance_origin": "heuristic",
+      "inaccessible_name": false,
+      "introduced_by": "statement",
+      "is_final": false,
+      "is_trivial": false,
+      "kind": "claim",
+      "origin": "lean_env",
+      "pretty": "d : ℕ",
+      "proof_role": "technical",
+      "range": {
+        "end": {
+          "column": 44,
+          "line": 44
+        },
+        "start": {
+          "column": 0,
+          "line": 41
+        }
+      },
+      "range_origin": "lean",
+      "role": "variable",
+      "role_origin": "heuristic",
+      "scope_id": "root",
+      "statement_pretty": "d : ℕ",
+      "type_expr_id": "expr:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.zero_not_mem_distances:statement-local-type:3055837981982150314",
+      "user_name": "d"
+    },
+    {
+      "branch_tag": null,
+      "fan_out": 2,
+      "formal": "P : Finset (Point d)",
+      "id": "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.zero_not_mem_distances:variable:1",
+      "importance": 0.7166666666666667,
+      "importance_origin": "heuristic",
+      "inaccessible_name": false,
+      "introduced_by": "statement",
+      "is_final": false,
+      "is_trivial": false,
+      "kind": "claim",
+      "origin": "lean_env",
+      "pretty": "P : Finset (Point d)",
+      "proof_role": "technical",
+      "range": {
+        "end": {
+          "column": 44,
+          "line": 44
+        },
+        "start": {
+          "column": 0,
+          "line": 41
+        }
+      },
+      "range_origin": "lean",
+      "role": "variable",
+      "role_origin": "heuristic",
+      "scope_id": "root",
+      "statement_pretty": "P : Finset (Point d)",
+      "type_expr_id": "expr:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.zero_not_mem_distances:statement-local-type:951592040969939334",
+      "user_name": "P"
+    },
+    {
+      "branch_tag": null,
+      "fan_out": 0,
+      "formal": "0 ∉ distances P",
+      "id": "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.zero_not_mem_distances:final",
+      "importance": 0.75,
+      "importance_origin": "heuristic",
+      "inaccessible_name": false,
+      "introduced_by": "statement",
+      "is_final": true,
+      "is_trivial": false,
+      "kind": "claim",
+      "origin": "lean_env",
+      "pretty": "0 ∉ distances P",
+      "proof_role": "main_line",
+      "range": {
+        "end": {
+          "column": 44,
+          "line": 44
+        },
+        "start": {
+          "column": 0,
+          "line": 41
+        }
+      },
+      "range_origin": "lean",
+      "role": "final_goal",
+      "role_origin": "heuristic",
+      "scope_id": "root",
+      "statement_pretty": "0 ∉ distances P",
+      "type_expr_id": "expr:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.zero_not_mem_distances:statement-goal:3089560335178230981",
+      "user_name": ""
+    },
+    {
+      "branch_tag": null,
+      "fan_out": 1,
+      "formal": "0 ∈ distances P",
+      "id": "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.zero_not_mem_distances:intermediate:1:4",
+      "importance": 0.8333333333333334,
+      "importance_origin": "heuristic",
+      "inaccessible_name": false,
+      "introduced_by": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.zero_not_mem_distances:1",
+      "is_final": false,
+      "is_trivial": false,
+      "kind": "claim",
+      "origin": "lean_infotree",
+      "pretty": "0 ∈ distances P",
+      "proof_role": "main_line",
+      "range": {
+        "end": {
+          "column": 9,
+          "line": 43
+        },
+        "start": {
+          "column": 2,
+          "line": 43
+        }
+      },
+      "range_origin": "lean",
+      "role": "intermediate",
+      "role_origin": "heuristic",
+      "scope_id": "root",
+      "statement_pretty": "0 ∈ distances P",
+      "type_expr_id": "expr:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.zero_not_mem_distances:local-type:442877202680442339",
+      "user_name": "h"
+    },
+    {
+      "branch_tag": null,
+      "closed_by_automation": false,
+      "comment": null,
+      "depth": 1,
+      "depth_origin": "heuristic",
+      "expr_id": "expr:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.zero_not_mem_distances:proof-term-792:7870622927134684404",
+      "fan_out": 1,
+      "hierarchy_origin": "heuristic",
+      "id": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.zero_not_mem_distances:1",
+      "importance": 0.6233333333333334,
+      "importance_origin": "heuristic",
+      "is_trivial": false,
+      "is_trivial_origin": "heuristic",
+      "justification_type": "intro",
+      "kind": "inference",
+      "ordinal": 1,
+      "ordinal_origin": "heuristic",
+      "origin": "lean_infotree",
+      "parent_inference": null,
+      "partial_reason": null,
+      "proof_term_pretty": null,
+      "range": {
+        "end": {
+          "column": 9,
+          "line": 43
+        },
+        "start": {
+          "column": 2,
+          "line": 43
+        }
+      },
+      "range_origin": "lean",
+      "rewrites": [],
+      "role": "main_line",
+      "role_origin": "heuristic",
+      "scope_id": "root",
+      "scope_origin": "heuristic",
+      "status": "complete",
+      "subproof_step_count": 1,
+      "subproof_term_size": 13,
+      "syntax_kind": "Lean.Parser.Tactic.intro",
+      "tactic_text": "intro h",
+      "used_consts": [
+        {
+          "docstring": "`Finset α` is the type of finite sets of elements of `α`. It is implemented\nas a multiset (a list up to permutation) which has no duplicate elements. ",
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "structure",
+          "module": "Mathlib.Data.Finset.Defs",
+          "name": "Finset",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "type_former",
+          "statement_pretty": "Type u_3 → Type u_3",
+          "target_role": "type_former"
+        },
+        {
+          "docstring": "Convert a finset to a set in the natural way. ",
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": false,
+          "kind": "instance",
+          "module": "Mathlib.Data.Finset.Defs",
+          "name": "Finset.instSetLike",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "{α : Type u_1} → SetLike (Finset α) α",
+          "target_role": "instance"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "def",
+          "module": "PolynomialIsolation",
+          "name": "OAI.ErdosDistinctDistances.distances",
+          "origin": "lean_infotree",
+          "project": true,
+          "role": "definition",
+          "statement_pretty": "{d : ℕ} → Finset (OAI.ErdosDistinctDistances.Point d) → Finset ℝ",
+          "target_role": "definition"
+        },
+        {
+          "docstring": "The type `ℝ` of real numbers constructed as equivalence classes of Cauchy sequences of rational\nnumbers. ",
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "structure",
+          "module": "Mathlib.Basic.Real.Basic",
+          "name": "Real",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "type_former",
+          "statement_pretty": "Type",
+          "target_role": "type_former"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": false,
+          "kind": "instance",
+          "module": "Mathlib.Basic.Real.Basic",
+          "name": "Real.instZero",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "Zero ℝ",
+          "target_role": "instance"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": false,
+          "kind": "instance",
+          "module": "Mathlib.Data.SetLike.Basic",
+          "name": "SetLike.instMembership",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "{A : Type u_1} → {B : Type u_2} → [i : SetLike A B] → Membership B A",
+          "target_role": "instance"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": false,
+          "kind": "instance",
+          "module": "Init.Data.Zero",
+          "name": "Zero.toOfNat0",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "{α : Type u_1} → [Zero α] → OfNat α 0",
+          "target_role": "instance"
+        }
+      ],
+      "used_fvars": [
+        "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.zero_not_mem_distances:variable:0",
+        "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.zero_not_mem_distances:variable:1"
+      ]
+    },
+    {
+      "declaration_kind": "structure",
+      "docstring": "`Finset α` is the type of finite sets of elements of `α`. It is implemented\nas a multiset (a list up to permutation) which has no duplicate elements. ",
+      "external": true,
+      "id": "decl:external:Finset",
+      "kind": "decl",
+      "module": "Mathlib.Data.Finset.Defs",
+      "name": "Finset",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "Type u_3 → Type u_3",
+      "target_role": "type_former"
+    },
+    {
+      "declaration_kind": "instance",
+      "docstring": "Convert a finset to a set in the natural way. ",
+      "external": true,
+      "id": "decl:external:Finset.instSetLike",
+      "kind": "decl",
+      "module": "Mathlib.Data.Finset.Defs",
+      "name": "Finset.instSetLike",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "{α : Type u_1} → SetLike (Finset α) α",
+      "target_role": "instance"
+    },
+    {
+      "declaration_kind": "def",
+      "docstring": null,
+      "external": false,
+      "id": "decl:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.distances",
+      "kind": "decl",
+      "module": "PolynomialIsolation",
+      "name": "OAI.ErdosDistinctDistances.distances",
+      "origin": "lean_env",
+      "project": true,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "{d : ℕ} → Finset (OAI.ErdosDistinctDistances.Point d) → Finset ℝ",
+      "target_role": "definition"
+    },
+    {
+      "declaration_kind": "structure",
+      "docstring": "The type `ℝ` of real numbers constructed as equivalence classes of Cauchy sequences of rational\nnumbers. ",
+      "external": true,
+      "id": "decl:external:Real",
+      "kind": "decl",
+      "module": "Mathlib.Basic.Real.Basic",
+      "name": "Real",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "Type",
+      "target_role": "type_former"
+    },
+    {
+      "declaration_kind": "instance",
+      "docstring": null,
+      "external": true,
+      "id": "decl:external:Real.instZero",
+      "kind": "decl",
+      "module": "Mathlib.Basic.Real.Basic",
+      "name": "Real.instZero",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "Zero ℝ",
+      "target_role": "instance"
+    },
+    {
+      "declaration_kind": "instance",
+      "docstring": null,
+      "external": true,
+      "id": "decl:external:SetLike.instMembership",
+      "kind": "decl",
+      "module": "Mathlib.Data.SetLike.Basic",
+      "name": "SetLike.instMembership",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "{A : Type u_1} → {B : Type u_2} → [i : SetLike A B] → Membership B A",
+      "target_role": "instance"
+    },
+    {
+      "declaration_kind": "instance",
+      "docstring": null,
+      "external": true,
+      "id": "decl:external:Zero.toOfNat0",
+      "kind": "decl",
+      "module": "Init.Data.Zero",
+      "name": "Zero.toOfNat0",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "{α : Type u_1} → [Zero α] → OfNat α 0",
+      "target_role": "instance"
+    },
+    {
+      "branch_tag": null,
+      "closed_by_automation": false,
+      "comment": null,
+      "depth": 1,
+      "depth_origin": "heuristic",
+      "expr_id": "expr:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.zero_not_mem_distances:proof-term-814:1419164165781559627",
+      "fan_out": 1,
+      "hierarchy_origin": "heuristic",
+      "id": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.zero_not_mem_distances:2",
+      "importance": 0.6233333333333334,
+      "importance_origin": "heuristic",
+      "is_trivial": false,
+      "is_trivial_origin": "heuristic",
+      "justification_type": "lemma_application",
+      "kind": "inference",
+      "ordinal": 2,
+      "ordinal_origin": "heuristic",
+      "origin": "lean_infotree",
+      "parent_inference": null,
+      "partial_reason": null,
+      "proof_term_pretty": "lt_irrefl 0 (distance_pos h)",
+      "range": {
+        "end": {
+          "column": 44,
+          "line": 44
+        },
+        "start": {
+          "column": 2,
+          "line": 44
+        }
+      },
+      "range_origin": "lean",
+      "rewrites": [],
+      "role": "main_line",
+      "role_origin": "heuristic",
+      "scope_id": "root",
+      "scope_origin": "heuristic",
+      "status": "complete",
+      "subproof_step_count": 1,
+      "subproof_term_size": 28,
+      "syntax_kind": "Lean.Parser.Tactic.exact",
+      "tactic_text": "exact (lt_irrefl (0 : ℝ)) (distance_pos h)",
+      "used_consts": [
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "theorem",
+          "module": "PolynomialIsolation",
+          "name": "OAI.ErdosDistinctDistances.distance_pos",
+          "origin": "lean_infotree",
+          "project": true,
+          "role": "lemma",
+          "statement_pretty": "∀ {d : ℕ} {P : Finset (OAI.ErdosDistinctDistances.Point d)} {r : ℝ}, r ∈ OAI.ErdosDistinctDistances.distances P → 0 < r",
+          "target_role": "lemma"
+        },
+        {
+          "docstring": "The type `ℝ` of real numbers constructed as equivalence classes of Cauchy sequences of rational\nnumbers. ",
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "structure",
+          "module": "Mathlib.Basic.Real.Basic",
+          "name": "Real",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "type_former",
+          "statement_pretty": "Type",
+          "target_role": "type_former"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": false,
+          "kind": "instance",
+          "module": "Mathlib.Basic.Real.Basic",
+          "name": "Real.instPreorder",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "Preorder ℝ",
+          "target_role": "instance"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": false,
+          "kind": "instance",
+          "module": "Mathlib.Basic.Real.Basic",
+          "name": "Real.instZero",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "Zero ℝ",
+          "target_role": "instance"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": false,
+          "kind": "instance",
+          "module": "Init.Data.Zero",
+          "name": "Zero.toOfNat0",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "{α : Type u_1} → [Zero α] → OfNat α 0",
+          "target_role": "instance"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "theorem",
+          "module": "Mathlib.Order.Defs.PartialOrder",
+          "name": "lt_irrefl",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "lemma",
+          "statement_pretty": "∀ {α : Type u_1} [inst : Preorder α] (a : α), ¬a < a",
+          "target_role": "lemma"
+        }
+      ],
+      "used_fvars": [
+        "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.zero_not_mem_distances:intermediate:1:4",
+        "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.zero_not_mem_distances:variable:0",
+        "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.zero_not_mem_distances:variable:1"
+      ]
+    },
+    {
+      "declaration_kind": "theorem",
+      "docstring": null,
+      "external": false,
+      "id": "decl:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.distance_pos",
+      "kind": "decl",
+      "module": "PolynomialIsolation",
+      "name": "OAI.ErdosDistinctDistances.distance_pos",
+      "origin": "lean_env",
+      "project": true,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "∀ {d : ℕ} {P : Finset (OAI.ErdosDistinctDistances.Point d)} {r : ℝ}, r ∈ OAI.ErdosDistinctDistances.distances P → 0 < r",
+      "target_role": "lemma"
+    },
+    {
+      "declaration_kind": "instance",
+      "docstring": null,
+      "external": true,
+      "id": "decl:external:Real.instPreorder",
+      "kind": "decl",
+      "module": "Mathlib.Basic.Real.Basic",
+      "name": "Real.instPreorder",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "Preorder ℝ",
+      "target_role": "instance"
+    },
+    {
+      "declaration_kind": "theorem",
+      "docstring": null,
+      "external": true,
+      "id": "decl:external:lt_irrefl",
+      "kind": "decl",
+      "module": "Mathlib.Order.Defs.PartialOrder",
+      "name": "lt_irrefl",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "∀ {α : Type u_1} [inst : Preorder α] (a : α), ¬a < a",
+      "target_role": "lemma"
+    }
+  ],
+  "project_id": "project-683cb2be9fa7ff9d",
+  "schema_version": 2
+}

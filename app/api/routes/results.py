@@ -1,0 +1,68 @@
+from fastapi import APIRouter, HTTPException
+from pathlib import Path
+import json
+
+from app.core.config import settings
+
+router = APIRouter()
+
+
+def result_dir(analysis_id: str) -> Path:
+    path = settings.results_dir / analysis_id
+    if not path.is_dir():
+        raise HTTPException(status_code=404, detail="Результат не готов")
+    return path
+
+
+@router.get("/api/v1/analyses/{analysis_id}/result")
+def get_result(analysis_id: str):
+    root = result_dir(analysis_id)
+    metadata = json.loads((root / "metadata.json").read_text(encoding="utf-8"))
+    report = json.loads((root / "report.json").read_text(encoding="utf-8"))
+    narrative_dir = root / "narrative"
+    narratives = {
+        path.stem: path.read_text(encoding="utf-8")
+        for path in sorted(narrative_dir.glob("*.md"))
+        if not path.name.endswith(".annotated.md") and not path.name.endswith(".plan.md")
+    }
+    annotated = {
+        path.name.removesuffix(".annotated.md"): path.read_text(encoding="utf-8")
+        for path in sorted(narrative_dir.glob("*.annotated.md"))
+    }
+    return {
+        "analysis_id": analysis_id,
+        "narrative": narratives,
+        "narratives": narratives,
+        "annotated": annotated,
+        "trace": report.get("trace", {}),
+        "metadata": metadata,
+    }
+
+
+@router.get("/api/v1/analyses/{analysis_id}/graph")
+def get_graph(analysis_id: str, declaration: str | None = None):
+    root = result_dir(analysis_id)
+    converted = list((root / "narrative").glob("*.graph.json")) if (root / "narrative").is_dir() else []
+    if declaration:
+        candidate = root / "narrative" / f"{declaration.rsplit('.', 1)[-1]}.graph.json"
+        converted = [candidate] if candidate.is_file() else converted
+    if converted:
+        path = converted[0]
+        return json.loads(path.read_text(encoding="utf-8"))
+    path = root / "graph" / "declaration_dag.full.json"
+    if not path.is_file():
+        raise HTTPException(status_code=404, detail="Граф не найден")
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+@router.get("/api/v1/analyses/{analysis_id}/files")
+def get_files(analysis_id: str):
+    root = result_dir(analysis_id)
+    return {
+        "analysis_id": analysis_id,
+        "files": [
+            {"name": str(path.relative_to(root)), "size": path.stat().st_size}
+            for path in sorted(root.rglob("*"))
+            if path.is_file()
+        ],
+    }

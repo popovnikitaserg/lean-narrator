@@ -1,0 +1,4014 @@
+{
+  "decl_name": "OAI.ErdosDistinctDistances.eval_physicalSeparator",
+  "directed": true,
+  "edge_convention": "claim -> inference -> claim",
+  "edges": [
+    {
+      "kind": "premise",
+      "source": "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:variable:0",
+      "target": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:1"
+    },
+    {
+      "kind": "premise",
+      "source": "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:variable:0",
+      "target": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:3"
+    },
+    {
+      "kind": "premise",
+      "source": "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:variable:0",
+      "target": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:4"
+    },
+    {
+      "kind": "premise",
+      "source": "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:variable:1",
+      "target": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:1"
+    },
+    {
+      "kind": "premise",
+      "source": "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:variable:1",
+      "target": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:3"
+    },
+    {
+      "kind": "premise",
+      "source": "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:variable:1",
+      "target": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:4"
+    },
+    {
+      "kind": "premise",
+      "source": "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:variable:2",
+      "target": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:1"
+    },
+    {
+      "kind": "premise",
+      "source": "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:variable:2",
+      "target": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:3"
+    },
+    {
+      "kind": "premise",
+      "source": "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:variable:2",
+      "target": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:4"
+    },
+    {
+      "kind": "premise",
+      "source": "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:variable:3",
+      "target": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:1"
+    },
+    {
+      "kind": "premise",
+      "source": "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:variable:3",
+      "target": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:2"
+    },
+    {
+      "kind": "premise",
+      "source": "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:variable:3",
+      "target": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:4"
+    },
+    {
+      "kind": "premise",
+      "source": "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:assumption:1",
+      "target": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:1"
+    },
+    {
+      "kind": "premise",
+      "source": "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:assumption:1",
+      "target": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:4"
+    },
+    {
+      "kind": "premise",
+      "source": "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:assumption:2",
+      "target": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:1"
+    },
+    {
+      "kind": "premise",
+      "source": "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:assumption:2",
+      "target": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:2"
+    },
+    {
+      "kind": "premise",
+      "source": "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:assumption:2",
+      "target": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:4"
+    },
+    {
+      "kind": "conclusion",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:1",
+      "target": "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:final"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:1",
+      "target": "decl:external:AddCommMonoidWithOne.toAddMonoidWithOne"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:1",
+      "target": "decl:external:AddMonoid.toAddZeroClass"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:1",
+      "target": "decl:external:AddMonoidAlgebra.nonAssocSemiring"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:1",
+      "target": "decl:external:AddMonoidWithOne.toNatCast"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:1",
+      "target": "decl:external:CommSemiring.toSemiring"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:1",
+      "target": "decl:external:Complex"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:1",
+      "target": "decl:external:Complex.instCommSemiring"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:1",
+      "target": "decl:external:Complex.instOne"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:1",
+      "target": "decl:external:Complex.instZero"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:1",
+      "target": "decl:external:DFunLike.coe"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:1",
+      "target": "decl:external:ENNReal"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:1",
+      "target": "decl:external:ENNReal.instAddCommMonoidWithOne"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:1",
+      "target": "decl:external:Eq"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:1",
+      "target": "decl:external:Fin"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:1",
+      "target": "decl:external:Fin.fintype"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:1",
+      "target": "decl:external:Finset"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:1",
+      "target": "decl:external:Finset.instSetLike"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:1",
+      "target": "decl:external:Finsupp"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:1",
+      "target": "decl:external:Finsupp.instAddZeroClass"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:1",
+      "target": "decl:external:Fintype.decidablePiFintype"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:1",
+      "target": "decl:external:MulZeroClass.toZero"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:1",
+      "target": "decl:external:MvPolynomial"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:1",
+      "target": "decl:external:MvPolynomial.eval"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:1",
+      "target": "decl:external:Nat"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:1",
+      "target": "decl:external:Nat.instAddMonoid"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:1",
+      "target": "decl:external:Nat.instMulZeroClass"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:1",
+      "target": "decl:external:Not"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:1",
+      "target": "decl:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.Point"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:1",
+      "target": "decl:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.complexPoint"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:1",
+      "target": "decl:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator_ne"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:1",
+      "target": "decl:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator_self"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:1",
+      "target": "decl:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.physicalSeparator"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:1",
+      "target": "decl:external:One.toOfNat1"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:1",
+      "target": "decl:external:Real"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:1",
+      "target": "decl:external:Real.decidableEq"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:1",
+      "target": "decl:external:RingHom"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:1",
+      "target": "decl:external:RingHom.instFunLike"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:1",
+      "target": "decl:external:Semiring.toNonAssocSemiring"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:1",
+      "target": "decl:external:SetLike.instMembership"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:1",
+      "target": "decl:external:True"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:1",
+      "target": "decl:external:WithLp.instDecidableEq"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:1",
+      "target": "decl:external:Zero.toOfNat0"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:1",
+      "target": "decl:external:dite"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:1",
+      "target": "decl:external:eq_false"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:1",
+      "target": "decl:external:eq_self"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:1",
+      "target": "decl:external:ite"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:1",
+      "target": "decl:external:ite_eq_left_of_eq_true"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:1",
+      "target": "decl:external:ite_eq_right_of_eq_false"
+    },
+    {
+      "kind": "contains",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:1",
+      "target": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:2"
+    },
+    {
+      "kind": "contains",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:1",
+      "target": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:3"
+    },
+    {
+      "kind": "premise",
+      "source": "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:intermediate:2:13",
+      "target": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:2"
+    },
+    {
+      "kind": "conclusion",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:2",
+      "target": "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:intermediate:2:14"
+    },
+    {
+      "kind": "next_step",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:2",
+      "target": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:3"
+    },
+    {
+      "kind": "conclusion",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:3",
+      "target": "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:final"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:3",
+      "target": "decl:external:AddCommMonoidWithOne.toAddMonoidWithOne"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:3",
+      "target": "decl:external:AddMonoid.toAddZeroClass"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:3",
+      "target": "decl:external:AddMonoidAlgebra.nonAssocSemiring"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:3",
+      "target": "decl:external:AddMonoidWithOne.toNatCast"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:3",
+      "target": "decl:external:CommSemiring.toSemiring"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:3",
+      "target": "decl:external:Complex"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:3",
+      "target": "decl:external:Complex.instCommSemiring"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:3",
+      "target": "decl:external:Complex.instOne"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:3",
+      "target": "decl:external:Complex.instZero"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:3",
+      "target": "decl:external:DFunLike.coe"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:3",
+      "target": "decl:external:ENNReal"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:3",
+      "target": "decl:external:ENNReal.instAddCommMonoidWithOne"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:3",
+      "target": "decl:external:Eq"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:3",
+      "target": "decl:external:Fin"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:3",
+      "target": "decl:external:Fin.fintype"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:3",
+      "target": "decl:external:Finsupp"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:3",
+      "target": "decl:external:Finsupp.instAddZeroClass"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:3",
+      "target": "decl:external:Fintype.decidablePiFintype"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:3",
+      "target": "decl:external:MulZeroClass.toZero"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:3",
+      "target": "decl:external:MvPolynomial"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:3",
+      "target": "decl:external:MvPolynomial.eval"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:3",
+      "target": "decl:external:Nat"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:3",
+      "target": "decl:external:Nat.instAddMonoid"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:3",
+      "target": "decl:external:Nat.instMulZeroClass"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:3",
+      "target": "decl:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.Point"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:3",
+      "target": "decl:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.complexPoint"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:3",
+      "target": "decl:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator_self"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:3",
+      "target": "decl:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.physicalSeparator"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:3",
+      "target": "decl:external:One.toOfNat1"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:3",
+      "target": "decl:external:Real"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:3",
+      "target": "decl:external:Real.decidableEq"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:3",
+      "target": "decl:external:RingHom"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:3",
+      "target": "decl:external:RingHom.instFunLike"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:3",
+      "target": "decl:external:Semiring.toNonAssocSemiring"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:3",
+      "target": "decl:external:True"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:3",
+      "target": "decl:external:WithLp.instDecidableEq"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:3",
+      "target": "decl:external:Zero.toOfNat0"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:3",
+      "target": "decl:external:eq_self"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:3",
+      "target": "decl:external:ite"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:3",
+      "target": "decl:external:ite_eq_left_of_eq_true"
+    },
+    {
+      "kind": "premise",
+      "source": "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:intermediate:4:15",
+      "target": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:4"
+    },
+    {
+      "kind": "conclusion",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:4",
+      "target": "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:final"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:4",
+      "target": "decl:external:AddCommMonoidWithOne.toAddMonoidWithOne"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:4",
+      "target": "decl:external:AddMonoid.toAddZeroClass"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:4",
+      "target": "decl:external:AddMonoidAlgebra.nonAssocSemiring"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:4",
+      "target": "decl:external:AddMonoidWithOne.toNatCast"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:4",
+      "target": "decl:external:CommSemiring.toSemiring"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:4",
+      "target": "decl:external:Complex"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:4",
+      "target": "decl:external:Complex.instCommSemiring"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:4",
+      "target": "decl:external:Complex.instOne"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:4",
+      "target": "decl:external:Complex.instZero"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:4",
+      "target": "decl:external:DFunLike.coe"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:4",
+      "target": "decl:external:ENNReal"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:4",
+      "target": "decl:external:ENNReal.instAddCommMonoidWithOne"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:4",
+      "target": "decl:external:Eq"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:4",
+      "target": "decl:external:Fin"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:4",
+      "target": "decl:external:Fin.fintype"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:4",
+      "target": "decl:external:Finsupp"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:4",
+      "target": "decl:external:Finsupp.instAddZeroClass"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:4",
+      "target": "decl:external:Fintype.decidablePiFintype"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:4",
+      "target": "decl:external:MulZeroClass.toZero"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:4",
+      "target": "decl:external:MvPolynomial"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:4",
+      "target": "decl:external:MvPolynomial.eval"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:4",
+      "target": "decl:external:Nat"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:4",
+      "target": "decl:external:Nat.instAddMonoid"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:4",
+      "target": "decl:external:Nat.instMulZeroClass"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:4",
+      "target": "decl:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.Point"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:4",
+      "target": "decl:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.complexPoint"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:4",
+      "target": "decl:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator_ne"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:4",
+      "target": "decl:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.physicalSeparator"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:4",
+      "target": "decl:external:One.toOfNat1"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:4",
+      "target": "decl:external:Real"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:4",
+      "target": "decl:external:Real.decidableEq"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:4",
+      "target": "decl:external:RingHom"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:4",
+      "target": "decl:external:RingHom.instFunLike"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:4",
+      "target": "decl:external:Semiring.toNonAssocSemiring"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:4",
+      "target": "decl:external:True"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:4",
+      "target": "decl:external:WithLp.instDecidableEq"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:4",
+      "target": "decl:external:Zero.toOfNat0"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:4",
+      "target": "decl:external:eq_false"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:4",
+      "target": "decl:external:eq_self"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:4",
+      "target": "decl:external:ite"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:4",
+      "target": "decl:external:ite_eq_right_of_eq_false"
+    }
+  ],
+  "nodes": [
+    {
+      "branch_tag": null,
+      "fan_out": 3,
+      "formal": "d : ℕ",
+      "id": "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:variable:0",
+      "importance": 0.7999999999999999,
+      "importance_origin": "heuristic",
+      "inaccessible_name": false,
+      "introduced_by": "statement",
+      "is_final": false,
+      "is_trivial": false,
+      "kind": "claim",
+      "origin": "lean_env",
+      "pretty": "d : ℕ",
+      "proof_role": "technical",
+      "range": {
+        "end": {
+          "column": 47,
+          "line": 207
+        },
+        "start": {
+          "column": 0,
+          "line": 201
+        }
+      },
+      "range_origin": "lean",
+      "role": "variable",
+      "role_origin": "heuristic",
+      "scope_id": "root",
+      "statement_pretty": "d : ℕ",
+      "type_expr_id": "expr:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:statement-local-type:3055837981982150314",
+      "user_name": "d"
+    },
+    {
+      "branch_tag": null,
+      "fan_out": 3,
+      "formal": "P : Finset (Point d)",
+      "id": "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:variable:1",
+      "importance": 0.7999999999999999,
+      "importance_origin": "heuristic",
+      "inaccessible_name": false,
+      "introduced_by": "statement",
+      "is_final": false,
+      "is_trivial": false,
+      "kind": "claim",
+      "origin": "lean_env",
+      "pretty": "P : Finset (Point d)",
+      "proof_role": "technical",
+      "range": {
+        "end": {
+          "column": 47,
+          "line": 207
+        },
+        "start": {
+          "column": 0,
+          "line": 201
+        }
+      },
+      "range_origin": "lean",
+      "role": "variable",
+      "role_origin": "heuristic",
+      "scope_id": "root",
+      "statement_pretty": "P : Finset (Point d)",
+      "type_expr_id": "expr:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:statement-local-type:16369750827150349455",
+      "user_name": "P"
+    },
+    {
+      "branch_tag": null,
+      "fan_out": 3,
+      "formal": "p : Point d",
+      "id": "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:variable:2",
+      "importance": 0.7999999999999999,
+      "importance_origin": "heuristic",
+      "inaccessible_name": false,
+      "introduced_by": "statement",
+      "is_final": false,
+      "is_trivial": false,
+      "kind": "claim",
+      "origin": "lean_env",
+      "pretty": "p : Point d",
+      "proof_role": "technical",
+      "range": {
+        "end": {
+          "column": 47,
+          "line": 207
+        },
+        "start": {
+          "column": 0,
+          "line": 201
+        }
+      },
+      "range_origin": "lean",
+      "role": "variable",
+      "role_origin": "heuristic",
+      "scope_id": "root",
+      "statement_pretty": "p : Point d",
+      "type_expr_id": "expr:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:statement-local-type:14667244170028852146",
+      "user_name": "p"
+    },
+    {
+      "branch_tag": null,
+      "fan_out": 3,
+      "formal": "q : Point d",
+      "id": "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:variable:3",
+      "importance": 0.7999999999999999,
+      "importance_origin": "heuristic",
+      "inaccessible_name": false,
+      "introduced_by": "statement",
+      "is_final": false,
+      "is_trivial": false,
+      "kind": "claim",
+      "origin": "lean_env",
+      "pretty": "q : Point d",
+      "proof_role": "technical",
+      "range": {
+        "end": {
+          "column": 47,
+          "line": 207
+        },
+        "start": {
+          "column": 0,
+          "line": 201
+        }
+      },
+      "range_origin": "lean",
+      "role": "variable",
+      "role_origin": "heuristic",
+      "scope_id": "root",
+      "statement_pretty": "q : Point d",
+      "type_expr_id": "expr:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:statement-local-type:14667244170028852146",
+      "user_name": "q"
+    },
+    {
+      "branch_tag": null,
+      "fan_out": 2,
+      "formal": "p ∈ P",
+      "id": "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:assumption:1",
+      "importance": 0.7166666666666667,
+      "importance_origin": "heuristic",
+      "inaccessible_name": false,
+      "introduced_by": "statement",
+      "is_final": false,
+      "is_trivial": false,
+      "kind": "claim",
+      "origin": "lean_env",
+      "pretty": "p ∈ P",
+      "proof_role": "technical",
+      "range": {
+        "end": {
+          "column": 47,
+          "line": 207
+        },
+        "start": {
+          "column": 0,
+          "line": 201
+        }
+      },
+      "range_origin": "lean",
+      "role": "assumption",
+      "role_origin": "heuristic",
+      "scope_id": "root",
+      "statement_pretty": "p ∈ P",
+      "type_expr_id": "expr:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:statement-local-type:4372471834691213758",
+      "user_name": "hp"
+    },
+    {
+      "branch_tag": null,
+      "fan_out": 3,
+      "formal": "q ∈ P",
+      "id": "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:assumption:2",
+      "importance": 0.7999999999999999,
+      "importance_origin": "heuristic",
+      "inaccessible_name": false,
+      "introduced_by": "statement",
+      "is_final": false,
+      "is_trivial": false,
+      "kind": "claim",
+      "origin": "lean_env",
+      "pretty": "q ∈ P",
+      "proof_role": "technical",
+      "range": {
+        "end": {
+          "column": 47,
+          "line": 207
+        },
+        "start": {
+          "column": 0,
+          "line": 201
+        }
+      },
+      "range_origin": "lean",
+      "role": "assumption",
+      "role_origin": "heuristic",
+      "scope_id": "root",
+      "statement_pretty": "q ∈ P",
+      "type_expr_id": "expr:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:statement-local-type:15413273981003736601",
+      "user_name": "hq"
+    },
+    {
+      "branch_tag": null,
+      "fan_out": 0,
+      "formal": "(MvPolynomial.eval (complexPoint q)) (physicalSeparator P p) = if p = q then 1 else 0",
+      "id": "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:final",
+      "importance": 0.75,
+      "importance_origin": "heuristic",
+      "inaccessible_name": false,
+      "introduced_by": "statement",
+      "is_final": true,
+      "is_trivial": false,
+      "kind": "claim",
+      "origin": "lean_env",
+      "pretty": "(MvPolynomial.eval (complexPoint q)) (physicalSeparator P p) = if p = q then 1 else 0",
+      "proof_role": "main_line",
+      "range": {
+        "end": {
+          "column": 47,
+          "line": 207
+        },
+        "start": {
+          "column": 0,
+          "line": 201
+        }
+      },
+      "range_origin": "lean",
+      "role": "final_goal",
+      "role_origin": "heuristic",
+      "scope_id": "root",
+      "statement_pretty": "(MvPolynomial.eval (complexPoint q)) (physicalSeparator P p) = if p = q then 1 else 0",
+      "type_expr_id": "expr:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:statement-goal:10007606536550243546",
+      "user_name": ""
+    },
+    {
+      "branch_tag": null,
+      "closed_by_automation": false,
+      "comment": null,
+      "depth": 1,
+      "depth_origin": "heuristic",
+      "expr_id": "expr:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:proof-term-5473:3177760461829249000",
+      "fan_out": 1,
+      "hierarchy_origin": "heuristic",
+      "id": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:1",
+      "importance": 0.6633333333333333,
+      "importance_origin": "heuristic",
+      "is_trivial": false,
+      "is_trivial_origin": "heuristic",
+      "justification_type": "other",
+      "kind": "inference",
+      "ordinal": 1,
+      "ordinal_origin": "heuristic",
+      "origin": "lean_infotree",
+      "parent_inference": null,
+      "partial_reason": null,
+      "proof_term_pretty": "if h : p = q then\n  Eq.ndrec (motive := fun {q} =>\n    q ∈ P → (MvPolynomial.eval (complexPoint q)) (physicalSeparator P p) = if p = q then 1 else 0)\n    (fun hq =>\n      of_eq_true\n        (Eq.trans (congr (congrArg Eq (eval_physicalSeparator_self P p)) (ite_eq_left_of_eq_true 1 0 (eq_self p)))\n          (eq_self 1)))\n    h hq\nelse\n  of_eq_true\n    (Eq.trans (congr (congrArg Eq (eval_physicalSeparator_ne hp hq h)) (ite_eq_right_of_eq_false 1 0 (eq_false h)))\n      (eq_self 0))",
+      "range": {
+        "end": {
+          "column": 47,
+          "line": 207
+        },
+        "start": {
+          "column": 2,
+          "line": 203
+        }
+      },
+      "range_origin": "lean",
+      "rewrites": [],
+      "role": "main_line",
+      "role_origin": "heuristic",
+      "scope_id": "root",
+      "scope_origin": "heuristic",
+      "status": "complete",
+      "subproof_step_count": 2,
+      "subproof_term_size": 482,
+      "syntax_kind": "Lean.Parser.Tactic.classical",
+      "tactic_text": "classical\nby_cases h : p = q\n· subst q\n  simp [eval_physicalSeparator_self]\n· simp [h, eval_physicalSeparator_ne hp hq h]",
+      "used_consts": [
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": true,
+          "kind": "instance",
+          "module": "Mathlib.Data.Nat.Cast.Defs",
+          "name": "AddCommMonoidWithOne.toAddMonoidWithOne",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "{R : Type u_2} → [self : AddCommMonoidWithOne R] → AddMonoidWithOne R",
+          "target_role": "instance"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": false,
+          "kind": "instance",
+          "module": "Mathlib.Algebra.Group.Monoid",
+          "name": "AddMonoid.toAddZeroClass",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "{M : Type u_2} → [self : AddMonoid M] → AddZeroClass M",
+          "target_role": "instance"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": false,
+          "kind": "instance",
+          "module": "Mathlib.Algebra.MonoidAlgebra.Defs",
+          "name": "AddMonoidAlgebra.nonAssocSemiring",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "{R : Type u_1} → {M : Type u_4} → [inst : Semiring R] → [AddZeroClass M] → NonAssocSemiring (AddMonoidAlgebra R M)",
+          "target_role": "instance"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": true,
+          "kind": "instance",
+          "module": "Mathlib.Data.Nat.Cast.Defs",
+          "name": "AddMonoidWithOne.toNatCast",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "{R : Type u_2} → [self : AddMonoidWithOne R] → NatCast R",
+          "target_role": "instance"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": true,
+          "kind": "instance",
+          "module": "Mathlib.Algebra.Ring.Defs",
+          "name": "CommSemiring.toSemiring",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "{R : Type u} → [self : CommSemiring R] → Semiring R",
+          "target_role": "instance"
+        },
+        {
+          "docstring": "Complex numbers consist of two `Real`s: a real part `re` and an imaginary part `im`. ",
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "structure",
+          "module": "Mathlib.Basic.Complex.Basic",
+          "name": "Complex",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "type_former",
+          "statement_pretty": "Type",
+          "target_role": "type_former"
+        },
+        {
+          "docstring": "This shortcut instance ensures we do not find `CommSemiring` via the noncomputable\n`Complex.field` instance. ",
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": false,
+          "kind": "instance",
+          "module": "Mathlib.Basic.Complex.Basic",
+          "name": "Complex.instCommSemiring",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "CommSemiring ℂ",
+          "target_role": "instance"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": false,
+          "kind": "instance",
+          "module": "Mathlib.Basic.Complex.Basic",
+          "name": "Complex.instOne",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "One ℂ",
+          "target_role": "instance"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": false,
+          "kind": "instance",
+          "module": "Mathlib.Basic.Complex.Basic",
+          "name": "Complex.instZero",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "Zero ℂ",
+          "target_role": "instance"
+        },
+        {
+          "docstring": "The coercion from `F` to a function. ",
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": true,
+          "kind": "def",
+          "module": "Mathlib.Data.FunLike.Basic",
+          "name": "DFunLike.coe",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "definition",
+          "statement_pretty": "{F : Sort u_1} → {α : outParam (Sort u_2)} → {β : outParam (α → Sort u_3)} → [self : DFunLike F α β] → F → (a : α) → β a",
+          "target_role": "projection"
+        },
+        {
+          "docstring": "The extended nonnegative real numbers. This is usually denoted [0, ∞],\nand is relevant as the codomain of a measure. ",
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "def",
+          "module": "Mathlib.Basic.ENNReal.Basic",
+          "name": "ENNReal",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "definition",
+          "statement_pretty": "Type",
+          "target_role": "definition"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": false,
+          "kind": "instance",
+          "module": "Mathlib.Basic.ENNReal.Basic",
+          "name": "ENNReal.instAddCommMonoidWithOne",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "AddCommMonoidWithOne ENNReal",
+          "target_role": "instance"
+        },
+        {
+          "docstring": "The equality relation. It has one introduction rule, `Eq.refl`.\nWe use `a = b` as notation for `Eq a b`.\nA fundamental property of equality is that it is an equivalence relation.\n```\nvariable (α : Type) (a b c d : α)\nvariable (hab : a = b) (hcb : c = b) (hcd : c = d)\n\nexample : a = d :=\n  Eq.trans (Eq.trans hab (Eq.symm hcb)) hcd\n```\nEquality is much more than an equivalence relation, however. It has the important property that every assertion\nrespects the equivalence, in the sense that we can substitute equal expressions without changing the truth value.\nThat is, given `h1 : a = b` and `h2 : p a`, we can construct a proof for `p b` using substitution: `Eq.subst h1 h2`.\nExample:\n```\nexample (α : Type) (a b : α) (p : α → Prop)\n        (h1 : a = b) (h2 : p a) : p b :=\n  Eq.subst h1 h2\n\nexample (α : Type) (a b : α) (p : α → Prop)\n    (h1 : a = b) (h2 : p a) : p b :=\n  h1 ▸ h2\n```\nThe triangle in the second presentation is a macro built on top of `Eq.subst` and `Eq.symm`, and you can enter it by typing `\\t`.\nFor more information: [Equality](https://lean-lang.org/theorem_proving_in_lean4/quantifiers_and_equality.html#equality)\n\n\nConventions for notations in identifiers:\n\n * The recommended spelling of `=` in identifiers is `eq`.",
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "inductive",
+          "module": "Init.Prelude",
+          "name": "Eq",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "type_former",
+          "statement_pretty": "{α : Sort u_1} → α → α → Prop",
+          "target_role": "type_former"
+        },
+        {
+          "docstring": "Natural numbers less than some upper bound.\n\nIn particular, a `Fin n` is a natural number `i` with the constraint that `i < n`. It is the\ncanonical type with `n` elements.\n",
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "structure",
+          "module": "Init.Prelude",
+          "name": "Fin",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "type_former",
+          "statement_pretty": "ℕ → Type",
+          "target_role": "type_former"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": false,
+          "kind": "instance",
+          "module": "Mathlib.Data.Fintype.Basic",
+          "name": "Fin.fintype",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "(n : ℕ) → Fintype (Fin n)",
+          "target_role": "instance"
+        },
+        {
+          "docstring": "`Finset α` is the type of finite sets of elements of `α`. It is implemented\nas a multiset (a list up to permutation) which has no duplicate elements. ",
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "structure",
+          "module": "Mathlib.Data.Finset.Defs",
+          "name": "Finset",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "type_former",
+          "statement_pretty": "Type u_3 → Type u_3",
+          "target_role": "type_former"
+        },
+        {
+          "docstring": "Convert a finset to a set in the natural way. ",
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": false,
+          "kind": "instance",
+          "module": "Mathlib.Data.Finset.Defs",
+          "name": "Finset.instSetLike",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "{α : Type u_1} → SetLike (Finset α) α",
+          "target_role": "instance"
+        },
+        {
+          "docstring": "`Finsupp α M`, denoted `α →₀ M`, is the type of functions `f : α → M` such that\n`f x = 0` for all but finitely many `x`. ",
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "structure",
+          "module": "Mathlib.Data.Finsupp.Defs",
+          "name": "Finsupp",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "type_former",
+          "statement_pretty": "Type u_8 → (M : Type u_9) → [Zero M] → Type (max u_8 u_9)",
+          "target_role": "type_former"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": false,
+          "kind": "instance",
+          "module": "Mathlib.Algebra.Group.Finsupp",
+          "name": "Finsupp.instAddZeroClass",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "{ι : Type u_1} → {M : Type u_3} → [inst : AddZeroClass M] → AddZeroClass (ι →₀ M)",
+          "target_role": "instance"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": false,
+          "kind": "instance",
+          "module": "Mathlib.Data.Fintype.Defs",
+          "name": "Fintype.decidablePiFintype",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "{α : Type u_4} → {β : α → Type u_3} → [(a : α) → DecidableEq (β a)] → [Fintype α] → DecidableEq ((a : α) → β a)",
+          "target_role": "instance"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": true,
+          "kind": "instance",
+          "module": "Mathlib.Algebra.GroupWithZero.Defs",
+          "name": "MulZeroClass.toZero",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "{M₀ : Type u} → [self : MulZeroClass M₀] → Zero M₀",
+          "target_role": "instance"
+        },
+        {
+          "docstring": "Multivariate polynomial, where `σ` is the index set of the variables and\n`R` is the coefficient ring ",
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "def",
+          "module": "Mathlib.Algebra.MvPolynomial.Basic",
+          "name": "MvPolynomial",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "definition",
+          "statement_pretty": "Type u_1 → (R : Type u_2) → [CommSemiring R] → Type (max u_2 u_1)",
+          "target_role": "definition"
+        },
+        {
+          "docstring": "Evaluate a polynomial `p` given a valuation `f` of all the variables ",
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "def",
+          "module": "Mathlib.Algebra.MvPolynomial.Eval",
+          "name": "MvPolynomial.eval",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "definition",
+          "statement_pretty": "{R : Type u} → {σ : Type u_1} → [inst : CommSemiring R] → (σ → R) → MvPolynomial σ R →+* R",
+          "target_role": "definition"
+        },
+        {
+          "docstring": "The natural numbers, starting at zero.\n\nThis type is special-cased by both the kernel and the compiler, and overridden with an efficient\nimplementation. Both use a fast arbitrary-precision arithmetic library (usually\n[GMP](https://gmplib.org/)); at runtime, `Nat` values that are sufficiently small are unboxed.\n",
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "inductive",
+          "module": "Init.Prelude",
+          "name": "Nat",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "type_former",
+          "statement_pretty": "Type",
+          "target_role": "type_former"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": false,
+          "kind": "instance",
+          "module": "Mathlib.Algebra.Group.Nat.Defs",
+          "name": "Nat.instAddMonoid",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "AddMonoid ℕ",
+          "target_role": "instance"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": false,
+          "kind": "instance",
+          "module": "Mathlib.Algebra.GroupWithZero.Nat",
+          "name": "Nat.instMulZeroClass",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "MulZeroClass ℕ",
+          "target_role": "instance"
+        },
+        {
+          "docstring": "`Not p`, or `¬p`, is the negation of `p`. It is defined to be `p → False`,\nso if your goal is `¬p` you can use `intro h` to turn the goal into\n`h : p ⊢ False`, and if you have `hn : ¬p` and `h : p` then `hn h : False`\nand `(hn h).elim` will prove anything.\nFor more information: [Propositional Logic](https://lean-lang.org/theorem_proving_in_lean4/propositions_and_proofs.html#propositional-logic)\n\n\nConventions for notations in identifiers:\n\n * The recommended spelling of `¬` in identifiers is `not`.",
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "def",
+          "module": "Init.Prelude",
+          "name": "Not",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "definition",
+          "statement_pretty": "Prop → Prop",
+          "target_role": "definition"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "def",
+          "module": "PolynomialIsolation",
+          "name": "OAI.ErdosDistinctDistances.Point",
+          "origin": "lean_infotree",
+          "project": true,
+          "role": "definition",
+          "statement_pretty": "ℕ → Type",
+          "target_role": "definition"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "def",
+          "module": "PolynomialIsolation",
+          "name": "OAI.ErdosDistinctDistances.complexPoint",
+          "origin": "lean_infotree",
+          "project": true,
+          "role": "definition",
+          "statement_pretty": "{d : ℕ} → OAI.ErdosDistinctDistances.Point d → Fin d → ℂ",
+          "target_role": "definition"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "theorem",
+          "module": "PolynomialIsolation",
+          "name": "OAI.ErdosDistinctDistances.eval_physicalSeparator_ne",
+          "origin": "lean_infotree",
+          "project": true,
+          "role": "lemma",
+          "statement_pretty": "∀ {d : ℕ} {P : Finset (OAI.ErdosDistinctDistances.Point d)} {p q : OAI.ErdosDistinctDistances.Point d},\n  p ∈ P →\n    q ∈ P →\n      p ≠ q →\n        (MvPolynomial.eval (OAI.ErdosDistinctDistances.complexPoint q))\n            (OAI.ErdosDistinctDistances.physicalSeparator P p) =\n          0",
+          "target_role": "lemma"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "theorem",
+          "module": "PolynomialIsolation",
+          "name": "OAI.ErdosDistinctDistances.eval_physicalSeparator_self",
+          "origin": "lean_infotree",
+          "project": true,
+          "role": "lemma",
+          "statement_pretty": "∀ {d : ℕ} (P : Finset (OAI.ErdosDistinctDistances.Point d)) (p : OAI.ErdosDistinctDistances.Point d),\n  (MvPolynomial.eval (OAI.ErdosDistinctDistances.complexPoint p)) (OAI.ErdosDistinctDistances.physicalSeparator P p) = 1",
+          "target_role": "lemma"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "def",
+          "module": "PolynomialIsolation",
+          "name": "OAI.ErdosDistinctDistances.physicalSeparator",
+          "origin": "lean_infotree",
+          "project": true,
+          "role": "definition",
+          "statement_pretty": "{d : ℕ} → Finset (OAI.ErdosDistinctDistances.Point d) → OAI.ErdosDistinctDistances.Point d → MvPolynomial (Fin d) ℂ",
+          "target_role": "definition"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": false,
+          "kind": "instance",
+          "module": "Init.Data.Zero",
+          "name": "One.toOfNat1",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "{α : Type u_1} → [One α] → OfNat α 1",
+          "target_role": "instance"
+        },
+        {
+          "docstring": "The type `ℝ` of real numbers constructed as equivalence classes of Cauchy sequences of rational\nnumbers. ",
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "structure",
+          "module": "Mathlib.Basic.Real.Basic",
+          "name": "Real",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "type_former",
+          "statement_pretty": "Type",
+          "target_role": "type_former"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": false,
+          "kind": "instance",
+          "module": "Mathlib.Basic.Real.Basic",
+          "name": "Real.decidableEq",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "(a b : ℝ) → Decidable (a = b)",
+          "target_role": "instance"
+        },
+        {
+          "docstring": "Bundled semiring homomorphisms; use this for bundled ring homomorphisms too.\n\nThis extends from both `MonoidHom` and `MonoidWithZeroHom` in order to put the fields in a\nsensible order, even though `MonoidWithZeroHom` already extends `MonoidHom`. ",
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "structure",
+          "module": "Mathlib.Algebra.Ring.Hom.Defs",
+          "name": "RingHom",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "type_former",
+          "statement_pretty": "(α : Type u_5) → (β : Type u_6) → [NonAssocSemiring α] → [NonAssocSemiring β] → Type (max u_5 u_6)",
+          "target_role": "type_former"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": false,
+          "kind": "instance",
+          "module": "Mathlib.Algebra.Ring.Hom.Defs",
+          "name": "RingHom.instFunLike",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "{α : Type u_2} → {β : Type u_3} → {x : NonAssocSemiring α} → {x_1 : NonAssocSemiring β} → FunLike (α →+* β) α β",
+          "target_role": "instance"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": false,
+          "kind": "instance",
+          "module": "Mathlib.Algebra.Ring.Defs",
+          "name": "Semiring.toNonAssocSemiring",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "{α : Type u} → [self : Semiring α] → NonAssocSemiring α",
+          "target_role": "instance"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": false,
+          "kind": "instance",
+          "module": "Mathlib.Data.SetLike.Basic",
+          "name": "SetLike.instMembership",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "{A : Type u_1} → {B : Type u_2} → [i : SetLike A B] → Membership B A",
+          "target_role": "instance"
+        },
+        {
+          "docstring": "`True` is a proposition and has only an introduction rule, `True.intro : True`.\nIn other words, `True` is simply true, and has a canonical proof, `True.intro`\nFor more information: [Propositional Logic](https://lean-lang.org/theorem_proving_in_lean4/propositions_and_proofs.html#propositional-logic)\n",
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "inductive",
+          "module": "Init.Prelude",
+          "name": "True",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "type_former",
+          "statement_pretty": "Prop",
+          "target_role": "type_former"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": false,
+          "kind": "instance",
+          "module": "Mathlib.Analysis.Normed.Lp.WithLp",
+          "name": "WithLp.instDecidableEq",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "(p : ENNReal) → (V : Type u_4) → [DecidableEq V] → DecidableEq (WithLp p V)",
+          "target_role": "instance"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": false,
+          "kind": "instance",
+          "module": "Init.Data.Zero",
+          "name": "Zero.toOfNat0",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "{α : Type u_1} → [Zero α] → OfNat α 0",
+          "target_role": "instance"
+        },
+        {
+          "docstring": "\"Dependent\" if-then-else, normally written via the notation `if h : c then t(h) else e(h)`,\nis sugar for `dite c (fun h => t(h)) (fun h => e(h))`, and it is the same as\n`if c then t else e` except that `t` is allowed to depend on a proof `h : c`,\nand `e` can depend on `h : ¬c`. (Both branches use the same name for the hypothesis,\neven though it has different types in the two cases.)\n\nWe use this to be able to communicate the if-then-else condition to the branches.\nFor example, `Array.get arr i h` expects a proof `h : i < arr.size` in order to\navoid a bounds check, so you can write `if h : i < arr.size then arr.get i h else ...`\nto avoid the bounds check inside the if branch. (Of course in this case we have only\nlifted the check into an explicit `if`, but we could also use this proof multiple times\nor derive `i < arr.size` from some other proposition that we are checking in the `if`.)\n\n\nConventions for notations in identifiers:\n\n * The recommended spelling of `if h : c then t else e` in identifiers is `dite` (use `left` for `t` and `right` for `e`).",
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "def",
+          "module": "Init.Prelude",
+          "name": "dite",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "definition",
+          "statement_pretty": "{α : Sort u} → (c : Prop) → [h : Decidable c] → (c → α) → (¬c → α) → α",
+          "target_role": "definition"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "theorem",
+          "module": "Init.SimpLemmas",
+          "name": "eq_false",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "lemma",
+          "statement_pretty": "∀ {p : Prop}, ¬p → p = False",
+          "target_role": "lemma"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "theorem",
+          "module": "Init.SimpLemmas",
+          "name": "eq_self",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "lemma",
+          "statement_pretty": "∀ {α : Sort u_1} (a : α), (a = a) = True",
+          "target_role": "lemma"
+        },
+        {
+          "docstring": "`if c then t else e` is notation for `ite c t e`, \"if-then-else\", which decides to\nreturn `t` or `e` depending on whether `c` is true or false. The explicit argument\n`c : Prop` does not have any actual computational content, but there is an additional\n`[Decidable c]` argument synthesized by typeclass inference which actually\ndetermines how to evaluate `c` to true or false. Write `if h : c then t else e`\ninstead for a \"dependent if-then-else\" `dite`, which allows `t`/`e` to use the fact\nthat `c` is true/false.\n\n\nConventions for notations in identifiers:\n\n * The recommended spelling of `if c then t else e` in identifiers is `ite` (use `left` for `t` and `right` for `e`).",
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "def",
+          "module": "Init.Prelude",
+          "name": "ite",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "definition",
+          "statement_pretty": "{α : Sort u} → (c : Prop) → [h : Decidable c] → α → α → α",
+          "target_role": "definition"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "theorem",
+          "module": "Init.SimpLemmas",
+          "name": "ite_eq_left_of_eq_true",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "lemma",
+          "statement_pretty": "∀ {α : Sort u} {c : Prop} {x : Decidable c} (a b : α), c = True → (if c then a else b) = a",
+          "target_role": "lemma"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "theorem",
+          "module": "Init.SimpLemmas",
+          "name": "ite_eq_right_of_eq_false",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "lemma",
+          "statement_pretty": "∀ {α : Sort u} {c : Prop} {x : Decidable c} (a b : α), c = False → (if c then a else b) = b",
+          "target_role": "lemma"
+        }
+      ],
+      "used_fvars": [
+        "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:assumption:1",
+        "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:assumption:2",
+        "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:variable:0",
+        "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:variable:1",
+        "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:variable:2",
+        "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:variable:3"
+      ]
+    },
+    {
+      "declaration_kind": "instance",
+      "docstring": null,
+      "external": true,
+      "id": "decl:external:AddCommMonoidWithOne.toAddMonoidWithOne",
+      "kind": "decl",
+      "module": "Mathlib.Data.Nat.Cast.Defs",
+      "name": "AddCommMonoidWithOne.toAddMonoidWithOne",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "{R : Type u_2} → [self : AddCommMonoidWithOne R] → AddMonoidWithOne R",
+      "target_role": "instance"
+    },
+    {
+      "declaration_kind": "instance",
+      "docstring": null,
+      "external": true,
+      "id": "decl:external:AddMonoid.toAddZeroClass",
+      "kind": "decl",
+      "module": "Mathlib.Algebra.Group.Monoid",
+      "name": "AddMonoid.toAddZeroClass",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "{M : Type u_2} → [self : AddMonoid M] → AddZeroClass M",
+      "target_role": "instance"
+    },
+    {
+      "declaration_kind": "instance",
+      "docstring": null,
+      "external": true,
+      "id": "decl:external:AddMonoidAlgebra.nonAssocSemiring",
+      "kind": "decl",
+      "module": "Mathlib.Algebra.MonoidAlgebra.Defs",
+      "name": "AddMonoidAlgebra.nonAssocSemiring",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "{R : Type u_1} → {M : Type u_4} → [inst : Semiring R] → [AddZeroClass M] → NonAssocSemiring (AddMonoidAlgebra R M)",
+      "target_role": "instance"
+    },
+    {
+      "declaration_kind": "instance",
+      "docstring": null,
+      "external": true,
+      "id": "decl:external:AddMonoidWithOne.toNatCast",
+      "kind": "decl",
+      "module": "Mathlib.Data.Nat.Cast.Defs",
+      "name": "AddMonoidWithOne.toNatCast",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "{R : Type u_2} → [self : AddMonoidWithOne R] → NatCast R",
+      "target_role": "instance"
+    },
+    {
+      "declaration_kind": "instance",
+      "docstring": null,
+      "external": true,
+      "id": "decl:external:CommSemiring.toSemiring",
+      "kind": "decl",
+      "module": "Mathlib.Algebra.Ring.Defs",
+      "name": "CommSemiring.toSemiring",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "{R : Type u} → [self : CommSemiring R] → Semiring R",
+      "target_role": "instance"
+    },
+    {
+      "declaration_kind": "structure",
+      "docstring": "Complex numbers consist of two `Real`s: a real part `re` and an imaginary part `im`. ",
+      "external": true,
+      "id": "decl:external:Complex",
+      "kind": "decl",
+      "module": "Mathlib.Basic.Complex.Basic",
+      "name": "Complex",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "Type",
+      "target_role": "type_former"
+    },
+    {
+      "declaration_kind": "instance",
+      "docstring": "This shortcut instance ensures we do not find `CommSemiring` via the noncomputable\n`Complex.field` instance. ",
+      "external": true,
+      "id": "decl:external:Complex.instCommSemiring",
+      "kind": "decl",
+      "module": "Mathlib.Basic.Complex.Basic",
+      "name": "Complex.instCommSemiring",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "CommSemiring ℂ",
+      "target_role": "instance"
+    },
+    {
+      "declaration_kind": "instance",
+      "docstring": null,
+      "external": true,
+      "id": "decl:external:Complex.instOne",
+      "kind": "decl",
+      "module": "Mathlib.Basic.Complex.Basic",
+      "name": "Complex.instOne",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "One ℂ",
+      "target_role": "instance"
+    },
+    {
+      "declaration_kind": "instance",
+      "docstring": null,
+      "external": true,
+      "id": "decl:external:Complex.instZero",
+      "kind": "decl",
+      "module": "Mathlib.Basic.Complex.Basic",
+      "name": "Complex.instZero",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "Zero ℂ",
+      "target_role": "instance"
+    },
+    {
+      "declaration_kind": "def",
+      "docstring": "The coercion from `F` to a function. ",
+      "external": true,
+      "id": "decl:external:DFunLike.coe",
+      "kind": "decl",
+      "module": "Mathlib.Data.FunLike.Basic",
+      "name": "DFunLike.coe",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "{F : Sort u_1} → {α : outParam (Sort u_2)} → {β : outParam (α → Sort u_3)} → [self : DFunLike F α β] → F → (a : α) → β a",
+      "target_role": "projection"
+    },
+    {
+      "declaration_kind": "def",
+      "docstring": "The extended nonnegative real numbers. This is usually denoted [0, ∞],\nand is relevant as the codomain of a measure. ",
+      "external": true,
+      "id": "decl:external:ENNReal",
+      "kind": "decl",
+      "module": "Mathlib.Basic.ENNReal.Basic",
+      "name": "ENNReal",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "Type",
+      "target_role": "definition"
+    },
+    {
+      "declaration_kind": "instance",
+      "docstring": null,
+      "external": true,
+      "id": "decl:external:ENNReal.instAddCommMonoidWithOne",
+      "kind": "decl",
+      "module": "Mathlib.Basic.ENNReal.Basic",
+      "name": "ENNReal.instAddCommMonoidWithOne",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "AddCommMonoidWithOne ENNReal",
+      "target_role": "instance"
+    },
+    {
+      "declaration_kind": "inductive",
+      "docstring": "The equality relation. It has one introduction rule, `Eq.refl`.\nWe use `a = b` as notation for `Eq a b`.\nA fundamental property of equality is that it is an equivalence relation.\n```\nvariable (α : Type) (a b c d : α)\nvariable (hab : a = b) (hcb : c = b) (hcd : c = d)\n\nexample : a = d :=\n  Eq.trans (Eq.trans hab (Eq.symm hcb)) hcd\n```\nEquality is much more than an equivalence relation, however. It has the important property that every assertion\nrespects the equivalence, in the sense that we can substitute equal expressions without changing the truth value.\nThat is, given `h1 : a = b` and `h2 : p a`, we can construct a proof for `p b` using substitution: `Eq.subst h1 h2`.\nExample:\n```\nexample (α : Type) (a b : α) (p : α → Prop)\n        (h1 : a = b) (h2 : p a) : p b :=\n  Eq.subst h1 h2\n\nexample (α : Type) (a b : α) (p : α → Prop)\n    (h1 : a = b) (h2 : p a) : p b :=\n  h1 ▸ h2\n```\nThe triangle in the second presentation is a macro built on top of `Eq.subst` and `Eq.symm`, and you can enter it by typing `\\t`.\nFor more information: [Equality](https://lean-lang.org/theorem_proving_in_lean4/quantifiers_and_equality.html#equality)\n\n\nConventions for notations in identifiers:\n\n * The recommended spelling of `=` in identifiers is `eq`.",
+      "external": true,
+      "id": "decl:external:Eq",
+      "kind": "decl",
+      "module": "Init.Prelude",
+      "name": "Eq",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "{α : Sort u_1} → α → α → Prop",
+      "target_role": "type_former"
+    },
+    {
+      "declaration_kind": "structure",
+      "docstring": "Natural numbers less than some upper bound.\n\nIn particular, a `Fin n` is a natural number `i` with the constraint that `i < n`. It is the\ncanonical type with `n` elements.\n",
+      "external": true,
+      "id": "decl:external:Fin",
+      "kind": "decl",
+      "module": "Init.Prelude",
+      "name": "Fin",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "ℕ → Type",
+      "target_role": "type_former"
+    },
+    {
+      "declaration_kind": "instance",
+      "docstring": null,
+      "external": true,
+      "id": "decl:external:Fin.fintype",
+      "kind": "decl",
+      "module": "Mathlib.Data.Fintype.Basic",
+      "name": "Fin.fintype",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "(n : ℕ) → Fintype (Fin n)",
+      "target_role": "instance"
+    },
+    {
+      "declaration_kind": "structure",
+      "docstring": "`Finset α` is the type of finite sets of elements of `α`. It is implemented\nas a multiset (a list up to permutation) which has no duplicate elements. ",
+      "external": true,
+      "id": "decl:external:Finset",
+      "kind": "decl",
+      "module": "Mathlib.Data.Finset.Defs",
+      "name": "Finset",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "Type u_3 → Type u_3",
+      "target_role": "type_former"
+    },
+    {
+      "declaration_kind": "instance",
+      "docstring": "Convert a finset to a set in the natural way. ",
+      "external": true,
+      "id": "decl:external:Finset.instSetLike",
+      "kind": "decl",
+      "module": "Mathlib.Data.Finset.Defs",
+      "name": "Finset.instSetLike",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "{α : Type u_1} → SetLike (Finset α) α",
+      "target_role": "instance"
+    },
+    {
+      "declaration_kind": "structure",
+      "docstring": "`Finsupp α M`, denoted `α →₀ M`, is the type of functions `f : α → M` such that\n`f x = 0` for all but finitely many `x`. ",
+      "external": true,
+      "id": "decl:external:Finsupp",
+      "kind": "decl",
+      "module": "Mathlib.Data.Finsupp.Defs",
+      "name": "Finsupp",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "Type u_8 → (M : Type u_9) → [Zero M] → Type (max u_8 u_9)",
+      "target_role": "type_former"
+    },
+    {
+      "declaration_kind": "instance",
+      "docstring": null,
+      "external": true,
+      "id": "decl:external:Finsupp.instAddZeroClass",
+      "kind": "decl",
+      "module": "Mathlib.Algebra.Group.Finsupp",
+      "name": "Finsupp.instAddZeroClass",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "{ι : Type u_1} → {M : Type u_3} → [inst : AddZeroClass M] → AddZeroClass (ι →₀ M)",
+      "target_role": "instance"
+    },
+    {
+      "declaration_kind": "instance",
+      "docstring": null,
+      "external": true,
+      "id": "decl:external:Fintype.decidablePiFintype",
+      "kind": "decl",
+      "module": "Mathlib.Data.Fintype.Defs",
+      "name": "Fintype.decidablePiFintype",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "{α : Type u_4} → {β : α → Type u_3} → [(a : α) → DecidableEq (β a)] → [Fintype α] → DecidableEq ((a : α) → β a)",
+      "target_role": "instance"
+    },
+    {
+      "declaration_kind": "instance",
+      "docstring": null,
+      "external": true,
+      "id": "decl:external:MulZeroClass.toZero",
+      "kind": "decl",
+      "module": "Mathlib.Algebra.GroupWithZero.Defs",
+      "name": "MulZeroClass.toZero",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "{M₀ : Type u} → [self : MulZeroClass M₀] → Zero M₀",
+      "target_role": "instance"
+    },
+    {
+      "declaration_kind": "def",
+      "docstring": "Multivariate polynomial, where `σ` is the index set of the variables and\n`R` is the coefficient ring ",
+      "external": true,
+      "id": "decl:external:MvPolynomial",
+      "kind": "decl",
+      "module": "Mathlib.Algebra.MvPolynomial.Basic",
+      "name": "MvPolynomial",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "Type u_1 → (R : Type u_2) → [CommSemiring R] → Type (max u_2 u_1)",
+      "target_role": "definition"
+    },
+    {
+      "declaration_kind": "def",
+      "docstring": "Evaluate a polynomial `p` given a valuation `f` of all the variables ",
+      "external": true,
+      "id": "decl:external:MvPolynomial.eval",
+      "kind": "decl",
+      "module": "Mathlib.Algebra.MvPolynomial.Eval",
+      "name": "MvPolynomial.eval",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "{R : Type u} → {σ : Type u_1} → [inst : CommSemiring R] → (σ → R) → MvPolynomial σ R →+* R",
+      "target_role": "definition"
+    },
+    {
+      "declaration_kind": "inductive",
+      "docstring": "The natural numbers, starting at zero.\n\nThis type is special-cased by both the kernel and the compiler, and overridden with an efficient\nimplementation. Both use a fast arbitrary-precision arithmetic library (usually\n[GMP](https://gmplib.org/)); at runtime, `Nat` values that are sufficiently small are unboxed.\n",
+      "external": true,
+      "id": "decl:external:Nat",
+      "kind": "decl",
+      "module": "Init.Prelude",
+      "name": "Nat",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "Type",
+      "target_role": "type_former"
+    },
+    {
+      "declaration_kind": "instance",
+      "docstring": null,
+      "external": true,
+      "id": "decl:external:Nat.instAddMonoid",
+      "kind": "decl",
+      "module": "Mathlib.Algebra.Group.Nat.Defs",
+      "name": "Nat.instAddMonoid",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "AddMonoid ℕ",
+      "target_role": "instance"
+    },
+    {
+      "declaration_kind": "instance",
+      "docstring": null,
+      "external": true,
+      "id": "decl:external:Nat.instMulZeroClass",
+      "kind": "decl",
+      "module": "Mathlib.Algebra.GroupWithZero.Nat",
+      "name": "Nat.instMulZeroClass",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "MulZeroClass ℕ",
+      "target_role": "instance"
+    },
+    {
+      "declaration_kind": "def",
+      "docstring": "`Not p`, or `¬p`, is the negation of `p`. It is defined to be `p → False`,\nso if your goal is `¬p` you can use `intro h` to turn the goal into\n`h : p ⊢ False`, and if you have `hn : ¬p` and `h : p` then `hn h : False`\nand `(hn h).elim` will prove anything.\nFor more information: [Propositional Logic](https://lean-lang.org/theorem_proving_in_lean4/propositions_and_proofs.html#propositional-logic)\n\n\nConventions for notations in identifiers:\n\n * The recommended spelling of `¬` in identifiers is `not`.",
+      "external": true,
+      "id": "decl:external:Not",
+      "kind": "decl",
+      "module": "Init.Prelude",
+      "name": "Not",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "Prop → Prop",
+      "target_role": "definition"
+    },
+    {
+      "declaration_kind": "def",
+      "docstring": null,
+      "external": false,
+      "id": "decl:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.Point",
+      "kind": "decl",
+      "module": "PolynomialIsolation",
+      "name": "OAI.ErdosDistinctDistances.Point",
+      "origin": "lean_env",
+      "project": true,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "ℕ → Type",
+      "target_role": "definition"
+    },
+    {
+      "declaration_kind": "def",
+      "docstring": null,
+      "external": false,
+      "id": "decl:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.complexPoint",
+      "kind": "decl",
+      "module": "PolynomialIsolation",
+      "name": "OAI.ErdosDistinctDistances.complexPoint",
+      "origin": "lean_env",
+      "project": true,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "{d : ℕ} → OAI.ErdosDistinctDistances.Point d → Fin d → ℂ",
+      "target_role": "definition"
+    },
+    {
+      "declaration_kind": "theorem",
+      "docstring": null,
+      "external": false,
+      "id": "decl:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator_ne",
+      "kind": "decl",
+      "module": "PolynomialIsolation",
+      "name": "OAI.ErdosDistinctDistances.eval_physicalSeparator_ne",
+      "origin": "lean_env",
+      "project": true,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "∀ {d : ℕ} {P : Finset (OAI.ErdosDistinctDistances.Point d)} {p q : OAI.ErdosDistinctDistances.Point d},\n  p ∈ P →\n    q ∈ P →\n      p ≠ q →\n        (MvPolynomial.eval (OAI.ErdosDistinctDistances.complexPoint q))\n            (OAI.ErdosDistinctDistances.physicalSeparator P p) =\n          0",
+      "target_role": "lemma"
+    },
+    {
+      "declaration_kind": "theorem",
+      "docstring": null,
+      "external": false,
+      "id": "decl:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator_self",
+      "kind": "decl",
+      "module": "PolynomialIsolation",
+      "name": "OAI.ErdosDistinctDistances.eval_physicalSeparator_self",
+      "origin": "lean_env",
+      "project": true,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "∀ {d : ℕ} (P : Finset (OAI.ErdosDistinctDistances.Point d)) (p : OAI.ErdosDistinctDistances.Point d),\n  (MvPolynomial.eval (OAI.ErdosDistinctDistances.complexPoint p)) (OAI.ErdosDistinctDistances.physicalSeparator P p) = 1",
+      "target_role": "lemma"
+    },
+    {
+      "declaration_kind": "def",
+      "docstring": null,
+      "external": false,
+      "id": "decl:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.physicalSeparator",
+      "kind": "decl",
+      "module": "PolynomialIsolation",
+      "name": "OAI.ErdosDistinctDistances.physicalSeparator",
+      "origin": "lean_env",
+      "project": true,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "{d : ℕ} → Finset (OAI.ErdosDistinctDistances.Point d) → OAI.ErdosDistinctDistances.Point d → MvPolynomial (Fin d) ℂ",
+      "target_role": "definition"
+    },
+    {
+      "declaration_kind": "instance",
+      "docstring": null,
+      "external": true,
+      "id": "decl:external:One.toOfNat1",
+      "kind": "decl",
+      "module": "Init.Data.Zero",
+      "name": "One.toOfNat1",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "{α : Type u_1} → [One α] → OfNat α 1",
+      "target_role": "instance"
+    },
+    {
+      "declaration_kind": "structure",
+      "docstring": "The type `ℝ` of real numbers constructed as equivalence classes of Cauchy sequences of rational\nnumbers. ",
+      "external": true,
+      "id": "decl:external:Real",
+      "kind": "decl",
+      "module": "Mathlib.Basic.Real.Basic",
+      "name": "Real",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "Type",
+      "target_role": "type_former"
+    },
+    {
+      "declaration_kind": "instance",
+      "docstring": null,
+      "external": true,
+      "id": "decl:external:Real.decidableEq",
+      "kind": "decl",
+      "module": "Mathlib.Basic.Real.Basic",
+      "name": "Real.decidableEq",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "(a b : ℝ) → Decidable (a = b)",
+      "target_role": "instance"
+    },
+    {
+      "declaration_kind": "structure",
+      "docstring": "Bundled semiring homomorphisms; use this for bundled ring homomorphisms too.\n\nThis extends from both `MonoidHom` and `MonoidWithZeroHom` in order to put the fields in a\nsensible order, even though `MonoidWithZeroHom` already extends `MonoidHom`. ",
+      "external": true,
+      "id": "decl:external:RingHom",
+      "kind": "decl",
+      "module": "Mathlib.Algebra.Ring.Hom.Defs",
+      "name": "RingHom",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "(α : Type u_5) → (β : Type u_6) → [NonAssocSemiring α] → [NonAssocSemiring β] → Type (max u_5 u_6)",
+      "target_role": "type_former"
+    },
+    {
+      "declaration_kind": "instance",
+      "docstring": null,
+      "external": true,
+      "id": "decl:external:RingHom.instFunLike",
+      "kind": "decl",
+      "module": "Mathlib.Algebra.Ring.Hom.Defs",
+      "name": "RingHom.instFunLike",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "{α : Type u_2} → {β : Type u_3} → {x : NonAssocSemiring α} → {x_1 : NonAssocSemiring β} → FunLike (α →+* β) α β",
+      "target_role": "instance"
+    },
+    {
+      "declaration_kind": "instance",
+      "docstring": null,
+      "external": true,
+      "id": "decl:external:Semiring.toNonAssocSemiring",
+      "kind": "decl",
+      "module": "Mathlib.Algebra.Ring.Defs",
+      "name": "Semiring.toNonAssocSemiring",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "{α : Type u} → [self : Semiring α] → NonAssocSemiring α",
+      "target_role": "instance"
+    },
+    {
+      "declaration_kind": "instance",
+      "docstring": null,
+      "external": true,
+      "id": "decl:external:SetLike.instMembership",
+      "kind": "decl",
+      "module": "Mathlib.Data.SetLike.Basic",
+      "name": "SetLike.instMembership",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "{A : Type u_1} → {B : Type u_2} → [i : SetLike A B] → Membership B A",
+      "target_role": "instance"
+    },
+    {
+      "declaration_kind": "inductive",
+      "docstring": "`True` is a proposition and has only an introduction rule, `True.intro : True`.\nIn other words, `True` is simply true, and has a canonical proof, `True.intro`\nFor more information: [Propositional Logic](https://lean-lang.org/theorem_proving_in_lean4/propositions_and_proofs.html#propositional-logic)\n",
+      "external": true,
+      "id": "decl:external:True",
+      "kind": "decl",
+      "module": "Init.Prelude",
+      "name": "True",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "Prop",
+      "target_role": "type_former"
+    },
+    {
+      "declaration_kind": "instance",
+      "docstring": null,
+      "external": true,
+      "id": "decl:external:WithLp.instDecidableEq",
+      "kind": "decl",
+      "module": "Mathlib.Analysis.Normed.Lp.WithLp",
+      "name": "WithLp.instDecidableEq",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "(p : ENNReal) → (V : Type u_4) → [DecidableEq V] → DecidableEq (WithLp p V)",
+      "target_role": "instance"
+    },
+    {
+      "declaration_kind": "instance",
+      "docstring": null,
+      "external": true,
+      "id": "decl:external:Zero.toOfNat0",
+      "kind": "decl",
+      "module": "Init.Data.Zero",
+      "name": "Zero.toOfNat0",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "{α : Type u_1} → [Zero α] → OfNat α 0",
+      "target_role": "instance"
+    },
+    {
+      "declaration_kind": "def",
+      "docstring": "\"Dependent\" if-then-else, normally written via the notation `if h : c then t(h) else e(h)`,\nis sugar for `dite c (fun h => t(h)) (fun h => e(h))`, and it is the same as\n`if c then t else e` except that `t` is allowed to depend on a proof `h : c`,\nand `e` can depend on `h : ¬c`. (Both branches use the same name for the hypothesis,\neven though it has different types in the two cases.)\n\nWe use this to be able to communicate the if-then-else condition to the branches.\nFor example, `Array.get arr i h` expects a proof `h : i < arr.size` in order to\navoid a bounds check, so you can write `if h : i < arr.size then arr.get i h else ...`\nto avoid the bounds check inside the if branch. (Of course in this case we have only\nlifted the check into an explicit `if`, but we could also use this proof multiple times\nor derive `i < arr.size` from some other proposition that we are checking in the `if`.)\n\n\nConventions for notations in identifiers:\n\n * The recommended spelling of `if h : c then t else e` in identifiers is `dite` (use `left` for `t` and `right` for `e`).",
+      "external": true,
+      "id": "decl:external:dite",
+      "kind": "decl",
+      "module": "Init.Prelude",
+      "name": "dite",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "{α : Sort u} → (c : Prop) → [h : Decidable c] → (c → α) → (¬c → α) → α",
+      "target_role": "definition"
+    },
+    {
+      "declaration_kind": "theorem",
+      "docstring": null,
+      "external": true,
+      "id": "decl:external:eq_false",
+      "kind": "decl",
+      "module": "Init.SimpLemmas",
+      "name": "eq_false",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "∀ {p : Prop}, ¬p → p = False",
+      "target_role": "lemma"
+    },
+    {
+      "declaration_kind": "theorem",
+      "docstring": null,
+      "external": true,
+      "id": "decl:external:eq_self",
+      "kind": "decl",
+      "module": "Init.SimpLemmas",
+      "name": "eq_self",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "∀ {α : Sort u_1} (a : α), (a = a) = True",
+      "target_role": "lemma"
+    },
+    {
+      "declaration_kind": "def",
+      "docstring": "`if c then t else e` is notation for `ite c t e`, \"if-then-else\", which decides to\nreturn `t` or `e` depending on whether `c` is true or false. The explicit argument\n`c : Prop` does not have any actual computational content, but there is an additional\n`[Decidable c]` argument synthesized by typeclass inference which actually\ndetermines how to evaluate `c` to true or false. Write `if h : c then t else e`\ninstead for a \"dependent if-then-else\" `dite`, which allows `t`/`e` to use the fact\nthat `c` is true/false.\n\n\nConventions for notations in identifiers:\n\n * The recommended spelling of `if c then t else e` in identifiers is `ite` (use `left` for `t` and `right` for `e`).",
+      "external": true,
+      "id": "decl:external:ite",
+      "kind": "decl",
+      "module": "Init.Prelude",
+      "name": "ite",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "{α : Sort u} → (c : Prop) → [h : Decidable c] → α → α → α",
+      "target_role": "definition"
+    },
+    {
+      "declaration_kind": "theorem",
+      "docstring": null,
+      "external": true,
+      "id": "decl:external:ite_eq_left_of_eq_true",
+      "kind": "decl",
+      "module": "Init.SimpLemmas",
+      "name": "ite_eq_left_of_eq_true",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "∀ {α : Sort u} {c : Prop} {x : Decidable c} (a b : α), c = True → (if c then a else b) = a",
+      "target_role": "lemma"
+    },
+    {
+      "declaration_kind": "theorem",
+      "docstring": null,
+      "external": true,
+      "id": "decl:external:ite_eq_right_of_eq_false",
+      "kind": "decl",
+      "module": "Init.SimpLemmas",
+      "name": "ite_eq_right_of_eq_false",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "∀ {α : Sort u} {c : Prop} {x : Decidable c} (a b : α), c = False → (if c then a else b) = b",
+      "target_role": "lemma"
+    },
+    {
+      "branch_tag": "bullet:205",
+      "fan_out": 0,
+      "formal": "∀ {p q : Point d}, p ∈ P → q ∈ P → (MvPolynomial.eval (complexPoint q)) (physicalSeparator P p) = if p = q then 1 else 0",
+      "id": "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:intermediate:2:12",
+      "importance": 0.1,
+      "importance_origin": "heuristic",
+      "inaccessible_name": false,
+      "introduced_by": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:2",
+      "is_final": false,
+      "is_trivial": false,
+      "kind": "claim",
+      "origin": "lean_infotree",
+      "pretty": "∀ {p q : Point d}, p ∈ P → q ∈ P → (MvPolynomial.eval (complexPoint q)) (physicalSeparator P p) = if p = q then 1 else 0",
+      "proof_role": "technical",
+      "range": {
+        "end": {
+          "column": 11,
+          "line": 205
+        },
+        "start": {
+          "column": 4,
+          "line": 205
+        }
+      },
+      "range_origin": "lean",
+      "role": "assumption",
+      "role_origin": "heuristic",
+      "scope_id": "root/bullet:205",
+      "statement_pretty": "∀ {p q : Point d}, p ∈ P → q ∈ P → (MvPolynomial.eval (complexPoint q)) (physicalSeparator P p) = if p = q then 1 else 0",
+      "type_expr_id": "expr:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:local-type:16183971822095885266",
+      "user_name": "eval_physicalSeparator"
+    },
+    {
+      "branch_tag": "bullet:205",
+      "fan_out": 1,
+      "formal": "p = q",
+      "id": "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:intermediate:2:13",
+      "importance": 0.18333333333333335,
+      "importance_origin": "heuristic",
+      "inaccessible_name": false,
+      "introduced_by": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:2",
+      "is_final": false,
+      "is_trivial": false,
+      "kind": "claim",
+      "origin": "lean_infotree",
+      "pretty": "p = q",
+      "proof_role": "technical",
+      "range": {
+        "end": {
+          "column": 11,
+          "line": 205
+        },
+        "start": {
+          "column": 4,
+          "line": 205
+        }
+      },
+      "range_origin": "lean",
+      "role": "assumption",
+      "role_origin": "heuristic",
+      "scope_id": "root/bullet:205",
+      "statement_pretty": "p = q",
+      "type_expr_id": "expr:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:local-type:11266332218872489903",
+      "user_name": "h"
+    },
+    {
+      "branch_tag": "bullet:205",
+      "fan_out": 0,
+      "formal": "p ∈ P",
+      "id": "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:intermediate:2:14",
+      "importance": 0.1,
+      "importance_origin": "heuristic",
+      "inaccessible_name": false,
+      "introduced_by": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:2",
+      "is_final": false,
+      "is_trivial": false,
+      "kind": "claim",
+      "origin": "lean_infotree",
+      "pretty": "p ∈ P",
+      "proof_role": "case_branch",
+      "range": {
+        "end": {
+          "column": 11,
+          "line": 205
+        },
+        "start": {
+          "column": 4,
+          "line": 205
+        }
+      },
+      "range_origin": "lean",
+      "role": "intermediate",
+      "role_origin": "heuristic",
+      "scope_id": "root/bullet:205",
+      "statement_pretty": "p ∈ P",
+      "type_expr_id": "expr:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:local-type:16940579980254872579",
+      "user_name": "hq"
+    },
+    {
+      "branch_tag": "bullet:205",
+      "closed_by_automation": false,
+      "comment": null,
+      "depth": 2,
+      "depth_origin": "heuristic",
+      "expr_id": "expr:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:proof-term-5445:289037655399435746",
+      "fan_out": 1,
+      "hierarchy_origin": "heuristic",
+      "id": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:2",
+      "importance": 0.15666666666666668,
+      "importance_origin": "heuristic",
+      "is_trivial": false,
+      "is_trivial_origin": "heuristic",
+      "justification_type": "other",
+      "kind": "inference",
+      "ordinal": 1,
+      "ordinal_origin": "heuristic",
+      "origin": "lean_infotree",
+      "parent_inference": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:1",
+      "partial_reason": null,
+      "proof_term_pretty": "?pos✝ hq",
+      "range": {
+        "end": {
+          "column": 11,
+          "line": 205
+        },
+        "start": {
+          "column": 4,
+          "line": 205
+        }
+      },
+      "range_origin": "lean",
+      "rewrites": [],
+      "role": "case_branch",
+      "role_origin": "heuristic",
+      "scope_id": "root/bullet:205",
+      "scope_origin": "heuristic",
+      "status": "complete",
+      "subproof_step_count": 1,
+      "subproof_term_size": 8,
+      "syntax_kind": "Lean.Parser.Tactic.subst",
+      "tactic_text": "subst q",
+      "used_consts": [],
+      "used_fvars": [
+        "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:assumption:2",
+        "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:intermediate:2:13",
+        "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:variable:3"
+      ]
+    },
+    {
+      "branch_tag": "bullet:205",
+      "closed_by_automation": true,
+      "comment": null,
+      "depth": 2,
+      "depth_origin": "heuristic",
+      "expr_id": "expr:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:proof-term-5451:15194803923001071687",
+      "fan_out": 1,
+      "hierarchy_origin": "heuristic",
+      "id": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:3",
+      "importance": 0.5666666666666667,
+      "importance_origin": "heuristic",
+      "is_trivial": false,
+      "is_trivial_origin": "heuristic",
+      "justification_type": "automation:simp",
+      "kind": "inference",
+      "ordinal": 2,
+      "ordinal_origin": "heuristic",
+      "origin": "lean_infotree",
+      "parent_inference": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:1",
+      "partial_reason": null,
+      "proof_term_pretty": "of_eq_true\n  (Eq.trans (congr (congrArg Eq (eval_physicalSeparator_self P p)) (ite_eq_left_of_eq_true 1 0 (eq_self p)))\n    (eq_self 1))",
+      "range": {
+        "end": {
+          "column": 38,
+          "line": 206
+        },
+        "start": {
+          "column": 4,
+          "line": 206
+        }
+      },
+      "range_origin": "lean",
+      "rewrites": [],
+      "role": "case_branch",
+      "role_origin": "heuristic",
+      "scope_id": "root/bullet:205",
+      "scope_origin": "heuristic",
+      "status": "complete",
+      "subproof_step_count": 0,
+      "subproof_term_size": 136,
+      "syntax_kind": "Lean.Parser.Tactic.simp",
+      "tactic_text": "simp [eval_physicalSeparator_self]",
+      "used_consts": [
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": true,
+          "kind": "instance",
+          "module": "Mathlib.Data.Nat.Cast.Defs",
+          "name": "AddCommMonoidWithOne.toAddMonoidWithOne",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "{R : Type u_2} → [self : AddCommMonoidWithOne R] → AddMonoidWithOne R",
+          "target_role": "instance"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": false,
+          "kind": "instance",
+          "module": "Mathlib.Algebra.Group.Monoid",
+          "name": "AddMonoid.toAddZeroClass",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "{M : Type u_2} → [self : AddMonoid M] → AddZeroClass M",
+          "target_role": "instance"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": false,
+          "kind": "instance",
+          "module": "Mathlib.Algebra.MonoidAlgebra.Defs",
+          "name": "AddMonoidAlgebra.nonAssocSemiring",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "{R : Type u_1} → {M : Type u_4} → [inst : Semiring R] → [AddZeroClass M] → NonAssocSemiring (AddMonoidAlgebra R M)",
+          "target_role": "instance"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": true,
+          "kind": "instance",
+          "module": "Mathlib.Data.Nat.Cast.Defs",
+          "name": "AddMonoidWithOne.toNatCast",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "{R : Type u_2} → [self : AddMonoidWithOne R] → NatCast R",
+          "target_role": "instance"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": true,
+          "kind": "instance",
+          "module": "Mathlib.Algebra.Ring.Defs",
+          "name": "CommSemiring.toSemiring",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "{R : Type u} → [self : CommSemiring R] → Semiring R",
+          "target_role": "instance"
+        },
+        {
+          "docstring": "Complex numbers consist of two `Real`s: a real part `re` and an imaginary part `im`. ",
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "structure",
+          "module": "Mathlib.Basic.Complex.Basic",
+          "name": "Complex",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "type_former",
+          "statement_pretty": "Type",
+          "target_role": "type_former"
+        },
+        {
+          "docstring": "This shortcut instance ensures we do not find `CommSemiring` via the noncomputable\n`Complex.field` instance. ",
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": false,
+          "kind": "instance",
+          "module": "Mathlib.Basic.Complex.Basic",
+          "name": "Complex.instCommSemiring",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "CommSemiring ℂ",
+          "target_role": "instance"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": false,
+          "kind": "instance",
+          "module": "Mathlib.Basic.Complex.Basic",
+          "name": "Complex.instOne",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "One ℂ",
+          "target_role": "instance"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": false,
+          "kind": "instance",
+          "module": "Mathlib.Basic.Complex.Basic",
+          "name": "Complex.instZero",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "Zero ℂ",
+          "target_role": "instance"
+        },
+        {
+          "docstring": "The coercion from `F` to a function. ",
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": true,
+          "kind": "def",
+          "module": "Mathlib.Data.FunLike.Basic",
+          "name": "DFunLike.coe",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "definition",
+          "statement_pretty": "{F : Sort u_1} → {α : outParam (Sort u_2)} → {β : outParam (α → Sort u_3)} → [self : DFunLike F α β] → F → (a : α) → β a",
+          "target_role": "projection"
+        },
+        {
+          "docstring": "The extended nonnegative real numbers. This is usually denoted [0, ∞],\nand is relevant as the codomain of a measure. ",
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "def",
+          "module": "Mathlib.Basic.ENNReal.Basic",
+          "name": "ENNReal",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "definition",
+          "statement_pretty": "Type",
+          "target_role": "definition"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": false,
+          "kind": "instance",
+          "module": "Mathlib.Basic.ENNReal.Basic",
+          "name": "ENNReal.instAddCommMonoidWithOne",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "AddCommMonoidWithOne ENNReal",
+          "target_role": "instance"
+        },
+        {
+          "docstring": "The equality relation. It has one introduction rule, `Eq.refl`.\nWe use `a = b` as notation for `Eq a b`.\nA fundamental property of equality is that it is an equivalence relation.\n```\nvariable (α : Type) (a b c d : α)\nvariable (hab : a = b) (hcb : c = b) (hcd : c = d)\n\nexample : a = d :=\n  Eq.trans (Eq.trans hab (Eq.symm hcb)) hcd\n```\nEquality is much more than an equivalence relation, however. It has the important property that every assertion\nrespects the equivalence, in the sense that we can substitute equal expressions without changing the truth value.\nThat is, given `h1 : a = b` and `h2 : p a`, we can construct a proof for `p b` using substitution: `Eq.subst h1 h2`.\nExample:\n```\nexample (α : Type) (a b : α) (p : α → Prop)\n        (h1 : a = b) (h2 : p a) : p b :=\n  Eq.subst h1 h2\n\nexample (α : Type) (a b : α) (p : α → Prop)\n    (h1 : a = b) (h2 : p a) : p b :=\n  h1 ▸ h2\n```\nThe triangle in the second presentation is a macro built on top of `Eq.subst` and `Eq.symm`, and you can enter it by typing `\\t`.\nFor more information: [Equality](https://lean-lang.org/theorem_proving_in_lean4/quantifiers_and_equality.html#equality)\n\n\nConventions for notations in identifiers:\n\n * The recommended spelling of `=` in identifiers is `eq`.",
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "inductive",
+          "module": "Init.Prelude",
+          "name": "Eq",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "type_former",
+          "statement_pretty": "{α : Sort u_1} → α → α → Prop",
+          "target_role": "type_former"
+        },
+        {
+          "docstring": "Natural numbers less than some upper bound.\n\nIn particular, a `Fin n` is a natural number `i` with the constraint that `i < n`. It is the\ncanonical type with `n` elements.\n",
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "structure",
+          "module": "Init.Prelude",
+          "name": "Fin",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "type_former",
+          "statement_pretty": "ℕ → Type",
+          "target_role": "type_former"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": false,
+          "kind": "instance",
+          "module": "Mathlib.Data.Fintype.Basic",
+          "name": "Fin.fintype",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "(n : ℕ) → Fintype (Fin n)",
+          "target_role": "instance"
+        },
+        {
+          "docstring": "`Finsupp α M`, denoted `α →₀ M`, is the type of functions `f : α → M` such that\n`f x = 0` for all but finitely many `x`. ",
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "structure",
+          "module": "Mathlib.Data.Finsupp.Defs",
+          "name": "Finsupp",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "type_former",
+          "statement_pretty": "Type u_8 → (M : Type u_9) → [Zero M] → Type (max u_8 u_9)",
+          "target_role": "type_former"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": false,
+          "kind": "instance",
+          "module": "Mathlib.Algebra.Group.Finsupp",
+          "name": "Finsupp.instAddZeroClass",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "{ι : Type u_1} → {M : Type u_3} → [inst : AddZeroClass M] → AddZeroClass (ι →₀ M)",
+          "target_role": "instance"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": false,
+          "kind": "instance",
+          "module": "Mathlib.Data.Fintype.Defs",
+          "name": "Fintype.decidablePiFintype",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "{α : Type u_4} → {β : α → Type u_3} → [(a : α) → DecidableEq (β a)] → [Fintype α] → DecidableEq ((a : α) → β a)",
+          "target_role": "instance"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": true,
+          "kind": "instance",
+          "module": "Mathlib.Algebra.GroupWithZero.Defs",
+          "name": "MulZeroClass.toZero",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "{M₀ : Type u} → [self : MulZeroClass M₀] → Zero M₀",
+          "target_role": "instance"
+        },
+        {
+          "docstring": "Multivariate polynomial, where `σ` is the index set of the variables and\n`R` is the coefficient ring ",
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "def",
+          "module": "Mathlib.Algebra.MvPolynomial.Basic",
+          "name": "MvPolynomial",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "definition",
+          "statement_pretty": "Type u_1 → (R : Type u_2) → [CommSemiring R] → Type (max u_2 u_1)",
+          "target_role": "definition"
+        },
+        {
+          "docstring": "Evaluate a polynomial `p` given a valuation `f` of all the variables ",
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "def",
+          "module": "Mathlib.Algebra.MvPolynomial.Eval",
+          "name": "MvPolynomial.eval",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "definition",
+          "statement_pretty": "{R : Type u} → {σ : Type u_1} → [inst : CommSemiring R] → (σ → R) → MvPolynomial σ R →+* R",
+          "target_role": "definition"
+        },
+        {
+          "docstring": "The natural numbers, starting at zero.\n\nThis type is special-cased by both the kernel and the compiler, and overridden with an efficient\nimplementation. Both use a fast arbitrary-precision arithmetic library (usually\n[GMP](https://gmplib.org/)); at runtime, `Nat` values that are sufficiently small are unboxed.\n",
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "inductive",
+          "module": "Init.Prelude",
+          "name": "Nat",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "type_former",
+          "statement_pretty": "Type",
+          "target_role": "type_former"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": false,
+          "kind": "instance",
+          "module": "Mathlib.Algebra.Group.Nat.Defs",
+          "name": "Nat.instAddMonoid",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "AddMonoid ℕ",
+          "target_role": "instance"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": false,
+          "kind": "instance",
+          "module": "Mathlib.Algebra.GroupWithZero.Nat",
+          "name": "Nat.instMulZeroClass",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "MulZeroClass ℕ",
+          "target_role": "instance"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "def",
+          "module": "PolynomialIsolation",
+          "name": "OAI.ErdosDistinctDistances.Point",
+          "origin": "lean_infotree",
+          "project": true,
+          "role": "definition",
+          "statement_pretty": "ℕ → Type",
+          "target_role": "definition"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "def",
+          "module": "PolynomialIsolation",
+          "name": "OAI.ErdosDistinctDistances.complexPoint",
+          "origin": "lean_infotree",
+          "project": true,
+          "role": "definition",
+          "statement_pretty": "{d : ℕ} → OAI.ErdosDistinctDistances.Point d → Fin d → ℂ",
+          "target_role": "definition"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "theorem",
+          "module": "PolynomialIsolation",
+          "name": "OAI.ErdosDistinctDistances.eval_physicalSeparator_self",
+          "origin": "lean_infotree",
+          "project": true,
+          "role": "lemma",
+          "statement_pretty": "∀ {d : ℕ} (P : Finset (OAI.ErdosDistinctDistances.Point d)) (p : OAI.ErdosDistinctDistances.Point d),\n  (MvPolynomial.eval (OAI.ErdosDistinctDistances.complexPoint p)) (OAI.ErdosDistinctDistances.physicalSeparator P p) = 1",
+          "target_role": "lemma"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "def",
+          "module": "PolynomialIsolation",
+          "name": "OAI.ErdosDistinctDistances.physicalSeparator",
+          "origin": "lean_infotree",
+          "project": true,
+          "role": "definition",
+          "statement_pretty": "{d : ℕ} → Finset (OAI.ErdosDistinctDistances.Point d) → OAI.ErdosDistinctDistances.Point d → MvPolynomial (Fin d) ℂ",
+          "target_role": "definition"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": false,
+          "kind": "instance",
+          "module": "Init.Data.Zero",
+          "name": "One.toOfNat1",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "{α : Type u_1} → [One α] → OfNat α 1",
+          "target_role": "instance"
+        },
+        {
+          "docstring": "The type `ℝ` of real numbers constructed as equivalence classes of Cauchy sequences of rational\nnumbers. ",
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "structure",
+          "module": "Mathlib.Basic.Real.Basic",
+          "name": "Real",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "type_former",
+          "statement_pretty": "Type",
+          "target_role": "type_former"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": false,
+          "kind": "instance",
+          "module": "Mathlib.Basic.Real.Basic",
+          "name": "Real.decidableEq",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "(a b : ℝ) → Decidable (a = b)",
+          "target_role": "instance"
+        },
+        {
+          "docstring": "Bundled semiring homomorphisms; use this for bundled ring homomorphisms too.\n\nThis extends from both `MonoidHom` and `MonoidWithZeroHom` in order to put the fields in a\nsensible order, even though `MonoidWithZeroHom` already extends `MonoidHom`. ",
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "structure",
+          "module": "Mathlib.Algebra.Ring.Hom.Defs",
+          "name": "RingHom",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "type_former",
+          "statement_pretty": "(α : Type u_5) → (β : Type u_6) → [NonAssocSemiring α] → [NonAssocSemiring β] → Type (max u_5 u_6)",
+          "target_role": "type_former"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": false,
+          "kind": "instance",
+          "module": "Mathlib.Algebra.Ring.Hom.Defs",
+          "name": "RingHom.instFunLike",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "{α : Type u_2} → {β : Type u_3} → {x : NonAssocSemiring α} → {x_1 : NonAssocSemiring β} → FunLike (α →+* β) α β",
+          "target_role": "instance"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": false,
+          "kind": "instance",
+          "module": "Mathlib.Algebra.Ring.Defs",
+          "name": "Semiring.toNonAssocSemiring",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "{α : Type u} → [self : Semiring α] → NonAssocSemiring α",
+          "target_role": "instance"
+        },
+        {
+          "docstring": "`True` is a proposition and has only an introduction rule, `True.intro : True`.\nIn other words, `True` is simply true, and has a canonical proof, `True.intro`\nFor more information: [Propositional Logic](https://lean-lang.org/theorem_proving_in_lean4/propositions_and_proofs.html#propositional-logic)\n",
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "inductive",
+          "module": "Init.Prelude",
+          "name": "True",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "type_former",
+          "statement_pretty": "Prop",
+          "target_role": "type_former"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": false,
+          "kind": "instance",
+          "module": "Mathlib.Analysis.Normed.Lp.WithLp",
+          "name": "WithLp.instDecidableEq",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "(p : ENNReal) → (V : Type u_4) → [DecidableEq V] → DecidableEq (WithLp p V)",
+          "target_role": "instance"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": false,
+          "kind": "instance",
+          "module": "Init.Data.Zero",
+          "name": "Zero.toOfNat0",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "{α : Type u_1} → [Zero α] → OfNat α 0",
+          "target_role": "instance"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "theorem",
+          "module": "Init.SimpLemmas",
+          "name": "eq_self",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "lemma",
+          "statement_pretty": "∀ {α : Sort u_1} (a : α), (a = a) = True",
+          "target_role": "lemma"
+        },
+        {
+          "docstring": "`if c then t else e` is notation for `ite c t e`, \"if-then-else\", which decides to\nreturn `t` or `e` depending on whether `c` is true or false. The explicit argument\n`c : Prop` does not have any actual computational content, but there is an additional\n`[Decidable c]` argument synthesized by typeclass inference which actually\ndetermines how to evaluate `c` to true or false. Write `if h : c then t else e`\ninstead for a \"dependent if-then-else\" `dite`, which allows `t`/`e` to use the fact\nthat `c` is true/false.\n\n\nConventions for notations in identifiers:\n\n * The recommended spelling of `if c then t else e` in identifiers is `ite` (use `left` for `t` and `right` for `e`).",
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "def",
+          "module": "Init.Prelude",
+          "name": "ite",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "definition",
+          "statement_pretty": "{α : Sort u} → (c : Prop) → [h : Decidable c] → α → α → α",
+          "target_role": "definition"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "theorem",
+          "module": "Init.SimpLemmas",
+          "name": "ite_eq_left_of_eq_true",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "lemma",
+          "statement_pretty": "∀ {α : Sort u} {c : Prop} {x : Decidable c} (a b : α), c = True → (if c then a else b) = a",
+          "target_role": "lemma"
+        }
+      ],
+      "used_fvars": [
+        "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:variable:0",
+        "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:variable:1",
+        "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:variable:2"
+      ]
+    },
+    {
+      "branch_tag": "bullet:207",
+      "fan_out": 1,
+      "formal": "¬p = q",
+      "id": "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:intermediate:4:15",
+      "importance": 0.6333333333333333,
+      "importance_origin": "heuristic",
+      "inaccessible_name": false,
+      "introduced_by": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:4",
+      "is_final": false,
+      "is_trivial": false,
+      "kind": "claim",
+      "origin": "lean_infotree",
+      "pretty": "¬p = q",
+      "proof_role": "technical",
+      "range": {
+        "end": {
+          "column": 47,
+          "line": 207
+        },
+        "start": {
+          "column": 4,
+          "line": 207
+        }
+      },
+      "range_origin": "lean",
+      "role": "assumption",
+      "role_origin": "heuristic",
+      "scope_id": "root/bullet:207",
+      "statement_pretty": "¬p = q",
+      "type_expr_id": "expr:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:local-type:1250323552781862785",
+      "user_name": "h"
+    },
+    {
+      "branch_tag": "bullet:207",
+      "closed_by_automation": true,
+      "comment": null,
+      "depth": 1,
+      "depth_origin": "heuristic",
+      "expr_id": "expr:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:proof-term-5473:11804561596574051289",
+      "fan_out": 1,
+      "hierarchy_origin": "heuristic",
+      "id": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:4",
+      "importance": 0.5833333333333334,
+      "importance_origin": "heuristic",
+      "is_trivial": false,
+      "is_trivial_origin": "heuristic",
+      "justification_type": "automation:simp",
+      "kind": "inference",
+      "ordinal": 1,
+      "ordinal_origin": "heuristic",
+      "origin": "lean_infotree",
+      "parent_inference": null,
+      "partial_reason": null,
+      "proof_term_pretty": "of_eq_true\n  (Eq.trans (congr (congrArg Eq (eval_physicalSeparator_ne hp hq h)) (ite_eq_right_of_eq_false 1 0 (eq_false h)))\n    (eq_self 0))",
+      "range": {
+        "end": {
+          "column": 47,
+          "line": 207
+        },
+        "start": {
+          "column": 4,
+          "line": 207
+        }
+      },
+      "range_origin": "lean",
+      "rewrites": [],
+      "role": "case_branch",
+      "role_origin": "heuristic",
+      "scope_id": "root/bullet:207",
+      "scope_origin": "heuristic",
+      "status": "complete",
+      "subproof_step_count": 0,
+      "subproof_term_size": 141,
+      "syntax_kind": "Lean.Parser.Tactic.simp",
+      "tactic_text": "simp [h, eval_physicalSeparator_ne hp hq h]",
+      "used_consts": [
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": true,
+          "kind": "instance",
+          "module": "Mathlib.Data.Nat.Cast.Defs",
+          "name": "AddCommMonoidWithOne.toAddMonoidWithOne",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "{R : Type u_2} → [self : AddCommMonoidWithOne R] → AddMonoidWithOne R",
+          "target_role": "instance"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": false,
+          "kind": "instance",
+          "module": "Mathlib.Algebra.Group.Monoid",
+          "name": "AddMonoid.toAddZeroClass",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "{M : Type u_2} → [self : AddMonoid M] → AddZeroClass M",
+          "target_role": "instance"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": false,
+          "kind": "instance",
+          "module": "Mathlib.Algebra.MonoidAlgebra.Defs",
+          "name": "AddMonoidAlgebra.nonAssocSemiring",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "{R : Type u_1} → {M : Type u_4} → [inst : Semiring R] → [AddZeroClass M] → NonAssocSemiring (AddMonoidAlgebra R M)",
+          "target_role": "instance"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": true,
+          "kind": "instance",
+          "module": "Mathlib.Data.Nat.Cast.Defs",
+          "name": "AddMonoidWithOne.toNatCast",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "{R : Type u_2} → [self : AddMonoidWithOne R] → NatCast R",
+          "target_role": "instance"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": true,
+          "kind": "instance",
+          "module": "Mathlib.Algebra.Ring.Defs",
+          "name": "CommSemiring.toSemiring",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "{R : Type u} → [self : CommSemiring R] → Semiring R",
+          "target_role": "instance"
+        },
+        {
+          "docstring": "Complex numbers consist of two `Real`s: a real part `re` and an imaginary part `im`. ",
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "structure",
+          "module": "Mathlib.Basic.Complex.Basic",
+          "name": "Complex",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "type_former",
+          "statement_pretty": "Type",
+          "target_role": "type_former"
+        },
+        {
+          "docstring": "This shortcut instance ensures we do not find `CommSemiring` via the noncomputable\n`Complex.field` instance. ",
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": false,
+          "kind": "instance",
+          "module": "Mathlib.Basic.Complex.Basic",
+          "name": "Complex.instCommSemiring",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "CommSemiring ℂ",
+          "target_role": "instance"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": false,
+          "kind": "instance",
+          "module": "Mathlib.Basic.Complex.Basic",
+          "name": "Complex.instOne",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "One ℂ",
+          "target_role": "instance"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": false,
+          "kind": "instance",
+          "module": "Mathlib.Basic.Complex.Basic",
+          "name": "Complex.instZero",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "Zero ℂ",
+          "target_role": "instance"
+        },
+        {
+          "docstring": "The coercion from `F` to a function. ",
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": true,
+          "kind": "def",
+          "module": "Mathlib.Data.FunLike.Basic",
+          "name": "DFunLike.coe",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "definition",
+          "statement_pretty": "{F : Sort u_1} → {α : outParam (Sort u_2)} → {β : outParam (α → Sort u_3)} → [self : DFunLike F α β] → F → (a : α) → β a",
+          "target_role": "projection"
+        },
+        {
+          "docstring": "The extended nonnegative real numbers. This is usually denoted [0, ∞],\nand is relevant as the codomain of a measure. ",
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "def",
+          "module": "Mathlib.Basic.ENNReal.Basic",
+          "name": "ENNReal",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "definition",
+          "statement_pretty": "Type",
+          "target_role": "definition"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": false,
+          "kind": "instance",
+          "module": "Mathlib.Basic.ENNReal.Basic",
+          "name": "ENNReal.instAddCommMonoidWithOne",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "AddCommMonoidWithOne ENNReal",
+          "target_role": "instance"
+        },
+        {
+          "docstring": "The equality relation. It has one introduction rule, `Eq.refl`.\nWe use `a = b` as notation for `Eq a b`.\nA fundamental property of equality is that it is an equivalence relation.\n```\nvariable (α : Type) (a b c d : α)\nvariable (hab : a = b) (hcb : c = b) (hcd : c = d)\n\nexample : a = d :=\n  Eq.trans (Eq.trans hab (Eq.symm hcb)) hcd\n```\nEquality is much more than an equivalence relation, however. It has the important property that every assertion\nrespects the equivalence, in the sense that we can substitute equal expressions without changing the truth value.\nThat is, given `h1 : a = b` and `h2 : p a`, we can construct a proof for `p b` using substitution: `Eq.subst h1 h2`.\nExample:\n```\nexample (α : Type) (a b : α) (p : α → Prop)\n        (h1 : a = b) (h2 : p a) : p b :=\n  Eq.subst h1 h2\n\nexample (α : Type) (a b : α) (p : α → Prop)\n    (h1 : a = b) (h2 : p a) : p b :=\n  h1 ▸ h2\n```\nThe triangle in the second presentation is a macro built on top of `Eq.subst` and `Eq.symm`, and you can enter it by typing `\\t`.\nFor more information: [Equality](https://lean-lang.org/theorem_proving_in_lean4/quantifiers_and_equality.html#equality)\n\n\nConventions for notations in identifiers:\n\n * The recommended spelling of `=` in identifiers is `eq`.",
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "inductive",
+          "module": "Init.Prelude",
+          "name": "Eq",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "type_former",
+          "statement_pretty": "{α : Sort u_1} → α → α → Prop",
+          "target_role": "type_former"
+        },
+        {
+          "docstring": "Natural numbers less than some upper bound.\n\nIn particular, a `Fin n` is a natural number `i` with the constraint that `i < n`. It is the\ncanonical type with `n` elements.\n",
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "structure",
+          "module": "Init.Prelude",
+          "name": "Fin",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "type_former",
+          "statement_pretty": "ℕ → Type",
+          "target_role": "type_former"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": false,
+          "kind": "instance",
+          "module": "Mathlib.Data.Fintype.Basic",
+          "name": "Fin.fintype",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "(n : ℕ) → Fintype (Fin n)",
+          "target_role": "instance"
+        },
+        {
+          "docstring": "`Finsupp α M`, denoted `α →₀ M`, is the type of functions `f : α → M` such that\n`f x = 0` for all but finitely many `x`. ",
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "structure",
+          "module": "Mathlib.Data.Finsupp.Defs",
+          "name": "Finsupp",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "type_former",
+          "statement_pretty": "Type u_8 → (M : Type u_9) → [Zero M] → Type (max u_8 u_9)",
+          "target_role": "type_former"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": false,
+          "kind": "instance",
+          "module": "Mathlib.Algebra.Group.Finsupp",
+          "name": "Finsupp.instAddZeroClass",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "{ι : Type u_1} → {M : Type u_3} → [inst : AddZeroClass M] → AddZeroClass (ι →₀ M)",
+          "target_role": "instance"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": false,
+          "kind": "instance",
+          "module": "Mathlib.Data.Fintype.Defs",
+          "name": "Fintype.decidablePiFintype",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "{α : Type u_4} → {β : α → Type u_3} → [(a : α) → DecidableEq (β a)] → [Fintype α] → DecidableEq ((a : α) → β a)",
+          "target_role": "instance"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": true,
+          "kind": "instance",
+          "module": "Mathlib.Algebra.GroupWithZero.Defs",
+          "name": "MulZeroClass.toZero",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "{M₀ : Type u} → [self : MulZeroClass M₀] → Zero M₀",
+          "target_role": "instance"
+        },
+        {
+          "docstring": "Multivariate polynomial, where `σ` is the index set of the variables and\n`R` is the coefficient ring ",
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "def",
+          "module": "Mathlib.Algebra.MvPolynomial.Basic",
+          "name": "MvPolynomial",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "definition",
+          "statement_pretty": "Type u_1 → (R : Type u_2) → [CommSemiring R] → Type (max u_2 u_1)",
+          "target_role": "definition"
+        },
+        {
+          "docstring": "Evaluate a polynomial `p` given a valuation `f` of all the variables ",
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "def",
+          "module": "Mathlib.Algebra.MvPolynomial.Eval",
+          "name": "MvPolynomial.eval",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "definition",
+          "statement_pretty": "{R : Type u} → {σ : Type u_1} → [inst : CommSemiring R] → (σ → R) → MvPolynomial σ R →+* R",
+          "target_role": "definition"
+        },
+        {
+          "docstring": "The natural numbers, starting at zero.\n\nThis type is special-cased by both the kernel and the compiler, and overridden with an efficient\nimplementation. Both use a fast arbitrary-precision arithmetic library (usually\n[GMP](https://gmplib.org/)); at runtime, `Nat` values that are sufficiently small are unboxed.\n",
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "inductive",
+          "module": "Init.Prelude",
+          "name": "Nat",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "type_former",
+          "statement_pretty": "Type",
+          "target_role": "type_former"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": false,
+          "kind": "instance",
+          "module": "Mathlib.Algebra.Group.Nat.Defs",
+          "name": "Nat.instAddMonoid",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "AddMonoid ℕ",
+          "target_role": "instance"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": false,
+          "kind": "instance",
+          "module": "Mathlib.Algebra.GroupWithZero.Nat",
+          "name": "Nat.instMulZeroClass",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "MulZeroClass ℕ",
+          "target_role": "instance"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "def",
+          "module": "PolynomialIsolation",
+          "name": "OAI.ErdosDistinctDistances.Point",
+          "origin": "lean_infotree",
+          "project": true,
+          "role": "definition",
+          "statement_pretty": "ℕ → Type",
+          "target_role": "definition"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "def",
+          "module": "PolynomialIsolation",
+          "name": "OAI.ErdosDistinctDistances.complexPoint",
+          "origin": "lean_infotree",
+          "project": true,
+          "role": "definition",
+          "statement_pretty": "{d : ℕ} → OAI.ErdosDistinctDistances.Point d → Fin d → ℂ",
+          "target_role": "definition"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "theorem",
+          "module": "PolynomialIsolation",
+          "name": "OAI.ErdosDistinctDistances.eval_physicalSeparator_ne",
+          "origin": "lean_infotree",
+          "project": true,
+          "role": "lemma",
+          "statement_pretty": "∀ {d : ℕ} {P : Finset (OAI.ErdosDistinctDistances.Point d)} {p q : OAI.ErdosDistinctDistances.Point d},\n  p ∈ P →\n    q ∈ P →\n      p ≠ q →\n        (MvPolynomial.eval (OAI.ErdosDistinctDistances.complexPoint q))\n            (OAI.ErdosDistinctDistances.physicalSeparator P p) =\n          0",
+          "target_role": "lemma"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "def",
+          "module": "PolynomialIsolation",
+          "name": "OAI.ErdosDistinctDistances.physicalSeparator",
+          "origin": "lean_infotree",
+          "project": true,
+          "role": "definition",
+          "statement_pretty": "{d : ℕ} → Finset (OAI.ErdosDistinctDistances.Point d) → OAI.ErdosDistinctDistances.Point d → MvPolynomial (Fin d) ℂ",
+          "target_role": "definition"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": false,
+          "kind": "instance",
+          "module": "Init.Data.Zero",
+          "name": "One.toOfNat1",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "{α : Type u_1} → [One α] → OfNat α 1",
+          "target_role": "instance"
+        },
+        {
+          "docstring": "The type `ℝ` of real numbers constructed as equivalence classes of Cauchy sequences of rational\nnumbers. ",
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "structure",
+          "module": "Mathlib.Basic.Real.Basic",
+          "name": "Real",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "type_former",
+          "statement_pretty": "Type",
+          "target_role": "type_former"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": false,
+          "kind": "instance",
+          "module": "Mathlib.Basic.Real.Basic",
+          "name": "Real.decidableEq",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "(a b : ℝ) → Decidable (a = b)",
+          "target_role": "instance"
+        },
+        {
+          "docstring": "Bundled semiring homomorphisms; use this for bundled ring homomorphisms too.\n\nThis extends from both `MonoidHom` and `MonoidWithZeroHom` in order to put the fields in a\nsensible order, even though `MonoidWithZeroHom` already extends `MonoidHom`. ",
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "structure",
+          "module": "Mathlib.Algebra.Ring.Hom.Defs",
+          "name": "RingHom",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "type_former",
+          "statement_pretty": "(α : Type u_5) → (β : Type u_6) → [NonAssocSemiring α] → [NonAssocSemiring β] → Type (max u_5 u_6)",
+          "target_role": "type_former"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": false,
+          "kind": "instance",
+          "module": "Mathlib.Algebra.Ring.Hom.Defs",
+          "name": "RingHom.instFunLike",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "{α : Type u_2} → {β : Type u_3} → {x : NonAssocSemiring α} → {x_1 : NonAssocSemiring β} → FunLike (α →+* β) α β",
+          "target_role": "instance"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": false,
+          "kind": "instance",
+          "module": "Mathlib.Algebra.Ring.Defs",
+          "name": "Semiring.toNonAssocSemiring",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "{α : Type u} → [self : Semiring α] → NonAssocSemiring α",
+          "target_role": "instance"
+        },
+        {
+          "docstring": "`True` is a proposition and has only an introduction rule, `True.intro : True`.\nIn other words, `True` is simply true, and has a canonical proof, `True.intro`\nFor more information: [Propositional Logic](https://lean-lang.org/theorem_proving_in_lean4/propositions_and_proofs.html#propositional-logic)\n",
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "inductive",
+          "module": "Init.Prelude",
+          "name": "True",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "type_former",
+          "statement_pretty": "Prop",
+          "target_role": "type_former"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": false,
+          "kind": "instance",
+          "module": "Mathlib.Analysis.Normed.Lp.WithLp",
+          "name": "WithLp.instDecidableEq",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "(p : ENNReal) → (V : Type u_4) → [DecidableEq V] → DecidableEq (WithLp p V)",
+          "target_role": "instance"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": false,
+          "kind": "instance",
+          "module": "Init.Data.Zero",
+          "name": "Zero.toOfNat0",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "{α : Type u_1} → [Zero α] → OfNat α 0",
+          "target_role": "instance"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "theorem",
+          "module": "Init.SimpLemmas",
+          "name": "eq_false",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "lemma",
+          "statement_pretty": "∀ {p : Prop}, ¬p → p = False",
+          "target_role": "lemma"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "theorem",
+          "module": "Init.SimpLemmas",
+          "name": "eq_self",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "lemma",
+          "statement_pretty": "∀ {α : Sort u_1} (a : α), (a = a) = True",
+          "target_role": "lemma"
+        },
+        {
+          "docstring": "`if c then t else e` is notation for `ite c t e`, \"if-then-else\", which decides to\nreturn `t` or `e` depending on whether `c` is true or false. The explicit argument\n`c : Prop` does not have any actual computational content, but there is an additional\n`[Decidable c]` argument synthesized by typeclass inference which actually\ndetermines how to evaluate `c` to true or false. Write `if h : c then t else e`\ninstead for a \"dependent if-then-else\" `dite`, which allows `t`/`e` to use the fact\nthat `c` is true/false.\n\n\nConventions for notations in identifiers:\n\n * The recommended spelling of `if c then t else e` in identifiers is `ite` (use `left` for `t` and `right` for `e`).",
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "def",
+          "module": "Init.Prelude",
+          "name": "ite",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "definition",
+          "statement_pretty": "{α : Sort u} → (c : Prop) → [h : Decidable c] → α → α → α",
+          "target_role": "definition"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "theorem",
+          "module": "Init.SimpLemmas",
+          "name": "ite_eq_right_of_eq_false",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "lemma",
+          "statement_pretty": "∀ {α : Sort u} {c : Prop} {x : Decidable c} (a b : α), c = False → (if c then a else b) = b",
+          "target_role": "lemma"
+        }
+      ],
+      "used_fvars": [
+        "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:assumption:1",
+        "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:assumption:2",
+        "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:intermediate:4:15",
+        "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:variable:0",
+        "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:variable:1",
+        "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:variable:2",
+        "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.eval_physicalSeparator:variable:3"
+      ]
+    }
+  ],
+  "project_id": "project-683cb2be9fa7ff9d",
+  "schema_version": 2
+}

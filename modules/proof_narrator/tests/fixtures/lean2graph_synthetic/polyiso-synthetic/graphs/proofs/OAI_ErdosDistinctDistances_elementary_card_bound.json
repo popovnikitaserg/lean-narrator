@@ -1,0 +1,530 @@
+{
+  "decl_name": "OAI.ErdosDistinctDistances.elementary_card_bound",
+  "directed": true,
+  "edge_convention": "claim -> inference -> claim",
+  "edges": [
+    {
+      "kind": "premise",
+      "source": "claim:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:intermediate:1:0",
+      "target": "inference:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:3"
+    },
+    {
+      "kind": "conclusion",
+      "source": "inference:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:1",
+      "target": "claim:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:intermediate:1:0"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:1",
+      "target": "decl:external:MvPolynomial.restrictTotalDegree_le_restrictDegree"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:1",
+      "target": "decl:polyiso-synthetic:OAI.ErdosDistinctDistances.degree_physicalSeparator"
+    },
+    {
+      "kind": "next_step",
+      "source": "inference:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:1",
+      "target": "inference:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:2"
+    },
+    {
+      "kind": "premise",
+      "source": "claim:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:intermediate:2:0",
+      "target": "inference:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:3"
+    },
+    {
+      "kind": "conclusion",
+      "source": "inference:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:2",
+      "target": "claim:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:intermediate:2:0"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:2",
+      "target": "decl:polyiso-synthetic:OAI.ErdosDistinctDistances.linearIndependent_physicalSeparator"
+    },
+    {
+      "kind": "next_step",
+      "source": "inference:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:2",
+      "target": "inference:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:3"
+    },
+    {
+      "kind": "conclusion",
+      "source": "inference:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:3",
+      "target": "claim:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:final"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:3",
+      "target": "decl:external:LinearIndependent.fintype_card_le_finrank"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:3",
+      "target": "decl:polyiso-synthetic:OAI.ErdosDistinctDistances.finrank_restrictDegree"
+    }
+  ],
+  "nodes": [
+    {
+      "branch_tag": null,
+      "fan_out": 0,
+      "formal": "d : ℕ",
+      "id": "claim:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:variable:0",
+      "importance": 0.1,
+      "importance_origin": "heuristic",
+      "inaccessible_name": false,
+      "introduced_by": "statement",
+      "is_final": false,
+      "is_trivial": false,
+      "kind": "claim",
+      "origin": "lean_env",
+      "pretty": "d : ℕ",
+      "proof_role": "technical",
+      "range": {
+        "end": {
+          "column": 0,
+          "line": 155
+        },
+        "start": {
+          "column": 0,
+          "line": 150
+        }
+      },
+      "range_origin": "lean",
+      "role": "variable",
+      "role_origin": "heuristic",
+      "scope_id": "root",
+      "statement_pretty": "d : ℕ",
+      "type_expr_id": "expr:polyiso-synthetic:claim:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:variable:0",
+      "user_name": "d"
+    },
+    {
+      "branch_tag": null,
+      "fan_out": 0,
+      "formal": "P : Finset (Point d)",
+      "id": "claim:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:variable:1",
+      "importance": 0.1,
+      "importance_origin": "heuristic",
+      "inaccessible_name": false,
+      "introduced_by": "statement",
+      "is_final": false,
+      "is_trivial": false,
+      "kind": "claim",
+      "origin": "lean_env",
+      "pretty": "P : Finset (Point d)",
+      "proof_role": "technical",
+      "range": {
+        "end": {
+          "column": 0,
+          "line": 155
+        },
+        "start": {
+          "column": 0,
+          "line": 150
+        }
+      },
+      "range_origin": "lean",
+      "role": "variable",
+      "role_origin": "heuristic",
+      "scope_id": "root",
+      "statement_pretty": "P : Finset (Point d)",
+      "type_expr_id": "expr:polyiso-synthetic:claim:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:variable:1",
+      "user_name": "P"
+    },
+    {
+      "branch_tag": null,
+      "fan_out": 0,
+      "formal": "P.card ≤ (2 * (distances P).card + 1) ^ d",
+      "id": "claim:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:final",
+      "importance": 0.75,
+      "importance_origin": "heuristic",
+      "inaccessible_name": false,
+      "introduced_by": "statement",
+      "is_final": true,
+      "is_trivial": false,
+      "kind": "claim",
+      "origin": "lean_env",
+      "pretty": "P.card ≤ (2 * (distances P).card + 1) ^ d",
+      "proof_role": "main_line",
+      "range": {
+        "end": {
+          "column": 0,
+          "line": 155
+        },
+        "start": {
+          "column": 0,
+          "line": 150
+        }
+      },
+      "range_origin": "lean",
+      "role": "final_goal",
+      "role_origin": "heuristic",
+      "scope_id": "root",
+      "statement_pretty": "P.card ≤ (2 * (distances P).card + 1) ^ d",
+      "type_expr_id": "expr:polyiso-synthetic:claim:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:final",
+      "user_name": ""
+    },
+    {
+      "branch_tag": null,
+      "fan_out": 1,
+      "formal": "∀ p ∈ P, physicalSeparator P p ∈ restrictDegree (Fin d) ℂ (2 * (distances P).card)",
+      "id": "claim:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:intermediate:1:0",
+      "importance": 0.8333333333333334,
+      "importance_origin": "heuristic",
+      "inaccessible_name": false,
+      "introduced_by": "inference:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:1",
+      "is_final": false,
+      "is_trivial": false,
+      "kind": "claim",
+      "origin": "lean_infotree",
+      "pretty": "∀ p ∈ P, physicalSeparator P p ∈ restrictDegree (Fin d) ℂ (2 * (distances P).card)",
+      "proof_role": "main_line",
+      "range": {
+        "end": {
+          "column": 0,
+          "line": 156
+        },
+        "start": {
+          "column": 0,
+          "line": 151
+        }
+      },
+      "range_origin": "lean",
+      "role": "intermediate",
+      "role_origin": "heuristic",
+      "scope_id": "root",
+      "statement_pretty": "∀ p ∈ P, physicalSeparator P p ∈ restrictDegree (Fin d) ℂ (2 * (distances P).card)",
+      "type_expr_id": "expr:polyiso-synthetic:claim:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:intermediate:1:0",
+      "user_name": "hmem"
+    },
+    {
+      "branch_tag": null,
+      "closed_by_automation": false,
+      "comment": null,
+      "depth": 1,
+      "depth_origin": "lean_infotree",
+      "expr_id": "expr:polyiso-synthetic:inference:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:1",
+      "fan_out": 1,
+      "hierarchy_origin": "heuristic",
+      "id": "inference:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:1",
+      "importance": 0.6233333333333334,
+      "importance_origin": "heuristic",
+      "is_trivial": false,
+      "is_trivial_origin": "heuristic",
+      "justification_type": "claim_introduction",
+      "kind": "inference",
+      "ordinal": 1,
+      "ordinal_origin": "heuristic",
+      "origin": "lean_infotree",
+      "parent_inference": null,
+      "partial_reason": null,
+      "proof_term_pretty": "by ...",
+      "range": {
+        "end": {
+          "column": 0,
+          "line": 156
+        },
+        "start": {
+          "column": 0,
+          "line": 151
+        }
+      },
+      "range_origin": "lean",
+      "rewrites": [],
+      "role": "main_line",
+      "role_origin": "heuristic",
+      "scope_id": "root",
+      "scope_origin": "lean_infotree",
+      "status": "complete",
+      "subproof_step_count": 1,
+      "subproof_term_size": 6,
+      "syntax_kind": "Lean.Parser.Tactic.tacticHave__",
+      "tactic_text": "have hmem : ∀ p ∈ P, physicalSeparator P p ∈ restrictDegree (Fin d) ℂ (2 * (distances P).card) := by ...",
+      "used_consts": [
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "theorem",
+          "module": "Mathlib.RingTheory.MvPolynomial.Basic",
+          "name": "MvPolynomial.restrictTotalDegree_le_restrictDegree",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "lemma",
+          "statement_pretty": "restrictTotalDegree σ R m ≤ restrictDegree σ R m",
+          "target_role": "lemma"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "theorem",
+          "module": "PolynomialIsolation",
+          "name": "OAI.ErdosDistinctDistances.degree_physicalSeparator",
+          "origin": "lean_infotree",
+          "project": true,
+          "role": "lemma",
+          "statement_pretty": "(physicalSeparator P p).totalDegree ≤ 2 * (distances P).card",
+          "target_role": "lemma"
+        }
+      ],
+      "used_fvars": []
+    },
+    {
+      "declaration_kind": "theorem",
+      "docstring": null,
+      "external": true,
+      "id": "decl:external:MvPolynomial.restrictTotalDegree_le_restrictDegree",
+      "kind": "decl",
+      "module": "Mathlib.RingTheory.MvPolynomial.Basic",
+      "name": "MvPolynomial.restrictTotalDegree_le_restrictDegree",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "restrictTotalDegree σ R m ≤ restrictDegree σ R m",
+      "target_role": "lemma"
+    },
+    {
+      "declaration_kind": "theorem",
+      "docstring": null,
+      "external": false,
+      "id": "decl:polyiso-synthetic:OAI.ErdosDistinctDistances.degree_physicalSeparator",
+      "kind": "decl",
+      "module": "PolynomialIsolation",
+      "name": "OAI.ErdosDistinctDistances.degree_physicalSeparator",
+      "origin": "lean_env",
+      "project": true,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "(physicalSeparator P p).totalDegree ≤ 2 * (distances P).card",
+      "target_role": "lemma"
+    },
+    {
+      "branch_tag": null,
+      "fan_out": 1,
+      "formal": "LinearIndependent ℂ (fun p : P => physicalSeparator P p)",
+      "id": "claim:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:intermediate:2:0",
+      "importance": 0.8333333333333334,
+      "importance_origin": "heuristic",
+      "inaccessible_name": false,
+      "introduced_by": "inference:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:2",
+      "is_final": false,
+      "is_trivial": false,
+      "kind": "claim",
+      "origin": "lean_infotree",
+      "pretty": "LinearIndependent ℂ (fun p : P => physicalSeparator P p)",
+      "proof_role": "main_line",
+      "range": {
+        "end": {
+          "column": 0,
+          "line": 158
+        },
+        "start": {
+          "column": 0,
+          "line": 153
+        }
+      },
+      "range_origin": "lean",
+      "role": "intermediate",
+      "role_origin": "heuristic",
+      "scope_id": "root",
+      "statement_pretty": "LinearIndependent ℂ (fun p : P => physicalSeparator P p)",
+      "type_expr_id": "expr:polyiso-synthetic:claim:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:intermediate:2:0",
+      "user_name": "hli"
+    },
+    {
+      "branch_tag": null,
+      "closed_by_automation": false,
+      "comment": null,
+      "depth": 1,
+      "depth_origin": "lean_infotree",
+      "expr_id": "expr:polyiso-synthetic:inference:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:2",
+      "fan_out": 1,
+      "hierarchy_origin": "heuristic",
+      "id": "inference:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:2",
+      "importance": 0.6233333333333334,
+      "importance_origin": "heuristic",
+      "is_trivial": false,
+      "is_trivial_origin": "heuristic",
+      "justification_type": "claim_introduction",
+      "kind": "inference",
+      "ordinal": 2,
+      "ordinal_origin": "heuristic",
+      "origin": "lean_infotree",
+      "parent_inference": null,
+      "partial_reason": null,
+      "proof_term_pretty": "linearIndependent_physicalSeparator P",
+      "range": {
+        "end": {
+          "column": 0,
+          "line": 158
+        },
+        "start": {
+          "column": 0,
+          "line": 153
+        }
+      },
+      "range_origin": "lean",
+      "rewrites": [],
+      "role": "main_line",
+      "role_origin": "heuristic",
+      "scope_id": "root",
+      "scope_origin": "lean_infotree",
+      "status": "complete",
+      "subproof_step_count": 1,
+      "subproof_term_size": 37,
+      "syntax_kind": "Lean.Parser.Tactic.tacticHave__",
+      "tactic_text": "have hli := linearIndependent_physicalSeparator P",
+      "used_consts": [
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "theorem",
+          "module": "PolynomialIsolation",
+          "name": "OAI.ErdosDistinctDistances.linearIndependent_physicalSeparator",
+          "origin": "lean_infotree",
+          "project": true,
+          "role": "lemma",
+          "statement_pretty": "LinearIndependent ℂ (fun p : P => physicalSeparator P p)",
+          "target_role": "lemma"
+        }
+      ],
+      "used_fvars": []
+    },
+    {
+      "declaration_kind": "theorem",
+      "docstring": null,
+      "external": false,
+      "id": "decl:polyiso-synthetic:OAI.ErdosDistinctDistances.linearIndependent_physicalSeparator",
+      "kind": "decl",
+      "module": "PolynomialIsolation",
+      "name": "OAI.ErdosDistinctDistances.linearIndependent_physicalSeparator",
+      "origin": "lean_env",
+      "project": true,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "LinearIndependent ℂ (fun p : P => physicalSeparator P p)",
+      "target_role": "lemma"
+    },
+    {
+      "branch_tag": null,
+      "closed_by_automation": false,
+      "comment": null,
+      "depth": 1,
+      "depth_origin": "lean_infotree",
+      "expr_id": "expr:polyiso-synthetic:inference:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:3",
+      "fan_out": 1,
+      "hierarchy_origin": "heuristic",
+      "id": "inference:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:3",
+      "importance": 0.6233333333333334,
+      "importance_origin": "heuristic",
+      "is_trivial": false,
+      "is_trivial_origin": "heuristic",
+      "justification_type": "other",
+      "kind": "inference",
+      "ordinal": 3,
+      "ordinal_origin": "heuristic",
+      "origin": "lean_infotree",
+      "parent_inference": null,
+      "partial_reason": null,
+      "proof_term_pretty": "...",
+      "range": {
+        "end": {
+          "column": 0,
+          "line": 160
+        },
+        "start": {
+          "column": 0,
+          "line": 155
+        }
+      },
+      "range_origin": "lean",
+      "rewrites": [],
+      "role": "main_line",
+      "role_origin": "heuristic",
+      "scope_id": "root",
+      "scope_origin": "lean_infotree",
+      "status": "complete",
+      "subproof_step_count": 1,
+      "subproof_term_size": 3,
+      "syntax_kind": "Mathlib.Tactic.simpa",
+      "tactic_text": "simpa [finrank_restrictDegree] using hli.map_subtype hmem |>.fintype_card_le_finrank",
+      "used_consts": [
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "theorem",
+          "module": "Mathlib.LinearAlgebra.Dimension.Finite",
+          "name": "LinearIndependent.fintype_card_le_finrank",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "lemma",
+          "statement_pretty": "LinearIndependent R b → Fintype.card ι ≤ finrank R M",
+          "target_role": "lemma"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "theorem",
+          "module": "PolynomialIsolation",
+          "name": "OAI.ErdosDistinctDistances.finrank_restrictDegree",
+          "origin": "lean_infotree",
+          "project": true,
+          "role": "lemma",
+          "statement_pretty": "finrank ℂ (restrictDegree (Fin d) ℂ L) = (L + 1) ^ d",
+          "target_role": "lemma"
+        }
+      ],
+      "used_fvars": [
+        "claim:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:intermediate:1:0",
+        "claim:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:intermediate:2:0"
+      ]
+    },
+    {
+      "declaration_kind": "theorem",
+      "docstring": null,
+      "external": true,
+      "id": "decl:external:LinearIndependent.fintype_card_le_finrank",
+      "kind": "decl",
+      "module": "Mathlib.LinearAlgebra.Dimension.Finite",
+      "name": "LinearIndependent.fintype_card_le_finrank",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "LinearIndependent R b → Fintype.card ι ≤ finrank R M",
+      "target_role": "lemma"
+    },
+    {
+      "declaration_kind": "theorem",
+      "docstring": null,
+      "external": false,
+      "id": "decl:polyiso-synthetic:OAI.ErdosDistinctDistances.finrank_restrictDegree",
+      "kind": "decl",
+      "module": "PolynomialIsolation",
+      "name": "OAI.ErdosDistinctDistances.finrank_restrictDegree",
+      "origin": "lean_env",
+      "project": true,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "finrank ℂ (restrictDegree (Fin d) ℂ L) = (L + 1) ^ d",
+      "target_role": "lemma"
+    }
+  ],
+  "project_id": "polyiso-synthetic",
+  "schema_version": 2
+}

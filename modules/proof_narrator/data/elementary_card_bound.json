@@ -1,0 +1,185 @@
+{
+  "theorem": "elementary_card_bound",
+  "source": "OAI.ErdosDistinctDistances, PolynomialIsolation.lean",
+  "note": "Граф собран вручную по коду файла. Формат согласован с выводом lean2graph: поля id, lean, kind, role, chain, function, deps, texts.",
+  "chains": [
+    {"id": "setup",  "titles": {"kid": "Сначала разберёмся, с чем работаем", "plain": "Постановка и конструкция", "formal": "Конструкция"}},
+    {"id": "degree", "titles": {"kid": "Первая линия: насколько сложны наши формулы", "plain": "Первая линия: оценка степени разделителей", "formal": "Оценка степени"}},
+    {"id": "values", "titles": {"kid": "Вторая линия: какие значения принимают формулы", "plain": "Вторая линия: значения разделителей в точках", "formal": "Значения и линейная независимость"}},
+    {"id": "dimension", "titles": {"kid": "Третья линия: сколько места для формул", "plain": "Третья линия: размерность пространства", "formal": "Размерностный аргумент"}},
+    {"id": "goal", "titles": {"kid": "Собираем всё вместе", "plain": "Сборка", "formal": "Завершение"}}
+  ],
+  "nodes": [
+    {
+      "id": "P", "lean": "P : Finset (Point d)", "kind": "object", "role": "main", "chain": "setup", "function": "object",
+      "deps": [],
+      "texts": {
+        "kid": "у нас есть несколько точек P в пространстве",
+        "plain": "P — конечное множество точек в d-мерном евклидовом пространстве",
+        "formal": "P ⊆ ℝ^d — конечное множество, |P| — его мощность"
+      }
+    },
+    {
+      "id": "distances", "lean": "distances", "kind": "definition", "role": "main", "chain": "setup", "function": "define",
+      "deps": [{"id": "P", "kind": "uses"}],
+      "texts": {
+        "kid": "D(P) — сколько разных длин отрезков встречается между точками",
+        "plain": "D(P) — число различных расстояний между различными точками P",
+        "formal": "D(P) = |distances P|, где distances P = {dist(p, q) : p, q ∈ P, p ≠ q}"
+      }
+    },
+    {
+      "id": "distance_pos", "lean": "distance_pos", "kind": "lemma", "role": "aux", "chain": "setup", "function": "property",
+      "deps": [{"id": "distances", "kind": "uses"}],
+      "texts": {
+        "kid": "все эти длины больше нуля",
+        "plain": "каждое расстояние r из distances(P) положительно",
+        "formal": "r ∈ distances P ⇒ r > 0"
+      }
+    },
+    {
+      "id": "mem_distances", "lean": "mem_distances", "kind": "lemma", "role": "aux", "chain": "setup", "function": "property",
+      "deps": [{"id": "distances", "kind": "uses"}],
+      "texts": {
+        "kid": "каждая длина из списка — это расстояние между какими-то двумя нашими точками",
+        "plain": "r лежит в distances(P) тогда и только тогда, когда r = dist(p, q) для различных p, q ∈ P",
+        "formal": "r ∈ distances P ↔ ∃ p q ∈ P, p ≠ q ∧ dist p q = r"
+      }
+    },
+    {
+      "id": "sqDist", "lean": "squaredDistancePolynomial", "kind": "definition", "role": "main", "chain": "setup", "function": "construct",
+      "deps": [{"id": "P", "kind": "uses"}],
+      "texts": {
+        "kid": "для точки p есть формула, которая считает квадрат расстояния до p",
+        "plain": "для точки p многочлен f_p(X) = Σ (X_i − p_i)² равен квадрату расстояния от X до p",
+        "formal": "f_p(X) = Σ_i (X_i − p_i)² ∈ ℂ[X_1, …, X_d]"
+      }
+    },
+    {
+      "id": "sepFactor", "lean": "separatorFactor", "kind": "definition", "role": "main", "chain": "setup", "function": "construct",
+      "deps": [{"id": "sqDist", "kind": "uses"}],
+      "texts": {
+        "kid": "из неё делаем формулу, которая равна 1 в точке p и 0 на расстоянии r от неё",
+        "plain": "множитель G_{p,r}(X) = (f_p(X) − r²)·(−r²)⁻¹ равен 1 в точке p и 0 на сфере радиуса r вокруг p",
+        "formal": "G_{p,r}(X) = (f_p(X) − r²)(−r²)⁻¹; при r ≠ 0 имеем G_{p,r}(p) = 1 и G_{p,r} = 0 на сфере радиуса r"
+      }
+    },
+    {
+      "id": "physSep", "lean": "physicalSeparator", "kind": "definition", "role": "main", "chain": "setup", "function": "construct",
+      "deps": [{"id": "sepFactor", "kind": "uses"}, {"id": "distances", "kind": "uses"}],
+      "texts": {
+        "kid": "перемножим такие формулы для всех длин — получится «разделитель» F_p для точки p",
+        "plain": "разделитель F_p — произведение множителей G_{p,r} по всем r из distances(P)",
+        "formal": "F_p = ∏_{r ∈ distances P} G_{p,r}"
+      }
+    },
+    {
+      "id": "deg_sq", "lean": "degree_squaredDistancePolynomial", "kind": "lemma", "role": "aux", "chain": "degree", "function": "bound",
+      "deps": [{"id": "sqDist", "kind": "bounds_degree"}],
+      "texts": {
+        "kid": "формула для квадрата расстояния простая: в ней только квадраты",
+        "plain": "степень f_p не больше 2",
+        "formal": "totalDegree f_p ≤ 2"
+      }
+    },
+    {
+      "id": "deg_factor", "lean": "degree_separatorFactor", "kind": "lemma", "role": "aux", "chain": "degree", "function": "bound",
+      "deps": [{"id": "sepFactor", "kind": "bounds_degree"}, {"id": "deg_sq", "kind": "uses"}],
+      "texts": {
+        "kid": "каждый множитель тоже не сложнее квадрата",
+        "plain": "степень каждого множителя G_{p,r} не больше 2",
+        "formal": "totalDegree G_{p,r} ≤ 2"
+      }
+    },
+    {
+      "id": "deg_sep", "lean": "degree_physicalSeparator", "kind": "lemma", "role": "main", "chain": "degree", "function": "bound",
+      "deps": [{"id": "physSep", "kind": "bounds_degree"}, {"id": "deg_factor", "kind": "uses"}],
+      "texts": {
+        "kid": "сложность разделителя зависит только от числа разных длин, а не от числа точек",
+        "plain": "степень F_p не больше 2·D(P): это D(P) множителей степени не выше 2",
+        "formal": "totalDegree F_p ≤ 2·D(P)"
+      }
+    },
+    {
+      "id": "eval_self", "lean": "eval_physicalSeparator_self", "kind": "lemma", "role": "aux", "chain": "values", "function": "evaluate",
+      "deps": [{"id": "physSep", "kind": "evaluates"}, {"id": "distance_pos", "kind": "uses"}],
+      "texts": {
+        "kid": "в своей точке p разделитель равен 1",
+        "plain": "F_p(p) = 1, так как каждый множитель в p равен 1 (здесь нужно r ≠ 0)",
+        "formal": "F_p(p) = 1 (каждый множитель равен 1, поскольку r > 0)"
+      }
+    },
+    {
+      "id": "eval_ne", "lean": "eval_physicalSeparator_ne", "kind": "lemma", "role": "aux", "chain": "values", "function": "evaluate",
+      "deps": [{"id": "physSep", "kind": "evaluates"}, {"id": "mem_distances", "kind": "uses"}],
+      "texts": {
+        "kid": "в любой другой точке разделитель равен 0",
+        "plain": "F_p(q) = 0 для q ∈ P, q ≠ p: множитель с r = dist(p, q) обращается в ноль",
+        "formal": "q ∈ P, q ≠ p ⇒ F_p(q) = 0, так как dist(p, q) ∈ distances P"
+      }
+    },
+    {
+      "id": "lin_ind", "lean": "linearIndependent_physicalSeparator", "kind": "lemma", "role": "main", "chain": "values", "function": "property",
+      "deps": [{"id": "eval_self", "kind": "uses"}, {"id": "eval_ne", "kind": "uses"}],
+      "texts": {
+        "kid": "ни один разделитель нельзя собрать из других",
+        "plain": "семейство (F_p) линейно независимо: подставив точку p в линейную комбинацию, получаем, что коэффициент при F_p равен нулю",
+        "formal": "семейство (F_p)_{p ∈ P} линейно независимо над ℂ (матрица значений F_p(q) единичная)"
+      }
+    },
+    {
+      "id": "V", "lean": "MvPolynomial.restrictDegree", "kind": "definition", "role": "main", "chain": "dimension", "function": "define",
+      "deps": [{"id": "distances", "kind": "uses"}],
+      "texts": {
+        "kid": "«пространство» V — это все формулы, где каждая буква стоит в степени не выше 2·D(P)",
+        "plain": "V — пространство многочленов, у которых степень по каждой переменной не больше 2·D(P)",
+        "formal": "V = restrictDegree (Fin d) ℂ (2·D(P)) — ограничение степени по каждой переменной, а не полной степени"
+      }
+    },
+    {
+      "id": "td_le_rd", "lean": "MvPolynomial.restrictTotalDegree_le_restrictDegree", "kind": "mathlib", "role": "aux", "chain": "dimension", "function": "cite",
+      "deps": [],
+      "texts": {
+        "kid": "если формула не сложная в целом, то и по каждой букве она не сложная",
+        "plain": "если полная степень не больше L, то и степень по каждой переменной не больше L",
+        "formal": "restrictTotalDegree L ≤ restrictDegree L"
+      }
+    },
+    {
+      "id": "mem_V", "lean": "(шаг внутри elementary_card_bound)", "kind": "step", "role": "main", "chain": "dimension", "function": "step",
+      "deps": [{"id": "deg_sep", "kind": "uses"}, {"id": "V", "kind": "uses"}, {"id": "td_le_rd", "kind": "uses"}],
+      "texts": {
+        "kid": "все наши разделители помещаются в это пространство",
+        "plain": "каждый F_p лежит в V",
+        "formal": "F_p ∈ V для всех p ∈ P"
+      }
+    },
+    {
+      "id": "finrank", "lean": "finrank_restrictDegree", "kind": "lemma", "role": "main", "chain": "dimension", "function": "count",
+      "deps": [{"id": "V", "kind": "dimension"}],
+      "texts": {
+        "kid": "в этом пространстве ровно (2·D(P) + 1)^d «независимых направлений»",
+        "plain": "размерность V равна (2·D(P) + 1)^d: у каждой из d переменных 2·D(P) + 1 возможных показателей",
+        "formal": "dim_ℂ V = (2·D(P) + 1)^d"
+      }
+    },
+    {
+      "id": "card_le_finrank", "lean": "LinearIndependent.fintype_card_le_finrank", "kind": "mathlib", "role": "aux", "chain": "goal", "function": "cite",
+      "deps": [],
+      "texts": {
+        "kid": "независимых формул не может быть больше, чем «направлений» в пространстве",
+        "plain": "линейно независимых векторов не больше, чем размерность пространства",
+        "formal": "|ι| ≤ finrank V для линейно независимого семейства ι → V"
+      }
+    },
+    {
+      "id": "goal", "lean": "elementary_card_bound", "kind": "theorem", "role": "main", "chain": "goal", "function": "conclude",
+      "deps": [{"id": "mem_V", "kind": "uses"}, {"id": "lin_ind", "kind": "uses"}, {"id": "finrank", "kind": "uses"}, {"id": "card_le_finrank", "kind": "uses"}],
+      "texts": {
+        "kid": "точек не больше, чем (2·D(P) + 1)^d: если разных длин мало, то и точек не может быть очень много",
+        "plain": "|P| ≤ (2·D(P) + 1)^d",
+        "formal": "|P| ≤ (2·D(P) + 1)^d"
+      }
+    }
+  ]
+}

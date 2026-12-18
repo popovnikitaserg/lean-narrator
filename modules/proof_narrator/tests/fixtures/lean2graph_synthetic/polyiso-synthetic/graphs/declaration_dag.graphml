@@ -1,0 +1,759 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+  <key id="d30" for="edge" attr.name="target_role" attr.type="string" />
+  <key id="d29" for="edge" attr.name="evidence" attr.type="string" />
+  <key id="d28" for="edge" attr.name="origin" attr.type="string" />
+  <key id="d27" for="edge" attr.name="count" attr.type="long" />
+  <key id="d26" for="edge" attr.name="usage_kind" attr.type="string" />
+  <key id="d25" for="edge" attr.name="type" attr.type="string" />
+  <key id="d24" for="node" attr.name="target_role" attr.type="string" />
+  <key id="d23" for="node" attr.name="automation_summary" attr.type="string" />
+  <key id="d22" for="node" attr.name="aux_claims" attr.type="string" />
+  <key id="d21" for="node" attr.name="folded_into" attr.type="string" />
+  <key id="d20" for="node" attr.name="is_auto_generated" attr.type="boolean" />
+  <key id="d19" for="node" attr.name="is_projection" attr.type="boolean" />
+  <key id="d18" for="node" attr.name="is_class" attr.type="boolean" />
+  <key id="d17" for="node" attr.name="is_instance" attr.type="boolean" />
+  <key id="d16" for="node" attr.name="project" attr.type="boolean" />
+  <key id="d15" for="node" attr.name="synthetic" attr.type="boolean" />
+  <key id="d14" for="node" attr.name="range_origin" attr.type="string" />
+  <key id="d13" for="node" attr.name="name_range" attr.type="string" />
+  <key id="d12" for="node" attr.name="range" attr.type="string" />
+  <key id="d11" for="node" attr.name="origin" attr.type="string" />
+  <key id="d10" for="node" attr.name="module" attr.type="string" />
+  <key id="d9" for="node" attr.name="docstring" attr.type="string" />
+  <key id="d8" for="node" attr.name="type_expr_id" attr.type="string" />
+  <key id="d7" for="node" attr.name="pretty" attr.type="string" />
+  <key id="d6" for="node" attr.name="statement_pretty" attr.type="string" />
+  <key id="d5" for="node" attr.name="type_pretty" attr.type="string" />
+  <key id="d4" for="node" attr.name="kind" attr.type="string" />
+  <key id="d3" for="node" attr.name="name" attr.type="string" />
+  <key id="d2" for="graph" attr.name="schema_version" attr.type="long" />
+  <key id="d1" for="graph" attr.name="edge_convention" attr.type="string" />
+  <key id="d0" for="graph" attr.name="project_id" attr.type="string" />
+  <graph edgedefault="directed">
+    <node id="decl:polyiso-synthetic:OAI.ErdosDistinctDistances.distances">
+      <data key="d3">OAI.ErdosDistinctDistances.distances</data>
+      <data key="d4">def</data>
+      <data key="d5">Finset (Point d) → Finset ℝ</data>
+      <data key="d6">Finset (Point d) → Finset ℝ</data>
+      <data key="d7">Finset (Point d) → Finset ℝ</data>
+      <data key="d8" />
+      <data key="d9">Множество расстояний между различными точками P.</data>
+      <data key="d10">PolynomialIsolation</data>
+      <data key="d11">lean_env</data>
+      <data key="d12">{"start": {"line": 20, "column": 0}, "end": {"line": 25, "column": 0}}</data>
+      <data key="d13" />
+      <data key="d14">lean</data>
+      <data key="d15">False</data>
+      <data key="d16">True</data>
+      <data key="d17">False</data>
+      <data key="d18">False</data>
+      <data key="d19">False</data>
+      <data key="d20">False</data>
+      <data key="d21" />
+      <data key="d22">[]</data>
+      <data key="d23">{}</data>
+      <data key="d24">definition</data>
+    </node>
+    <node id="decl:polyiso-synthetic:OAI.ErdosDistinctDistances.distance_pos">
+      <data key="d3">OAI.ErdosDistinctDistances.distance_pos</data>
+      <data key="d4">theorem</data>
+      <data key="d5">r ∈ distances P → 0 &lt; r</data>
+      <data key="d6">r ∈ distances P → 0 &lt; r</data>
+      <data key="d7">r ∈ distances P → 0 &lt; r</data>
+      <data key="d8" />
+      <data key="d9" />
+      <data key="d10">PolynomialIsolation</data>
+      <data key="d11">lean_env</data>
+      <data key="d12">{"start": {"line": 30, "column": 0}, "end": {"line": 35, "column": 0}}</data>
+      <data key="d13" />
+      <data key="d14">lean</data>
+      <data key="d15">False</data>
+      <data key="d16">True</data>
+      <data key="d17">False</data>
+      <data key="d18">False</data>
+      <data key="d19">False</data>
+      <data key="d20">False</data>
+      <data key="d21" />
+      <data key="d22">[]</data>
+      <data key="d23">{}</data>
+      <data key="d24">lemma</data>
+    </node>
+    <node id="decl:polyiso-synthetic:OAI.ErdosDistinctDistances.mem_distances">
+      <data key="d3">OAI.ErdosDistinctDistances.mem_distances</data>
+      <data key="d4">theorem</data>
+      <data key="d5">r ∈ distances P ↔ ∃ p ∈ P, ∃ q ∈ P, p ≠ q ∧ dist p q = r</data>
+      <data key="d6">r ∈ distances P ↔ ∃ p ∈ P, ∃ q ∈ P, p ≠ q ∧ dist p q = r</data>
+      <data key="d7">r ∈ distances P ↔ ∃ p ∈ P, ∃ q ∈ P, p ≠ q ∧ dist p q = r</data>
+      <data key="d8" />
+      <data key="d9" />
+      <data key="d10">PolynomialIsolation</data>
+      <data key="d11">lean_env</data>
+      <data key="d12">{"start": {"line": 40, "column": 0}, "end": {"line": 45, "column": 0}}</data>
+      <data key="d13" />
+      <data key="d14">lean</data>
+      <data key="d15">False</data>
+      <data key="d16">True</data>
+      <data key="d17">False</data>
+      <data key="d18">False</data>
+      <data key="d19">False</data>
+      <data key="d20">False</data>
+      <data key="d21" />
+      <data key="d22">[]</data>
+      <data key="d23">{}</data>
+      <data key="d24">lemma</data>
+    </node>
+    <node id="decl:polyiso-synthetic:OAI.ErdosDistinctDistances.squaredDistancePolynomial">
+      <data key="d3">OAI.ErdosDistinctDistances.squaredDistancePolynomial</data>
+      <data key="d4">def</data>
+      <data key="d5">Point d → MvPolynomial (Fin d) ℂ</data>
+      <data key="d6">Point d → MvPolynomial (Fin d) ℂ</data>
+      <data key="d7">Point d → MvPolynomial (Fin d) ℂ</data>
+      <data key="d8" />
+      <data key="d9" />
+      <data key="d10">PolynomialIsolation</data>
+      <data key="d11">lean_env</data>
+      <data key="d12">{"start": {"line": 50, "column": 0}, "end": {"line": 55, "column": 0}}</data>
+      <data key="d13" />
+      <data key="d14">lean</data>
+      <data key="d15">False</data>
+      <data key="d16">True</data>
+      <data key="d17">False</data>
+      <data key="d18">False</data>
+      <data key="d19">False</data>
+      <data key="d20">False</data>
+      <data key="d21" />
+      <data key="d22">[]</data>
+      <data key="d23">{}</data>
+      <data key="d24">definition</data>
+    </node>
+    <node id="decl:polyiso-synthetic:OAI.ErdosDistinctDistances.separatorFactor">
+      <data key="d3">OAI.ErdosDistinctDistances.separatorFactor</data>
+      <data key="d4">def</data>
+      <data key="d5">Point d → ℝ → MvPolynomial (Fin d) ℂ</data>
+      <data key="d6">Point d → ℝ → MvPolynomial (Fin d) ℂ</data>
+      <data key="d7">Point d → ℝ → MvPolynomial (Fin d) ℂ</data>
+      <data key="d8" />
+      <data key="d9" />
+      <data key="d10">PolynomialIsolation</data>
+      <data key="d11">lean_env</data>
+      <data key="d12">{"start": {"line": 60, "column": 0}, "end": {"line": 65, "column": 0}}</data>
+      <data key="d13" />
+      <data key="d14">lean</data>
+      <data key="d15">False</data>
+      <data key="d16">True</data>
+      <data key="d17">False</data>
+      <data key="d18">False</data>
+      <data key="d19">False</data>
+      <data key="d20">False</data>
+      <data key="d21" />
+      <data key="d22">[]</data>
+      <data key="d23">{}</data>
+      <data key="d24">definition</data>
+    </node>
+    <node id="decl:polyiso-synthetic:OAI.ErdosDistinctDistances.physicalSeparator">
+      <data key="d3">OAI.ErdosDistinctDistances.physicalSeparator</data>
+      <data key="d4">def</data>
+      <data key="d5">Finset (Point d) → Point d → MvPolynomial (Fin d) ℂ</data>
+      <data key="d6">Finset (Point d) → Point d → MvPolynomial (Fin d) ℂ</data>
+      <data key="d7">Finset (Point d) → Point d → MvPolynomial (Fin d) ℂ</data>
+      <data key="d8" />
+      <data key="d9" />
+      <data key="d10">PolynomialIsolation</data>
+      <data key="d11">lean_env</data>
+      <data key="d12">{"start": {"line": 70, "column": 0}, "end": {"line": 75, "column": 0}}</data>
+      <data key="d13" />
+      <data key="d14">lean</data>
+      <data key="d15">False</data>
+      <data key="d16">True</data>
+      <data key="d17">False</data>
+      <data key="d18">False</data>
+      <data key="d19">False</data>
+      <data key="d20">False</data>
+      <data key="d21" />
+      <data key="d22">[]</data>
+      <data key="d23">{}</data>
+      <data key="d24">definition</data>
+    </node>
+    <node id="decl:polyiso-synthetic:OAI.ErdosDistinctDistances.degree_squaredDistancePolynomial">
+      <data key="d3">OAI.ErdosDistinctDistances.degree_squaredDistancePolynomial</data>
+      <data key="d4">theorem</data>
+      <data key="d5">(squaredDistancePolynomial p).totalDegree ≤ 2</data>
+      <data key="d6">(squaredDistancePolynomial p).totalDegree ≤ 2</data>
+      <data key="d7">(squaredDistancePolynomial p).totalDegree ≤ 2</data>
+      <data key="d8" />
+      <data key="d9" />
+      <data key="d10">PolynomialIsolation</data>
+      <data key="d11">lean_env</data>
+      <data key="d12">{"start": {"line": 80, "column": 0}, "end": {"line": 85, "column": 0}}</data>
+      <data key="d13" />
+      <data key="d14">lean</data>
+      <data key="d15">False</data>
+      <data key="d16">True</data>
+      <data key="d17">False</data>
+      <data key="d18">False</data>
+      <data key="d19">False</data>
+      <data key="d20">False</data>
+      <data key="d21" />
+      <data key="d22">[]</data>
+      <data key="d23">{}</data>
+      <data key="d24">lemma</data>
+    </node>
+    <node id="decl:polyiso-synthetic:OAI.ErdosDistinctDistances.degree_separatorFactor">
+      <data key="d3">OAI.ErdosDistinctDistances.degree_separatorFactor</data>
+      <data key="d4">theorem</data>
+      <data key="d5">(separatorFactor p r).totalDegree ≤ 2</data>
+      <data key="d6">(separatorFactor p r).totalDegree ≤ 2</data>
+      <data key="d7">(separatorFactor p r).totalDegree ≤ 2</data>
+      <data key="d8" />
+      <data key="d9" />
+      <data key="d10">PolynomialIsolation</data>
+      <data key="d11">lean_env</data>
+      <data key="d12">{"start": {"line": 90, "column": 0}, "end": {"line": 95, "column": 0}}</data>
+      <data key="d13" />
+      <data key="d14">lean</data>
+      <data key="d15">False</data>
+      <data key="d16">True</data>
+      <data key="d17">False</data>
+      <data key="d18">False</data>
+      <data key="d19">False</data>
+      <data key="d20">False</data>
+      <data key="d21" />
+      <data key="d22">[]</data>
+      <data key="d23">{}</data>
+      <data key="d24">lemma</data>
+    </node>
+    <node id="decl:polyiso-synthetic:OAI.ErdosDistinctDistances.degree_physicalSeparator">
+      <data key="d3">OAI.ErdosDistinctDistances.degree_physicalSeparator</data>
+      <data key="d4">theorem</data>
+      <data key="d5">(physicalSeparator P p).totalDegree ≤ 2 * (distances P).card</data>
+      <data key="d6">(physicalSeparator P p).totalDegree ≤ 2 * (distances P).card</data>
+      <data key="d7">(physicalSeparator P p).totalDegree ≤ 2 * (distances P).card</data>
+      <data key="d8" />
+      <data key="d9" />
+      <data key="d10">PolynomialIsolation</data>
+      <data key="d11">lean_env</data>
+      <data key="d12">{"start": {"line": 100, "column": 0}, "end": {"line": 105, "column": 0}}</data>
+      <data key="d13" />
+      <data key="d14">lean</data>
+      <data key="d15">False</data>
+      <data key="d16">True</data>
+      <data key="d17">False</data>
+      <data key="d18">False</data>
+      <data key="d19">False</data>
+      <data key="d20">False</data>
+      <data key="d21" />
+      <data key="d22">[]</data>
+      <data key="d23">{}</data>
+      <data key="d24">lemma</data>
+    </node>
+    <node id="decl:polyiso-synthetic:OAI.ErdosDistinctDistances.eval_physicalSeparator_self">
+      <data key="d3">OAI.ErdosDistinctDistances.eval_physicalSeparator_self</data>
+      <data key="d4">theorem</data>
+      <data key="d5">eval p (physicalSeparator P p) = 1</data>
+      <data key="d6">eval p (physicalSeparator P p) = 1</data>
+      <data key="d7">eval p (physicalSeparator P p) = 1</data>
+      <data key="d8" />
+      <data key="d9" />
+      <data key="d10">PolynomialIsolation</data>
+      <data key="d11">lean_env</data>
+      <data key="d12">{"start": {"line": 110, "column": 0}, "end": {"line": 115, "column": 0}}</data>
+      <data key="d13" />
+      <data key="d14">lean</data>
+      <data key="d15">False</data>
+      <data key="d16">True</data>
+      <data key="d17">False</data>
+      <data key="d18">False</data>
+      <data key="d19">False</data>
+      <data key="d20">False</data>
+      <data key="d21" />
+      <data key="d22">[]</data>
+      <data key="d23">{}</data>
+      <data key="d24">lemma</data>
+    </node>
+    <node id="decl:polyiso-synthetic:OAI.ErdosDistinctDistances.eval_physicalSeparator_ne">
+      <data key="d3">OAI.ErdosDistinctDistances.eval_physicalSeparator_ne</data>
+      <data key="d4">theorem</data>
+      <data key="d5">q ∈ P → q ≠ p → eval q (physicalSeparator P p) = 0</data>
+      <data key="d6">q ∈ P → q ≠ p → eval q (physicalSeparator P p) = 0</data>
+      <data key="d7">q ∈ P → q ≠ p → eval q (physicalSeparator P p) = 0</data>
+      <data key="d8" />
+      <data key="d9" />
+      <data key="d10">PolynomialIsolation</data>
+      <data key="d11">lean_env</data>
+      <data key="d12">{"start": {"line": 120, "column": 0}, "end": {"line": 125, "column": 0}}</data>
+      <data key="d13" />
+      <data key="d14">lean</data>
+      <data key="d15">False</data>
+      <data key="d16">True</data>
+      <data key="d17">False</data>
+      <data key="d18">False</data>
+      <data key="d19">False</data>
+      <data key="d20">False</data>
+      <data key="d21" />
+      <data key="d22">[]</data>
+      <data key="d23">{}</data>
+      <data key="d24">lemma</data>
+    </node>
+    <node id="decl:polyiso-synthetic:OAI.ErdosDistinctDistances.linearIndependent_physicalSeparator">
+      <data key="d3">OAI.ErdosDistinctDistances.linearIndependent_physicalSeparator</data>
+      <data key="d4">theorem</data>
+      <data key="d5">LinearIndependent ℂ (fun p : P =&gt; physicalSeparator P p)</data>
+      <data key="d6">LinearIndependent ℂ (fun p : P =&gt; physicalSeparator P p)</data>
+      <data key="d7">LinearIndependent ℂ (fun p : P =&gt; physicalSeparator P p)</data>
+      <data key="d8" />
+      <data key="d9" />
+      <data key="d10">PolynomialIsolation</data>
+      <data key="d11">lean_env</data>
+      <data key="d12">{"start": {"line": 130, "column": 0}, "end": {"line": 135, "column": 0}}</data>
+      <data key="d13" />
+      <data key="d14">lean</data>
+      <data key="d15">False</data>
+      <data key="d16">True</data>
+      <data key="d17">False</data>
+      <data key="d18">False</data>
+      <data key="d19">False</data>
+      <data key="d20">False</data>
+      <data key="d21" />
+      <data key="d22">[]</data>
+      <data key="d23">{}</data>
+      <data key="d24">lemma</data>
+    </node>
+    <node id="decl:polyiso-synthetic:OAI.ErdosDistinctDistances.finrank_restrictDegree">
+      <data key="d3">OAI.ErdosDistinctDistances.finrank_restrictDegree</data>
+      <data key="d4">theorem</data>
+      <data key="d5">finrank ℂ (restrictDegree (Fin d) ℂ L) = (L + 1) ^ d</data>
+      <data key="d6">finrank ℂ (restrictDegree (Fin d) ℂ L) = (L + 1) ^ d</data>
+      <data key="d7">finrank ℂ (restrictDegree (Fin d) ℂ L) = (L + 1) ^ d</data>
+      <data key="d8" />
+      <data key="d9" />
+      <data key="d10">PolynomialIsolation</data>
+      <data key="d11">lean_env</data>
+      <data key="d12">{"start": {"line": 140, "column": 0}, "end": {"line": 145, "column": 0}}</data>
+      <data key="d13" />
+      <data key="d14">lean</data>
+      <data key="d15">False</data>
+      <data key="d16">True</data>
+      <data key="d17">False</data>
+      <data key="d18">False</data>
+      <data key="d19">False</data>
+      <data key="d20">False</data>
+      <data key="d21" />
+      <data key="d22">[]</data>
+      <data key="d23">{}</data>
+      <data key="d24">lemma</data>
+    </node>
+    <node id="decl:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound">
+      <data key="d3">OAI.ErdosDistinctDistances.elementary_card_bound</data>
+      <data key="d4">theorem</data>
+      <data key="d5">P.card ≤ (2 * (distances P).card + 1) ^ d</data>
+      <data key="d6">P.card ≤ (2 * (distances P).card + 1) ^ d</data>
+      <data key="d7">P.card ≤ (2 * (distances P).card + 1) ^ d</data>
+      <data key="d8" />
+      <data key="d9" />
+      <data key="d10">PolynomialIsolation</data>
+      <data key="d11">lean_env</data>
+      <data key="d12">{"start": {"line": 150, "column": 0}, "end": {"line": 155, "column": 0}}</data>
+      <data key="d13" />
+      <data key="d14">lean</data>
+      <data key="d15">False</data>
+      <data key="d16">True</data>
+      <data key="d17">False</data>
+      <data key="d18">False</data>
+      <data key="d19">False</data>
+      <data key="d20">False</data>
+      <data key="d21" />
+      <data key="d22">[]</data>
+      <data key="d23">{}</data>
+      <data key="d24">lemma</data>
+    </node>
+    <node id="decl:external:Eq.mpr">
+      <data key="d3">Eq.mpr</data>
+      <data key="d4">def</data>
+      <data key="d24">logic_infra</data>
+      <data key="d6" />
+      <data key="d5" />
+      <data key="d8" />
+      <data key="d9" />
+      <data key="d10">Init.Core</data>
+      <data key="d11">lean_env</data>
+      <data key="d12" />
+      <data key="d13" />
+      <data key="d14">none</data>
+      <data key="d15">True</data>
+      <data key="d16">False</data>
+      <data key="d17">False</data>
+      <data key="d18">False</data>
+      <data key="d19">False</data>
+      <data key="d20">False</data>
+    </node>
+    <node id="decl:external:Finset.card">
+      <data key="d3">Finset.card</data>
+      <data key="d4">def</data>
+      <data key="d24">definition</data>
+      <data key="d6">Finset α → ℕ</data>
+      <data key="d5">Finset α → ℕ</data>
+      <data key="d8" />
+      <data key="d9" />
+      <data key="d10">Mathlib.Data.Finset.Card</data>
+      <data key="d11">lean_env</data>
+      <data key="d12" />
+      <data key="d13" />
+      <data key="d14">none</data>
+      <data key="d15">True</data>
+      <data key="d16">False</data>
+      <data key="d17">False</data>
+      <data key="d18">False</data>
+      <data key="d19">False</data>
+      <data key="d20">False</data>
+    </node>
+    <node id="decl:external:Finset.prod">
+      <data key="d3">Finset.prod</data>
+      <data key="d4">def</data>
+      <data key="d24">definition</data>
+      <data key="d6">Finset α → (α → β) → β</data>
+      <data key="d5">Finset α → (α → β) → β</data>
+      <data key="d8" />
+      <data key="d9" />
+      <data key="d10">Mathlib.Algebra.BigOperators.Group.Finset.Defs</data>
+      <data key="d11">lean_env</data>
+      <data key="d12" />
+      <data key="d13" />
+      <data key="d14">none</data>
+      <data key="d15">True</data>
+      <data key="d16">False</data>
+      <data key="d17">False</data>
+      <data key="d18">False</data>
+      <data key="d19">False</data>
+      <data key="d20">False</data>
+    </node>
+    <node id="decl:external:HMul.hMul">
+      <data key="d3">HMul.hMul</data>
+      <data key="d4">def</data>
+      <data key="d24">notation_infra</data>
+      <data key="d6" />
+      <data key="d5" />
+      <data key="d8" />
+      <data key="d9" />
+      <data key="d10">Init.Prelude</data>
+      <data key="d11">lean_env</data>
+      <data key="d12" />
+      <data key="d13" />
+      <data key="d14">none</data>
+      <data key="d15">True</data>
+      <data key="d16">False</data>
+      <data key="d17">False</data>
+      <data key="d18">False</data>
+      <data key="d19">False</data>
+      <data key="d20">False</data>
+    </node>
+    <node id="decl:external:LinearIndependent.fintype_card_le_finrank">
+      <data key="d3">LinearIndependent.fintype_card_le_finrank</data>
+      <data key="d4">theorem</data>
+      <data key="d24">lemma</data>
+      <data key="d6">LinearIndependent R b → Fintype.card ι ≤ finrank R M</data>
+      <data key="d5">LinearIndependent R b → Fintype.card ι ≤ finrank R M</data>
+      <data key="d8" />
+      <data key="d9" />
+      <data key="d10">Mathlib.LinearAlgebra.Dimension.Finite</data>
+      <data key="d11">lean_env</data>
+      <data key="d12" />
+      <data key="d13" />
+      <data key="d14">none</data>
+      <data key="d15">True</data>
+      <data key="d16">False</data>
+      <data key="d17">False</data>
+      <data key="d18">False</data>
+      <data key="d19">False</data>
+      <data key="d20">False</data>
+    </node>
+    <node id="decl:external:MvPolynomial.restrictDegree">
+      <data key="d3">MvPolynomial.restrictDegree</data>
+      <data key="d4">def</data>
+      <data key="d24">definition</data>
+      <data key="d6">(σ R : Type) → ℕ → Submodule R (MvPolynomial σ R)</data>
+      <data key="d5">(σ R : Type) → ℕ → Submodule R (MvPolynomial σ R)</data>
+      <data key="d8" />
+      <data key="d9" />
+      <data key="d10">Mathlib.RingTheory.MvPolynomial.Basic</data>
+      <data key="d11">lean_env</data>
+      <data key="d12" />
+      <data key="d13" />
+      <data key="d14">none</data>
+      <data key="d15">True</data>
+      <data key="d16">False</data>
+      <data key="d17">False</data>
+      <data key="d18">False</data>
+      <data key="d19">False</data>
+      <data key="d20">False</data>
+    </node>
+    <node id="decl:external:MvPolynomial.restrictTotalDegree_le_restrictDegree">
+      <data key="d3">MvPolynomial.restrictTotalDegree_le_restrictDegree</data>
+      <data key="d4">theorem</data>
+      <data key="d24">lemma</data>
+      <data key="d6">restrictTotalDegree σ R m ≤ restrictDegree σ R m</data>
+      <data key="d5">restrictTotalDegree σ R m ≤ restrictDegree σ R m</data>
+      <data key="d8" />
+      <data key="d9" />
+      <data key="d10">Mathlib.RingTheory.MvPolynomial.Basic</data>
+      <data key="d11">lean_env</data>
+      <data key="d12" />
+      <data key="d13" />
+      <data key="d14">none</data>
+      <data key="d15">True</data>
+      <data key="d16">False</data>
+      <data key="d17">False</data>
+      <data key="d18">False</data>
+      <data key="d19">False</data>
+      <data key="d20">False</data>
+    </node>
+    <node id="decl:external:dist_pos">
+      <data key="d3">dist_pos</data>
+      <data key="d4">theorem</data>
+      <data key="d24">lemma</data>
+      <data key="d6">0 &lt; dist x y ↔ x ≠ y</data>
+      <data key="d5">0 &lt; dist x y ↔ x ≠ y</data>
+      <data key="d8" />
+      <data key="d9" />
+      <data key="d10">Mathlib.Topology.MetricSpace.Pseudo.Defs</data>
+      <data key="d11">lean_env</data>
+      <data key="d12" />
+      <data key="d13" />
+      <data key="d14">none</data>
+      <data key="d15">True</data>
+      <data key="d16">False</data>
+      <data key="d17">False</data>
+      <data key="d18">False</data>
+      <data key="d19">False</data>
+      <data key="d20">False</data>
+    </node>
+    <edge source="decl:polyiso-synthetic:OAI.ErdosDistinctDistances.distances" target="decl:external:Finset.card" id="body_uses:argument:body:Expr.getUsedConstants">
+      <data key="d25">body_uses</data>
+      <data key="d26">argument</data>
+      <data key="d27">1</data>
+      <data key="d28">lean_env</data>
+      <data key="d29">body:Expr.getUsedConstants</data>
+      <data key="d30">definition</data>
+    </edge>
+    <edge source="decl:polyiso-synthetic:OAI.ErdosDistinctDistances.distance_pos" target="decl:external:dist_pos" id="proof_uses:argument:proof:Expr.getUsedConstants">
+      <data key="d25">proof_uses</data>
+      <data key="d26">argument</data>
+      <data key="d27">1</data>
+      <data key="d28">lean_env</data>
+      <data key="d29">proof:Expr.getUsedConstants</data>
+      <data key="d30">lemma</data>
+    </edge>
+    <edge source="decl:polyiso-synthetic:OAI.ErdosDistinctDistances.distance_pos" target="decl:polyiso-synthetic:OAI.ErdosDistinctDistances.distances" id="type_uses:type_level:type:Expr.getUsedConstants">
+      <data key="d25">type_uses</data>
+      <data key="d26">type_level</data>
+      <data key="d27">1</data>
+      <data key="d28">lean_env</data>
+      <data key="d29">type:Expr.getUsedConstants</data>
+      <data key="d30">definition</data>
+    </edge>
+    <edge source="decl:polyiso-synthetic:OAI.ErdosDistinctDistances.mem_distances" target="decl:polyiso-synthetic:OAI.ErdosDistinctDistances.distances" id="type_uses:type_level:type:Expr.getUsedConstants">
+      <data key="d25">type_uses</data>
+      <data key="d26">type_level</data>
+      <data key="d27">1</data>
+      <data key="d28">lean_env</data>
+      <data key="d29">type:Expr.getUsedConstants</data>
+      <data key="d30">definition</data>
+    </edge>
+    <edge source="decl:polyiso-synthetic:OAI.ErdosDistinctDistances.squaredDistancePolynomial" target="decl:external:HMul.hMul" id="body_uses:argument:body:Expr.getUsedConstants">
+      <data key="d25">body_uses</data>
+      <data key="d26">argument</data>
+      <data key="d27">1</data>
+      <data key="d28">lean_env</data>
+      <data key="d29">body:Expr.getUsedConstants</data>
+      <data key="d30">notation_infra</data>
+    </edge>
+    <edge source="decl:polyiso-synthetic:OAI.ErdosDistinctDistances.separatorFactor" target="decl:polyiso-synthetic:OAI.ErdosDistinctDistances.squaredDistancePolynomial" id="body_uses:argument:body:Expr.getUsedConstants">
+      <data key="d25">body_uses</data>
+      <data key="d26">argument</data>
+      <data key="d27">1</data>
+      <data key="d28">lean_env</data>
+      <data key="d29">body:Expr.getUsedConstants</data>
+      <data key="d30">definition</data>
+    </edge>
+    <edge source="decl:polyiso-synthetic:OAI.ErdosDistinctDistances.physicalSeparator" target="decl:external:Finset.prod" id="body_uses:argument:body:Expr.getUsedConstants">
+      <data key="d25">body_uses</data>
+      <data key="d26">argument</data>
+      <data key="d27">1</data>
+      <data key="d28">lean_env</data>
+      <data key="d29">body:Expr.getUsedConstants</data>
+      <data key="d30">definition</data>
+    </edge>
+    <edge source="decl:polyiso-synthetic:OAI.ErdosDistinctDistances.physicalSeparator" target="decl:polyiso-synthetic:OAI.ErdosDistinctDistances.distances" id="body_uses:argument:body:Expr.getUsedConstants">
+      <data key="d25">body_uses</data>
+      <data key="d26">argument</data>
+      <data key="d27">1</data>
+      <data key="d28">lean_env</data>
+      <data key="d29">body:Expr.getUsedConstants</data>
+      <data key="d30">definition</data>
+    </edge>
+    <edge source="decl:polyiso-synthetic:OAI.ErdosDistinctDistances.physicalSeparator" target="decl:polyiso-synthetic:OAI.ErdosDistinctDistances.separatorFactor" id="body_uses:argument:body:Expr.getUsedConstants">
+      <data key="d25">body_uses</data>
+      <data key="d26">argument</data>
+      <data key="d27">1</data>
+      <data key="d28">lean_env</data>
+      <data key="d29">body:Expr.getUsedConstants</data>
+      <data key="d30">definition</data>
+    </edge>
+    <edge source="decl:polyiso-synthetic:OAI.ErdosDistinctDistances.degree_squaredDistancePolynomial" target="decl:polyiso-synthetic:OAI.ErdosDistinctDistances.squaredDistancePolynomial" id="type_uses:type_level:type:Expr.getUsedConstants">
+      <data key="d25">type_uses</data>
+      <data key="d26">type_level</data>
+      <data key="d27">1</data>
+      <data key="d28">lean_env</data>
+      <data key="d29">type:Expr.getUsedConstants</data>
+      <data key="d30">definition</data>
+    </edge>
+    <edge source="decl:polyiso-synthetic:OAI.ErdosDistinctDistances.degree_separatorFactor" target="decl:polyiso-synthetic:OAI.ErdosDistinctDistances.degree_squaredDistancePolynomial" id="proof_uses:argument:proof:Expr.getUsedConstants">
+      <data key="d25">proof_uses</data>
+      <data key="d26">argument</data>
+      <data key="d27">1</data>
+      <data key="d28">lean_env</data>
+      <data key="d29">proof:Expr.getUsedConstants</data>
+      <data key="d30">lemma</data>
+    </edge>
+    <edge source="decl:polyiso-synthetic:OAI.ErdosDistinctDistances.degree_separatorFactor" target="decl:polyiso-synthetic:OAI.ErdosDistinctDistances.separatorFactor" id="type_uses:type_level:type:Expr.getUsedConstants">
+      <data key="d25">type_uses</data>
+      <data key="d26">type_level</data>
+      <data key="d27">1</data>
+      <data key="d28">lean_env</data>
+      <data key="d29">type:Expr.getUsedConstants</data>
+      <data key="d30">definition</data>
+    </edge>
+    <edge source="decl:polyiso-synthetic:OAI.ErdosDistinctDistances.degree_physicalSeparator" target="decl:external:Eq.mpr" id="proof_uses:argument:proof:Expr.getUsedConstants">
+      <data key="d25">proof_uses</data>
+      <data key="d26">argument</data>
+      <data key="d27">1</data>
+      <data key="d28">lean_env</data>
+      <data key="d29">proof:Expr.getUsedConstants</data>
+      <data key="d30">logic_infra</data>
+    </edge>
+    <edge source="decl:polyiso-synthetic:OAI.ErdosDistinctDistances.degree_physicalSeparator" target="decl:polyiso-synthetic:OAI.ErdosDistinctDistances.degree_separatorFactor" id="proof_uses:argument:proof:Expr.getUsedConstants">
+      <data key="d25">proof_uses</data>
+      <data key="d26">argument</data>
+      <data key="d27">1</data>
+      <data key="d28">lean_env</data>
+      <data key="d29">proof:Expr.getUsedConstants</data>
+      <data key="d30">lemma</data>
+    </edge>
+    <edge source="decl:polyiso-synthetic:OAI.ErdosDistinctDistances.degree_physicalSeparator" target="decl:polyiso-synthetic:OAI.ErdosDistinctDistances.physicalSeparator" id="type_uses:type_level:type:Expr.getUsedConstants">
+      <data key="d25">type_uses</data>
+      <data key="d26">type_level</data>
+      <data key="d27">1</data>
+      <data key="d28">lean_env</data>
+      <data key="d29">type:Expr.getUsedConstants</data>
+      <data key="d30">definition</data>
+    </edge>
+    <edge source="decl:polyiso-synthetic:OAI.ErdosDistinctDistances.eval_physicalSeparator_self" target="decl:polyiso-synthetic:OAI.ErdosDistinctDistances.distance_pos" id="proof_uses:argument:proof:Expr.getUsedConstants">
+      <data key="d25">proof_uses</data>
+      <data key="d26">argument</data>
+      <data key="d27">1</data>
+      <data key="d28">lean_env</data>
+      <data key="d29">proof:Expr.getUsedConstants</data>
+      <data key="d30">lemma</data>
+    </edge>
+    <edge source="decl:polyiso-synthetic:OAI.ErdosDistinctDistances.eval_physicalSeparator_self" target="decl:polyiso-synthetic:OAI.ErdosDistinctDistances.physicalSeparator" id="type_uses:type_level:type:Expr.getUsedConstants">
+      <data key="d25">type_uses</data>
+      <data key="d26">type_level</data>
+      <data key="d27">1</data>
+      <data key="d28">lean_env</data>
+      <data key="d29">type:Expr.getUsedConstants</data>
+      <data key="d30">definition</data>
+    </edge>
+    <edge source="decl:polyiso-synthetic:OAI.ErdosDistinctDistances.eval_physicalSeparator_ne" target="decl:polyiso-synthetic:OAI.ErdosDistinctDistances.mem_distances" id="proof_uses:argument:proof:Expr.getUsedConstants">
+      <data key="d25">proof_uses</data>
+      <data key="d26">argument</data>
+      <data key="d27">1</data>
+      <data key="d28">lean_env</data>
+      <data key="d29">proof:Expr.getUsedConstants</data>
+      <data key="d30">lemma</data>
+    </edge>
+    <edge source="decl:polyiso-synthetic:OAI.ErdosDistinctDistances.eval_physicalSeparator_ne" target="decl:polyiso-synthetic:OAI.ErdosDistinctDistances.physicalSeparator" id="type_uses:type_level:type:Expr.getUsedConstants">
+      <data key="d25">type_uses</data>
+      <data key="d26">type_level</data>
+      <data key="d27">1</data>
+      <data key="d28">lean_env</data>
+      <data key="d29">type:Expr.getUsedConstants</data>
+      <data key="d30">definition</data>
+    </edge>
+    <edge source="decl:polyiso-synthetic:OAI.ErdosDistinctDistances.linearIndependent_physicalSeparator" target="decl:polyiso-synthetic:OAI.ErdosDistinctDistances.eval_physicalSeparator_ne" id="proof_uses:argument:proof:Expr.getUsedConstants">
+      <data key="d25">proof_uses</data>
+      <data key="d26">argument</data>
+      <data key="d27">1</data>
+      <data key="d28">lean_env</data>
+      <data key="d29">proof:Expr.getUsedConstants</data>
+      <data key="d30">lemma</data>
+    </edge>
+    <edge source="decl:polyiso-synthetic:OAI.ErdosDistinctDistances.linearIndependent_physicalSeparator" target="decl:polyiso-synthetic:OAI.ErdosDistinctDistances.eval_physicalSeparator_self" id="proof_uses:argument:proof:Expr.getUsedConstants">
+      <data key="d25">proof_uses</data>
+      <data key="d26">argument</data>
+      <data key="d27">1</data>
+      <data key="d28">lean_env</data>
+      <data key="d29">proof:Expr.getUsedConstants</data>
+      <data key="d30">lemma</data>
+    </edge>
+    <edge source="decl:polyiso-synthetic:OAI.ErdosDistinctDistances.finrank_restrictDegree" target="decl:external:MvPolynomial.restrictDegree" id="type_uses:type_level:type:Expr.getUsedConstants">
+      <data key="d25">type_uses</data>
+      <data key="d26">type_level</data>
+      <data key="d27">1</data>
+      <data key="d28">lean_env</data>
+      <data key="d29">type:Expr.getUsedConstants</data>
+      <data key="d30">definition</data>
+    </edge>
+    <edge source="decl:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound" target="decl:external:LinearIndependent.fintype_card_le_finrank" id="proof_uses:argument:proof:Expr.getUsedConstants">
+      <data key="d25">proof_uses</data>
+      <data key="d26">argument</data>
+      <data key="d27">1</data>
+      <data key="d28">lean_env</data>
+      <data key="d29">proof:Expr.getUsedConstants</data>
+      <data key="d30">lemma</data>
+    </edge>
+    <edge source="decl:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound" target="decl:external:MvPolynomial.restrictTotalDegree_le_restrictDegree" id="proof_uses:argument:proof:Expr.getUsedConstants">
+      <data key="d25">proof_uses</data>
+      <data key="d26">argument</data>
+      <data key="d27">1</data>
+      <data key="d28">lean_env</data>
+      <data key="d29">proof:Expr.getUsedConstants</data>
+      <data key="d30">lemma</data>
+    </edge>
+    <edge source="decl:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound" target="decl:polyiso-synthetic:OAI.ErdosDistinctDistances.degree_physicalSeparator" id="proof_uses:argument:proof:Expr.getUsedConstants">
+      <data key="d25">proof_uses</data>
+      <data key="d26">argument</data>
+      <data key="d27">1</data>
+      <data key="d28">lean_env</data>
+      <data key="d29">proof:Expr.getUsedConstants</data>
+      <data key="d30">lemma</data>
+    </edge>
+    <edge source="decl:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound" target="decl:polyiso-synthetic:OAI.ErdosDistinctDistances.distances" id="type_uses:type_level:type:Expr.getUsedConstants">
+      <data key="d25">type_uses</data>
+      <data key="d26">type_level</data>
+      <data key="d27">1</data>
+      <data key="d28">lean_env</data>
+      <data key="d29">type:Expr.getUsedConstants</data>
+      <data key="d30">definition</data>
+    </edge>
+    <edge source="decl:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound" target="decl:polyiso-synthetic:OAI.ErdosDistinctDistances.finrank_restrictDegree" id="proof_uses:argument:proof:Expr.getUsedConstants">
+      <data key="d25">proof_uses</data>
+      <data key="d26">argument</data>
+      <data key="d27">1</data>
+      <data key="d28">lean_env</data>
+      <data key="d29">proof:Expr.getUsedConstants</data>
+      <data key="d30">lemma</data>
+    </edge>
+    <edge source="decl:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound" target="decl:polyiso-synthetic:OAI.ErdosDistinctDistances.linearIndependent_physicalSeparator" id="proof_uses:argument:proof:Expr.getUsedConstants">
+      <data key="d25">proof_uses</data>
+      <data key="d26">argument</data>
+      <data key="d27">1</data>
+      <data key="d28">lean_env</data>
+      <data key="d29">proof:Expr.getUsedConstants</data>
+      <data key="d30">lemma</data>
+    </edge>
+    <data key="d0">polyiso-synthetic</data>
+    <data key="d1">dependent -&gt; dependency</data>
+    <data key="d2">2</data>
+  </graph>
+</graphml>

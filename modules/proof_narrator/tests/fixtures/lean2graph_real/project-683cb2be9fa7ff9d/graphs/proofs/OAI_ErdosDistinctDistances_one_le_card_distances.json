@@ -1,0 +1,142 @@
+{
+  "decl_name": "OAI.ErdosDistinctDistances.one_le_card_distances",
+  "directed": true,
+  "edge_convention": "claim -> inference -> claim",
+  "edges": [],
+  "nodes": [
+    {
+      "branch_tag": null,
+      "fan_out": 0,
+      "formal": "d : ℕ",
+      "id": "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.one_le_card_distances:variable:0",
+      "importance": 0.1,
+      "importance_origin": "heuristic",
+      "inaccessible_name": false,
+      "introduced_by": "statement",
+      "is_final": false,
+      "is_trivial": false,
+      "kind": "claim",
+      "origin": "lean_env",
+      "pretty": "d : ℕ",
+      "proof_role": "technical",
+      "range": {
+        "end": {
+          "column": 34,
+          "line": 57
+        },
+        "start": {
+          "column": 0,
+          "line": 56
+        }
+      },
+      "range_origin": "lean",
+      "role": "variable",
+      "role_origin": "heuristic",
+      "scope_id": "root",
+      "statement_pretty": "d : ℕ",
+      "type_expr_id": "expr:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.one_le_card_distances:statement-local-type:3055837981982150314",
+      "user_name": "d"
+    },
+    {
+      "branch_tag": null,
+      "fan_out": 0,
+      "formal": "P : Finset (Point d)",
+      "id": "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.one_le_card_distances:variable:1",
+      "importance": 0.1,
+      "importance_origin": "heuristic",
+      "inaccessible_name": false,
+      "introduced_by": "statement",
+      "is_final": false,
+      "is_trivial": false,
+      "kind": "claim",
+      "origin": "lean_env",
+      "pretty": "P : Finset (Point d)",
+      "proof_role": "technical",
+      "range": {
+        "end": {
+          "column": 34,
+          "line": 57
+        },
+        "start": {
+          "column": 0,
+          "line": 56
+        }
+      },
+      "range_origin": "lean",
+      "role": "variable",
+      "role_origin": "heuristic",
+      "scope_id": "root",
+      "statement_pretty": "P : Finset (Point d)",
+      "type_expr_id": "expr:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.one_le_card_distances:statement-local-type:5609356983335646905",
+      "user_name": "P"
+    },
+    {
+      "branch_tag": null,
+      "fan_out": 0,
+      "formal": "2 ≤ P.card",
+      "id": "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.one_le_card_distances:assumption:1",
+      "importance": 0.1,
+      "importance_origin": "heuristic",
+      "inaccessible_name": false,
+      "introduced_by": "statement",
+      "is_final": false,
+      "is_trivial": false,
+      "kind": "claim",
+      "origin": "lean_env",
+      "pretty": "2 ≤ P.card",
+      "proof_role": "technical",
+      "range": {
+        "end": {
+          "column": 34,
+          "line": 57
+        },
+        "start": {
+          "column": 0,
+          "line": 56
+        }
+      },
+      "range_origin": "lean",
+      "role": "assumption",
+      "role_origin": "heuristic",
+      "scope_id": "root",
+      "statement_pretty": "2 ≤ P.card",
+      "type_expr_id": "expr:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.one_le_card_distances:statement-local-type:17323846503393570918",
+      "user_name": "hP"
+    },
+    {
+      "branch_tag": null,
+      "fan_out": 0,
+      "formal": "1 ≤ (distances P).card",
+      "id": "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.one_le_card_distances:final",
+      "importance": 0.75,
+      "importance_origin": "heuristic",
+      "inaccessible_name": false,
+      "introduced_by": "statement",
+      "is_final": true,
+      "is_trivial": false,
+      "kind": "claim",
+      "origin": "lean_env",
+      "pretty": "1 ≤ (distances P).card",
+      "proof_role": "main_line",
+      "range": {
+        "end": {
+          "column": 34,
+          "line": 57
+        },
+        "start": {
+          "column": 0,
+          "line": 56
+        }
+      },
+      "range_origin": "lean",
+      "role": "final_goal",
+      "role_origin": "heuristic",
+      "scope_id": "root",
+      "statement_pretty": "1 ≤ (distances P).card",
+      "type_expr_id": "expr:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.one_le_card_distances:statement-goal:8467364501264276983",
+      "user_name": ""
+    }
+  ],
+  "project_id": "project-683cb2be9fa7ff9d",
+  "schema_version": 2
+}

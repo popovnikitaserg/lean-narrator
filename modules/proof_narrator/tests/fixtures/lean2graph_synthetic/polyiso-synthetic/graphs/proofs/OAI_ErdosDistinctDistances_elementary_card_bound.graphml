@@ -1,0 +1,393 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+  <key id="d54" for="edge" attr.name="kind" attr.type="string" />
+  <key id="d53" for="node" attr.name="external" attr.type="boolean" />
+  <key id="d52" for="node" attr.name="project" attr.type="boolean" />
+  <key id="d51" for="node" attr.name="docstring" attr.type="string" />
+  <key id="d50" for="node" attr.name="module" attr.type="string" />
+  <key id="d49" for="node" attr.name="declaration_kind" attr.type="string" />
+  <key id="d48" for="node" attr.name="target_role" attr.type="string" />
+  <key id="d47" for="node" attr.name="name" attr.type="string" />
+  <key id="d46" for="node" attr.name="hierarchy_origin" attr.type="string" />
+  <key id="d45" for="node" attr.name="parent_inference" attr.type="string" />
+  <key id="d44" for="node" attr.name="scope_origin" attr.type="string" />
+  <key id="d43" for="node" attr.name="ordinal_origin" attr.type="string" />
+  <key id="d42" for="node" attr.name="ordinal" attr.type="long" />
+  <key id="d41" for="node" attr.name="depth_origin" attr.type="string" />
+  <key id="d40" for="node" attr.name="depth" attr.type="long" />
+  <key id="d39" for="node" attr.name="subproof_term_size" attr.type="long" />
+  <key id="d38" for="node" attr.name="subproof_step_count" attr.type="long" />
+  <key id="d37" for="node" attr.name="rewrites" attr.type="string" />
+  <key id="d36" for="node" attr.name="is_trivial_origin" attr.type="string" />
+  <key id="d35" for="node" attr.name="comment" attr.type="string" />
+  <key id="d34" for="node" attr.name="expr_id" attr.type="string" />
+  <key id="d33" for="node" attr.name="proof_term_pretty" attr.type="string" />
+  <key id="d32" for="node" attr.name="partial_reason" attr.type="string" />
+  <key id="d31" for="node" attr.name="status" attr.type="string" />
+  <key id="d30" for="node" attr.name="closed_by_automation" attr.type="boolean" />
+  <key id="d29" for="node" attr.name="used_fvars" attr.type="string" />
+  <key id="d28" for="node" attr.name="used_consts" attr.type="string" />
+  <key id="d27" for="node" attr.name="syntax_kind" attr.type="string" />
+  <key id="d26" for="node" attr.name="tactic_text" attr.type="string" />
+  <key id="d25" for="node" attr.name="justification_type" attr.type="string" />
+  <key id="d24" for="node" attr.name="importance_origin" attr.type="string" />
+  <key id="d23" for="node" attr.name="role_origin" attr.type="string" />
+  <key id="d22" for="node" attr.name="proof_role" attr.type="string" />
+  <key id="d21" for="node" attr.name="importance" attr.type="double" />
+  <key id="d20" for="node" attr.name="fan_out" attr.type="long" />
+  <key id="d19" for="node" attr.name="is_final" attr.type="boolean" />
+  <key id="d18" for="node" attr.name="is_trivial" attr.type="boolean" />
+  <key id="d17" for="node" attr.name="branch_tag" attr.type="string" />
+  <key id="d16" for="node" attr.name="inaccessible_name" attr.type="boolean" />
+  <key id="d15" for="node" attr.name="origin" attr.type="string" />
+  <key id="d14" for="node" attr.name="range_origin" attr.type="string" />
+  <key id="d13" for="node" attr.name="range" attr.type="string" />
+  <key id="d12" for="node" attr.name="introduced_by" attr.type="string" />
+  <key id="d11" for="node" attr.name="scope_id" attr.type="string" />
+  <key id="d10" for="node" attr.name="type_expr_id" attr.type="string" />
+  <key id="d9" for="node" attr.name="pretty" attr.type="string" />
+  <key id="d8" for="node" attr.name="formal" attr.type="string" />
+  <key id="d7" for="node" attr.name="statement_pretty" attr.type="string" />
+  <key id="d6" for="node" attr.name="user_name" attr.type="string" />
+  <key id="d5" for="node" attr.name="role" attr.type="string" />
+  <key id="d4" for="node" attr.name="kind" attr.type="string" />
+  <key id="d3" for="graph" attr.name="schema_version" attr.type="long" />
+  <key id="d2" for="graph" attr.name="edge_convention" attr.type="string" />
+  <key id="d1" for="graph" attr.name="decl_name" attr.type="string" />
+  <key id="d0" for="graph" attr.name="project_id" attr.type="string" />
+  <graph edgedefault="directed">
+    <node id="claim:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:variable:0">
+      <data key="d4">claim</data>
+      <data key="d5">variable</data>
+      <data key="d6">d</data>
+      <data key="d7">d : ℕ</data>
+      <data key="d8">d : ℕ</data>
+      <data key="d9">d : ℕ</data>
+      <data key="d10">expr:polyiso-synthetic:claim:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:variable:0</data>
+      <data key="d11">root</data>
+      <data key="d12">statement</data>
+      <data key="d13">{"start": {"line": 150, "column": 0}, "end": {"line": 155, "column": 0}}</data>
+      <data key="d14">lean</data>
+      <data key="d15">lean_env</data>
+      <data key="d16">False</data>
+      <data key="d17" />
+      <data key="d18">False</data>
+      <data key="d19">False</data>
+      <data key="d20">0</data>
+      <data key="d21">0.1</data>
+      <data key="d22">technical</data>
+      <data key="d23">heuristic</data>
+      <data key="d24">heuristic</data>
+    </node>
+    <node id="claim:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:variable:1">
+      <data key="d4">claim</data>
+      <data key="d5">variable</data>
+      <data key="d6">P</data>
+      <data key="d7">P : Finset (Point d)</data>
+      <data key="d8">P : Finset (Point d)</data>
+      <data key="d9">P : Finset (Point d)</data>
+      <data key="d10">expr:polyiso-synthetic:claim:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:variable:1</data>
+      <data key="d11">root</data>
+      <data key="d12">statement</data>
+      <data key="d13">{"start": {"line": 150, "column": 0}, "end": {"line": 155, "column": 0}}</data>
+      <data key="d14">lean</data>
+      <data key="d15">lean_env</data>
+      <data key="d16">False</data>
+      <data key="d17" />
+      <data key="d18">False</data>
+      <data key="d19">False</data>
+      <data key="d20">0</data>
+      <data key="d21">0.1</data>
+      <data key="d22">technical</data>
+      <data key="d23">heuristic</data>
+      <data key="d24">heuristic</data>
+    </node>
+    <node id="claim:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:final">
+      <data key="d4">claim</data>
+      <data key="d5">final_goal</data>
+      <data key="d6" />
+      <data key="d7">P.card ≤ (2 * (distances P).card + 1) ^ d</data>
+      <data key="d8">P.card ≤ (2 * (distances P).card + 1) ^ d</data>
+      <data key="d9">P.card ≤ (2 * (distances P).card + 1) ^ d</data>
+      <data key="d10">expr:polyiso-synthetic:claim:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:final</data>
+      <data key="d11">root</data>
+      <data key="d12">statement</data>
+      <data key="d13">{"start": {"line": 150, "column": 0}, "end": {"line": 155, "column": 0}}</data>
+      <data key="d14">lean</data>
+      <data key="d15">lean_env</data>
+      <data key="d16">False</data>
+      <data key="d17" />
+      <data key="d18">False</data>
+      <data key="d19">True</data>
+      <data key="d20">0</data>
+      <data key="d21">0.75</data>
+      <data key="d22">main_line</data>
+      <data key="d23">heuristic</data>
+      <data key="d24">heuristic</data>
+    </node>
+    <node id="claim:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:intermediate:1:0">
+      <data key="d4">claim</data>
+      <data key="d5">intermediate</data>
+      <data key="d6">hmem</data>
+      <data key="d7">∀ p ∈ P, physicalSeparator P p ∈ restrictDegree (Fin d) ℂ (2 * (distances P).card)</data>
+      <data key="d8">∀ p ∈ P, physicalSeparator P p ∈ restrictDegree (Fin d) ℂ (2 * (distances P).card)</data>
+      <data key="d9">∀ p ∈ P, physicalSeparator P p ∈ restrictDegree (Fin d) ℂ (2 * (distances P).card)</data>
+      <data key="d10">expr:polyiso-synthetic:claim:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:intermediate:1:0</data>
+      <data key="d11">root</data>
+      <data key="d12">inference:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:1</data>
+      <data key="d13">{"start": {"line": 151, "column": 0}, "end": {"line": 156, "column": 0}}</data>
+      <data key="d14">lean</data>
+      <data key="d15">lean_infotree</data>
+      <data key="d16">False</data>
+      <data key="d17" />
+      <data key="d18">False</data>
+      <data key="d19">False</data>
+      <data key="d20">1</data>
+      <data key="d21">0.8333333333333334</data>
+      <data key="d22">main_line</data>
+      <data key="d23">heuristic</data>
+      <data key="d24">heuristic</data>
+    </node>
+    <node id="inference:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:1">
+      <data key="d4">inference</data>
+      <data key="d25">claim_introduction</data>
+      <data key="d26">have hmem : ∀ p ∈ P, physicalSeparator P p ∈ restrictDegree (Fin d) ℂ (2 * (distances P).card) := by ...</data>
+      <data key="d27">Lean.Parser.Tactic.tacticHave__</data>
+      <data key="d13">{"start": {"line": 151, "column": 0}, "end": {"line": 156, "column": 0}}</data>
+      <data key="d14">lean</data>
+      <data key="d28">[{"name": "MvPolynomial.restrictTotalDegree_le_restrictDegree", "role": "lemma", "target_role": "lemma", "origin": "lean_infotree", "kind": "theorem", "module": "Mathlib.RingTheory.MvPolynomial.Basic", "project": false, "is_instance": false, "is_class": false, "is_projection": false, "is_auto_generated": false, "statement_pretty": "restrictTotalDegree \u03c3 R m \u2264 restrictDegree \u03c3 R m", "docstring": null}, {"name": "OAI.ErdosDistinctDistances.degree_physicalSeparator", "role": "lemma", "target_role": "lemma", "origin": "lean_infotree", "kind": "theorem", "module": "PolynomialIsolation", "project": true, "is_instance": false, "is_class": false, "is_projection": false, "is_auto_generated": false, "statement_pretty": "(physicalSeparator P p).totalDegree \u2264 2 * (distances P).card", "docstring": null}]</data>
+      <data key="d29">[]</data>
+      <data key="d30">False</data>
+      <data key="d31">complete</data>
+      <data key="d32" />
+      <data key="d33">by ...</data>
+      <data key="d34">expr:polyiso-synthetic:inference:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:1</data>
+      <data key="d15">lean_infotree</data>
+      <data key="d35" />
+      <data key="d18">False</data>
+      <data key="d36">heuristic</data>
+      <data key="d37">[]</data>
+      <data key="d38">1</data>
+      <data key="d39">6</data>
+      <data key="d20">1</data>
+      <data key="d40">1</data>
+      <data key="d41">lean_infotree</data>
+      <data key="d42">1</data>
+      <data key="d43">heuristic</data>
+      <data key="d11">root</data>
+      <data key="d44">lean_infotree</data>
+      <data key="d17" />
+      <data key="d45" />
+      <data key="d46">heuristic</data>
+      <data key="d5">main_line</data>
+      <data key="d21">0.6233333333333334</data>
+      <data key="d23">heuristic</data>
+      <data key="d24">heuristic</data>
+    </node>
+    <node id="decl:external:MvPolynomial.restrictTotalDegree_le_restrictDegree">
+      <data key="d4">decl</data>
+      <data key="d47">MvPolynomial.restrictTotalDegree_le_restrictDegree</data>
+      <data key="d48">lemma</data>
+      <data key="d49">theorem</data>
+      <data key="d50">Mathlib.RingTheory.MvPolynomial.Basic</data>
+      <data key="d7">restrictTotalDegree σ R m ≤ restrictDegree σ R m</data>
+      <data key="d51" />
+      <data key="d15">lean_env</data>
+      <data key="d13" />
+      <data key="d14">none</data>
+      <data key="d52">False</data>
+      <data key="d53">True</data>
+    </node>
+    <node id="decl:polyiso-synthetic:OAI.ErdosDistinctDistances.degree_physicalSeparator">
+      <data key="d4">decl</data>
+      <data key="d47">OAI.ErdosDistinctDistances.degree_physicalSeparator</data>
+      <data key="d48">lemma</data>
+      <data key="d49">theorem</data>
+      <data key="d50">PolynomialIsolation</data>
+      <data key="d7">(physicalSeparator P p).totalDegree ≤ 2 * (distances P).card</data>
+      <data key="d51" />
+      <data key="d15">lean_env</data>
+      <data key="d13" />
+      <data key="d14">none</data>
+      <data key="d52">True</data>
+      <data key="d53">False</data>
+    </node>
+    <node id="claim:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:intermediate:2:0">
+      <data key="d4">claim</data>
+      <data key="d5">intermediate</data>
+      <data key="d6">hli</data>
+      <data key="d7">LinearIndependent ℂ (fun p : P =&gt; physicalSeparator P p)</data>
+      <data key="d8">LinearIndependent ℂ (fun p : P =&gt; physicalSeparator P p)</data>
+      <data key="d9">LinearIndependent ℂ (fun p : P =&gt; physicalSeparator P p)</data>
+      <data key="d10">expr:polyiso-synthetic:claim:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:intermediate:2:0</data>
+      <data key="d11">root</data>
+      <data key="d12">inference:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:2</data>
+      <data key="d13">{"start": {"line": 153, "column": 0}, "end": {"line": 158, "column": 0}}</data>
+      <data key="d14">lean</data>
+      <data key="d15">lean_infotree</data>
+      <data key="d16">False</data>
+      <data key="d17" />
+      <data key="d18">False</data>
+      <data key="d19">False</data>
+      <data key="d20">1</data>
+      <data key="d21">0.8333333333333334</data>
+      <data key="d22">main_line</data>
+      <data key="d23">heuristic</data>
+      <data key="d24">heuristic</data>
+    </node>
+    <node id="inference:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:2">
+      <data key="d4">inference</data>
+      <data key="d25">claim_introduction</data>
+      <data key="d26">have hli := linearIndependent_physicalSeparator P</data>
+      <data key="d27">Lean.Parser.Tactic.tacticHave__</data>
+      <data key="d13">{"start": {"line": 153, "column": 0}, "end": {"line": 158, "column": 0}}</data>
+      <data key="d14">lean</data>
+      <data key="d28">[{"name": "OAI.ErdosDistinctDistances.linearIndependent_physicalSeparator", "role": "lemma", "target_role": "lemma", "origin": "lean_infotree", "kind": "theorem", "module": "PolynomialIsolation", "project": true, "is_instance": false, "is_class": false, "is_projection": false, "is_auto_generated": false, "statement_pretty": "LinearIndependent \u2102 (fun p : P =&gt; physicalSeparator P p)", "docstring": null}]</data>
+      <data key="d29">[]</data>
+      <data key="d30">False</data>
+      <data key="d31">complete</data>
+      <data key="d32" />
+      <data key="d33">linearIndependent_physicalSeparator P</data>
+      <data key="d34">expr:polyiso-synthetic:inference:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:2</data>
+      <data key="d15">lean_infotree</data>
+      <data key="d35" />
+      <data key="d18">False</data>
+      <data key="d36">heuristic</data>
+      <data key="d37">[]</data>
+      <data key="d38">1</data>
+      <data key="d39">37</data>
+      <data key="d20">1</data>
+      <data key="d40">1</data>
+      <data key="d41">lean_infotree</data>
+      <data key="d42">2</data>
+      <data key="d43">heuristic</data>
+      <data key="d11">root</data>
+      <data key="d44">lean_infotree</data>
+      <data key="d17" />
+      <data key="d45" />
+      <data key="d46">heuristic</data>
+      <data key="d5">main_line</data>
+      <data key="d21">0.6233333333333334</data>
+      <data key="d23">heuristic</data>
+      <data key="d24">heuristic</data>
+    </node>
+    <node id="decl:polyiso-synthetic:OAI.ErdosDistinctDistances.linearIndependent_physicalSeparator">
+      <data key="d4">decl</data>
+      <data key="d47">OAI.ErdosDistinctDistances.linearIndependent_physicalSeparator</data>
+      <data key="d48">lemma</data>
+      <data key="d49">theorem</data>
+      <data key="d50">PolynomialIsolation</data>
+      <data key="d7">LinearIndependent ℂ (fun p : P =&gt; physicalSeparator P p)</data>
+      <data key="d51" />
+      <data key="d15">lean_env</data>
+      <data key="d13" />
+      <data key="d14">none</data>
+      <data key="d52">True</data>
+      <data key="d53">False</data>
+    </node>
+    <node id="inference:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:3">
+      <data key="d4">inference</data>
+      <data key="d25">other</data>
+      <data key="d26">simpa [finrank_restrictDegree] using hli.map_subtype hmem |&gt;.fintype_card_le_finrank</data>
+      <data key="d27">Mathlib.Tactic.simpa</data>
+      <data key="d13">{"start": {"line": 155, "column": 0}, "end": {"line": 160, "column": 0}}</data>
+      <data key="d14">lean</data>
+      <data key="d28">[{"name": "LinearIndependent.fintype_card_le_finrank", "role": "lemma", "target_role": "lemma", "origin": "lean_infotree", "kind": "theorem", "module": "Mathlib.LinearAlgebra.Dimension.Finite", "project": false, "is_instance": false, "is_class": false, "is_projection": false, "is_auto_generated": false, "statement_pretty": "LinearIndependent R b \u2192 Fintype.card \u03b9 \u2264 finrank R M", "docstring": null}, {"name": "OAI.ErdosDistinctDistances.finrank_restrictDegree", "role": "lemma", "target_role": "lemma", "origin": "lean_infotree", "kind": "theorem", "module": "PolynomialIsolation", "project": true, "is_instance": false, "is_class": false, "is_projection": false, "is_auto_generated": false, "statement_pretty": "finrank \u2102 (restrictDegree (Fin d) \u2102 L) = (L + 1) ^ d", "docstring": null}]</data>
+      <data key="d29">["claim:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:intermediate:1:0", "claim:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:intermediate:2:0"]</data>
+      <data key="d30">False</data>
+      <data key="d31">complete</data>
+      <data key="d32" />
+      <data key="d33">...</data>
+      <data key="d34">expr:polyiso-synthetic:inference:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:3</data>
+      <data key="d15">lean_infotree</data>
+      <data key="d35" />
+      <data key="d18">False</data>
+      <data key="d36">heuristic</data>
+      <data key="d37">[]</data>
+      <data key="d38">1</data>
+      <data key="d39">3</data>
+      <data key="d20">1</data>
+      <data key="d40">1</data>
+      <data key="d41">lean_infotree</data>
+      <data key="d42">3</data>
+      <data key="d43">heuristic</data>
+      <data key="d11">root</data>
+      <data key="d44">lean_infotree</data>
+      <data key="d17" />
+      <data key="d45" />
+      <data key="d46">heuristic</data>
+      <data key="d5">main_line</data>
+      <data key="d21">0.6233333333333334</data>
+      <data key="d23">heuristic</data>
+      <data key="d24">heuristic</data>
+    </node>
+    <node id="decl:external:LinearIndependent.fintype_card_le_finrank">
+      <data key="d4">decl</data>
+      <data key="d47">LinearIndependent.fintype_card_le_finrank</data>
+      <data key="d48">lemma</data>
+      <data key="d49">theorem</data>
+      <data key="d50">Mathlib.LinearAlgebra.Dimension.Finite</data>
+      <data key="d7">LinearIndependent R b → Fintype.card ι ≤ finrank R M</data>
+      <data key="d51" />
+      <data key="d15">lean_env</data>
+      <data key="d13" />
+      <data key="d14">none</data>
+      <data key="d52">False</data>
+      <data key="d53">True</data>
+    </node>
+    <node id="decl:polyiso-synthetic:OAI.ErdosDistinctDistances.finrank_restrictDegree">
+      <data key="d4">decl</data>
+      <data key="d47">OAI.ErdosDistinctDistances.finrank_restrictDegree</data>
+      <data key="d48">lemma</data>
+      <data key="d49">theorem</data>
+      <data key="d50">PolynomialIsolation</data>
+      <data key="d7">finrank ℂ (restrictDegree (Fin d) ℂ L) = (L + 1) ^ d</data>
+      <data key="d51" />
+      <data key="d15">lean_env</data>
+      <data key="d13" />
+      <data key="d14">none</data>
+      <data key="d52">True</data>
+      <data key="d53">False</data>
+    </node>
+    <edge source="claim:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:intermediate:1:0" target="inference:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:3">
+      <data key="d54">premise</data>
+    </edge>
+    <edge source="inference:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:1" target="claim:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:intermediate:1:0">
+      <data key="d54">conclusion</data>
+    </edge>
+    <edge source="inference:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:1" target="decl:external:MvPolynomial.restrictTotalDegree_le_restrictDegree">
+      <data key="d54">refs</data>
+    </edge>
+    <edge source="inference:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:1" target="decl:polyiso-synthetic:OAI.ErdosDistinctDistances.degree_physicalSeparator">
+      <data key="d54">refs</data>
+    </edge>
+    <edge source="inference:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:1" target="inference:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:2">
+      <data key="d54">next_step</data>
+    </edge>
+    <edge source="claim:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:intermediate:2:0" target="inference:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:3">
+      <data key="d54">premise</data>
+    </edge>
+    <edge source="inference:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:2" target="claim:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:intermediate:2:0">
+      <data key="d54">conclusion</data>
+    </edge>
+    <edge source="inference:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:2" target="decl:polyiso-synthetic:OAI.ErdosDistinctDistances.linearIndependent_physicalSeparator">
+      <data key="d54">refs</data>
+    </edge>
+    <edge source="inference:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:2" target="inference:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:3">
+      <data key="d54">next_step</data>
+    </edge>
+    <edge source="inference:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:3" target="claim:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:final">
+      <data key="d54">conclusion</data>
+    </edge>
+    <edge source="inference:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:3" target="decl:external:LinearIndependent.fintype_card_le_finrank">
+      <data key="d54">refs</data>
+    </edge>
+    <edge source="inference:polyiso-synthetic:OAI.ErdosDistinctDistances.elementary_card_bound:3" target="decl:polyiso-synthetic:OAI.ErdosDistinctDistances.finrank_restrictDegree">
+      <data key="d54">refs</data>
+    </edge>
+    <data key="d0">polyiso-synthetic</data>
+    <data key="d1">OAI.ErdosDistinctDistances.elementary_card_bound</data>
+    <data key="d2">claim -&gt; inference -&gt; claim</data>
+    <data key="d3">2</data>
+  </graph>
+</graphml>

@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+lean_narrator.db
+workspaces/
+results/
+outputs/
+shared/
+.env
+

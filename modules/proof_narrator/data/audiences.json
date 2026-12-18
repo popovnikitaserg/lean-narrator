@@ -1,0 +1,102 @@
+{
+  "school": {
+    "title": "Ученик 6-го класса",
+    "register": "kid",
+    "show_roles": [
+      "main"
+    ],
+    "known": [],
+    "goal_first": true,
+    "chain_intros": true,
+    "recall_distance": 3,
+    "mark_omitted": true,
+    "cite_level": "steps",
+    "known_domains": []
+  },
+  "student": {
+    "title": "Студент 2-го курса",
+    "register": "plain",
+    "show_roles": [
+      "main",
+      "aux"
+    ],
+    "known": [
+      "distance_pos",
+      "mem_distances",
+      "degree_squaredDistancePolynomial"
+    ],
+    "goal_first": true,
+    "chain_intros": true,
+    "recall_distance": 5,
+    "mark_omitted": false,
+    "known_domains": []
+  },
+  "phd": {
+    "title": "PhD по математике",
+    "register": "formal",
+    "show_roles": [
+      "main",
+      "aux"
+    ],
+    "known": [
+      "distance_pos",
+      "mem_distances",
+      "degree_squaredDistancePolynomial",
+      "degree_separatorFactor"
+    ],
+    "goal_first": true,
+    "chain_intros": false,
+    "recall_distance": 0,
+    "mark_omitted": false,
+    "known_domains": [
+      "многочлены",
+      "линейная алгебра",
+      "анализ и пределы",
+      "геометрия и расстояния",
+      "комбинаторика и подсчёт"
+    ]
+  },
+  "combinatorics": {
+    "title": "Студент-комбинаторик",
+    "register": "plain",
+    "show_roles": [
+      "main",
+      "aux"
+    ],
+    "known": [
+      "distance_pos",
+      "mem_distances",
+      "degree_squaredDistancePolynomial"
+    ],
+    "goal_first": true,
+    "chain_intros": true,
+    "recall_distance": 5,
+    "mark_omitted": false,
+    "cite_level": "all",
+    "known_domains": [
+      "комбинаторика и подсчёт"
+    ]
+  },
+  "algebra": {
+    "title": "Студент-алгебраист",
+    "register": "plain",
+    "show_roles": [
+      "main",
+      "aux"
+    ],
+    "known": [
+      "distance_pos",
+      "mem_distances",
+      "degree_squaredDistancePolynomial"
+    ],
+    "goal_first": true,
+    "chain_intros": true,
+    "recall_distance": 5,
+    "mark_omitted": false,
+    "cite_level": "all",
+    "known_domains": [
+      "многочлены",
+      "линейная алгебра"
+    ]
+  }
+}

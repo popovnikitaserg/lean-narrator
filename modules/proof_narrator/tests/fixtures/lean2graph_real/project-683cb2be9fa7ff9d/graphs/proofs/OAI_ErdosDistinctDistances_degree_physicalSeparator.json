@@ -1,0 +1,1368 @@
+{
+  "decl_name": "OAI.ErdosDistinctDistances.degree_physicalSeparator",
+  "directed": true,
+  "edge_convention": "claim -> inference -> claim",
+  "edges": [
+    {
+      "kind": "premise",
+      "source": "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:variable:0",
+      "target": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:1:calc:2"
+    },
+    {
+      "kind": "premise",
+      "source": "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:variable:0",
+      "target": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:2"
+    },
+    {
+      "kind": "premise",
+      "source": "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:variable:1",
+      "target": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:1:calc:2"
+    },
+    {
+      "kind": "premise",
+      "source": "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:variable:1",
+      "target": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:2"
+    },
+    {
+      "kind": "premise",
+      "source": "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:variable:2",
+      "target": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:1:calc:2"
+    },
+    {
+      "kind": "conclusion",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:1",
+      "target": "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:final"
+    },
+    {
+      "kind": "next_step",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:1",
+      "target": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:2"
+    },
+    {
+      "kind": "premise",
+      "source": "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:calc:1:1",
+      "target": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:1:calc:2"
+    },
+    {
+      "kind": "conclusion",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:1:calc:1",
+      "target": "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:calc:1:1"
+    },
+    {
+      "kind": "next_step",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:1:calc:1",
+      "target": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:1:calc:2"
+    },
+    {
+      "kind": "premise",
+      "source": "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:calc:1:2",
+      "target": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:1:calc:3"
+    },
+    {
+      "kind": "conclusion",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:1:calc:2",
+      "target": "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:calc:1:2"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:1:calc:2",
+      "target": "decl:external:Finset"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:1:calc:2",
+      "target": "decl:external:Finset.instSetLike"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:1:calc:2",
+      "target": "decl:external:Finset.sum_le_sum"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:1:calc:2",
+      "target": "decl:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_separatorFactor"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:1:calc:2",
+      "target": "decl:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.distances"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:1:calc:2",
+      "target": "decl:external:Real"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:1:calc:2",
+      "target": "decl:external:SetLike.instMembership"
+    },
+    {
+      "kind": "next_step",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:1:calc:2",
+      "target": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:1:calc:3"
+    },
+    {
+      "kind": "premise",
+      "source": "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:calc:1:3",
+      "target": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:1"
+    },
+    {
+      "kind": "conclusion",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:1:calc:3",
+      "target": "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:calc:1:3"
+    },
+    {
+      "kind": "conclusion",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:2",
+      "target": "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:final"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:2",
+      "target": "decl:external:AddCommMonoid.toAddMonoid"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:2",
+      "target": "decl:external:AddMonoid.toNSMul"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:2",
+      "target": "decl:external:Eq"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:2",
+      "target": "decl:external:Finset.card"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:2",
+      "target": "decl:external:Finset.sum"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:2",
+      "target": "decl:external:Finset.sum_const"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:2",
+      "target": "decl:external:NSMul.toSMul"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:2",
+      "target": "decl:external:Nat"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:2",
+      "target": "decl:external:Nat.instAddCommMonoid"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:2",
+      "target": "decl:external:Nat.mul_comm"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:2",
+      "target": "decl:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.distances"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:2",
+      "target": "decl:external:Real"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:2",
+      "target": "decl:external:True"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:2",
+      "target": "decl:external:eq_self"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:2",
+      "target": "decl:external:instHMul"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:2",
+      "target": "decl:external:instHSMul"
+    },
+    {
+      "kind": "refs",
+      "source": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:2",
+      "target": "decl:external:instMulNat"
+    }
+  ],
+  "nodes": [
+    {
+      "branch_tag": null,
+      "fan_out": 2,
+      "formal": "d : ℕ",
+      "id": "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:variable:0",
+      "importance": 0.7166666666666667,
+      "importance_origin": "heuristic",
+      "inaccessible_name": false,
+      "introduced_by": "statement",
+      "is_final": false,
+      "is_trivial": false,
+      "kind": "claim",
+      "origin": "lean_env",
+      "pretty": "d : ℕ",
+      "proof_role": "technical",
+      "range": {
+        "end": {
+          "column": 56,
+          "line": 183
+        },
+        "start": {
+          "column": 0,
+          "line": 177
+        }
+      },
+      "range_origin": "lean",
+      "role": "variable",
+      "role_origin": "heuristic",
+      "scope_id": "root",
+      "statement_pretty": "d : ℕ",
+      "type_expr_id": "expr:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:statement-local-type:3055837981982150314",
+      "user_name": "d"
+    },
+    {
+      "branch_tag": null,
+      "fan_out": 2,
+      "formal": "P : Finset (Point d)",
+      "id": "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:variable:1",
+      "importance": 0.7166666666666667,
+      "importance_origin": "heuristic",
+      "inaccessible_name": false,
+      "introduced_by": "statement",
+      "is_final": false,
+      "is_trivial": false,
+      "kind": "claim",
+      "origin": "lean_env",
+      "pretty": "P : Finset (Point d)",
+      "proof_role": "technical",
+      "range": {
+        "end": {
+          "column": 56,
+          "line": 183
+        },
+        "start": {
+          "column": 0,
+          "line": 177
+        }
+      },
+      "range_origin": "lean",
+      "role": "variable",
+      "role_origin": "heuristic",
+      "scope_id": "root",
+      "statement_pretty": "P : Finset (Point d)",
+      "type_expr_id": "expr:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:statement-local-type:5231106448618198436",
+      "user_name": "P"
+    },
+    {
+      "branch_tag": null,
+      "fan_out": 1,
+      "formal": "p : Point d",
+      "id": "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:variable:2",
+      "importance": 0.6333333333333333,
+      "importance_origin": "heuristic",
+      "inaccessible_name": false,
+      "introduced_by": "statement",
+      "is_final": false,
+      "is_trivial": false,
+      "kind": "claim",
+      "origin": "lean_env",
+      "pretty": "p : Point d",
+      "proof_role": "technical",
+      "range": {
+        "end": {
+          "column": 56,
+          "line": 183
+        },
+        "start": {
+          "column": 0,
+          "line": 177
+        }
+      },
+      "range_origin": "lean",
+      "role": "variable",
+      "role_origin": "heuristic",
+      "scope_id": "root",
+      "statement_pretty": "p : Point d",
+      "type_expr_id": "expr:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:statement-local-type:5176029555182965643",
+      "user_name": "p"
+    },
+    {
+      "branch_tag": null,
+      "fan_out": 0,
+      "formal": "(physicalSeparator P p).totalDegree ≤ 2 * (distances P).card",
+      "id": "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:final",
+      "importance": 0.75,
+      "importance_origin": "heuristic",
+      "inaccessible_name": false,
+      "introduced_by": "statement",
+      "is_final": true,
+      "is_trivial": false,
+      "kind": "claim",
+      "origin": "lean_env",
+      "pretty": "(physicalSeparator P p).totalDegree ≤ 2 * (distances P).card",
+      "proof_role": "main_line",
+      "range": {
+        "end": {
+          "column": 56,
+          "line": 183
+        },
+        "start": {
+          "column": 0,
+          "line": 177
+        }
+      },
+      "range_origin": "lean",
+      "role": "final_goal",
+      "role_origin": "heuristic",
+      "scope_id": "root",
+      "statement_pretty": "(physicalSeparator P p).totalDegree ≤ 2 * (distances P).card",
+      "type_expr_id": "expr:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:statement-goal:4898454890752905052",
+      "user_name": ""
+    },
+    {
+      "branch_tag": null,
+      "closed_by_automation": false,
+      "comment": null,
+      "depth": 1,
+      "depth_origin": "heuristic",
+      "expr_id": "expr:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:proof-term-4844:15143435183324310587",
+      "fan_out": 1,
+      "hierarchy_origin": "heuristic",
+      "id": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:1",
+      "importance": 0.6233333333333334,
+      "importance_origin": "heuristic",
+      "is_trivial": false,
+      "is_trivial_origin": "heuristic",
+      "justification_type": "calc",
+      "kind": "inference",
+      "ordinal": 1,
+      "ordinal_origin": "heuristic",
+      "origin": "lean_infotree",
+      "parent_inference": null,
+      "partial_reason": "incomplete_calc_step",
+      "proof_term_pretty": null,
+      "range": {
+        "end": {
+          "column": 56,
+          "line": 183
+        },
+        "start": {
+          "column": 2,
+          "line": 179
+        }
+      },
+      "range_origin": "lean",
+      "rewrites": [],
+      "role": "main_line",
+      "role_origin": "heuristic",
+      "scope_id": "root",
+      "scope_origin": "heuristic",
+      "status": "partial",
+      "subproof_step_count": 1,
+      "subproof_term_size": 365,
+      "syntax_kind": "Lean.calcTactic",
+      "tactic_text": "calc\n  _ ≤ ∑ r ∈ distances P, (separatorFactor p r).totalDegree := MvPolynomial.totalDegree_finsetProd _ _\n  _ ≤ ∑ _ ∈ distances P, 2 := (Finset.sum_le_sum fun r _ => degree_separatorFactor p r)\n  _ = 2 * (distances P).card := by simp [Nat.mul_comm]",
+      "used_consts": [],
+      "used_fvars": []
+    },
+    {
+      "branch_tag": null,
+      "fan_out": 1,
+      "formal": "_ ≤ ∑ r ∈ distances P, (separatorFactor p r).totalDegree",
+      "id": "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:calc:1:1",
+      "importance": 0.8333333333333334,
+      "importance_origin": "heuristic",
+      "inaccessible_name": false,
+      "introduced_by": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:1:calc:1",
+      "is_final": false,
+      "is_trivial": false,
+      "kind": "claim",
+      "origin": "heuristic",
+      "pretty": "_ ≤ ∑ r ∈ distances P, (separatorFactor p r).totalDegree",
+      "proof_role": "main_line",
+      "range": {
+        "end": {
+          "column": 63,
+          "line": 180
+        },
+        "start": {
+          "column": 4,
+          "line": 180
+        }
+      },
+      "range_origin": "lean",
+      "role": "intermediate",
+      "role_origin": "heuristic",
+      "scope_id": "root",
+      "statement_pretty": "_ ≤ ∑ r ∈ distances P, (separatorFactor p r).totalDegree",
+      "type_expr_id": "expr:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:calc:1:1",
+      "user_name": "calc_1"
+    },
+    {
+      "branch_tag": null,
+      "closed_by_automation": false,
+      "comment": null,
+      "depth": 2,
+      "depth_origin": "heuristic",
+      "expr_id": "expr:project-683cb2be9fa7ff9d:inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:1:calc:1",
+      "fan_out": 1,
+      "hierarchy_origin": "heuristic",
+      "id": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:1:calc:1",
+      "importance": 0.6066666666666667,
+      "importance_origin": "heuristic",
+      "is_trivial": false,
+      "is_trivial_origin": "heuristic",
+      "justification_type": "term_construction",
+      "kind": "inference",
+      "ordinal": 1,
+      "ordinal_origin": "heuristic",
+      "origin": "heuristic",
+      "parent_inference": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:1",
+      "partial_reason": "calc_step_type_unavailable",
+      "proof_term_pretty": null,
+      "range": {
+        "end": {
+          "column": 45,
+          "line": 181
+        },
+        "start": {
+          "column": 4,
+          "line": 180
+        }
+      },
+      "range_origin": "lean",
+      "role": "main_line",
+      "role_origin": "heuristic",
+      "scope_id": "root",
+      "scope_origin": "heuristic",
+      "status": "partial",
+      "subproof_step_count": 1,
+      "subproof_term_size": 0,
+      "syntax_kind": "Lean.calcStep",
+      "tactic_text": "_ ≤ ∑ r ∈ distances P, (separatorFactor p r).totalDegree :=\n      MvPolynomial.totalDegree_finsetProd _ _",
+      "used_consts": [],
+      "used_fvars": []
+    },
+    {
+      "branch_tag": null,
+      "fan_out": 1,
+      "formal": "∑ r ∈ distances P, (separatorFactor p r).totalDegree ≤ ∑ x ∈ distances P, 2",
+      "id": "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:calc:1:2",
+      "importance": 0.8333333333333334,
+      "importance_origin": "heuristic",
+      "inaccessible_name": false,
+      "introduced_by": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:1:calc:2",
+      "is_final": false,
+      "is_trivial": false,
+      "kind": "claim",
+      "origin": "lean_infotree",
+      "pretty": "∑ r ∈ distances P, (separatorFactor p r).totalDegree ≤ ∑ x ∈ distances P, 2",
+      "proof_role": "main_line",
+      "range": {
+        "end": {
+          "column": 31,
+          "line": 182
+        },
+        "start": {
+          "column": 4,
+          "line": 182
+        }
+      },
+      "range_origin": "lean",
+      "role": "intermediate",
+      "role_origin": "heuristic",
+      "scope_id": "root",
+      "statement_pretty": "∑ r ∈ distances P, (separatorFactor p r).totalDegree ≤ ∑ x ∈ distances P, 2",
+      "type_expr_id": "expr:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:term-expected-2768:16249399465091163607",
+      "user_name": "calc_2"
+    },
+    {
+      "branch_tag": null,
+      "closed_by_automation": false,
+      "comment": null,
+      "depth": 2,
+      "depth_origin": "heuristic",
+      "expr_id": "expr:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:term-2768:16466432624482870703",
+      "fan_out": 1,
+      "hierarchy_origin": "heuristic",
+      "id": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:1:calc:2",
+      "importance": 0.6066666666666667,
+      "importance_origin": "heuristic",
+      "is_trivial": false,
+      "is_trivial_origin": "heuristic",
+      "justification_type": "term_construction",
+      "kind": "inference",
+      "ordinal": 2,
+      "ordinal_origin": "heuristic",
+      "origin": "lean_infotree",
+      "parent_inference": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:1",
+      "partial_reason": null,
+      "proof_term_pretty": "Finset.sum_le_sum fun r x => degree_separatorFactor p r",
+      "range": {
+        "end": {
+          "column": 87,
+          "line": 182
+        },
+        "start": {
+          "column": 4,
+          "line": 182
+        }
+      },
+      "range_origin": "lean",
+      "role": "main_line",
+      "role_origin": "heuristic",
+      "scope_id": "root",
+      "scope_origin": "heuristic",
+      "status": "complete",
+      "subproof_step_count": 1,
+      "subproof_term_size": 55,
+      "syntax_kind": "Lean.calcStep",
+      "tactic_text": "_ ≤ ∑ _ ∈ distances P, 2 := Finset.sum_le_sum fun r _ => degree_separatorFactor p r",
+      "used_consts": [
+        {
+          "docstring": "`Finset α` is the type of finite sets of elements of `α`. It is implemented\nas a multiset (a list up to permutation) which has no duplicate elements. ",
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "structure",
+          "module": "Mathlib.Data.Finset.Defs",
+          "name": "Finset",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "type_former",
+          "statement_pretty": "Type u_3 → Type u_3",
+          "target_role": "type_former"
+        },
+        {
+          "docstring": "Convert a finset to a set in the natural way. ",
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": false,
+          "kind": "instance",
+          "module": "Mathlib.Data.Finset.Defs",
+          "name": "Finset.instSetLike",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "{α : Type u_1} → SetLike (Finset α) α",
+          "target_role": "instance"
+        },
+        {
+          "docstring": "In an ordered additive commutative monoid, if each summand `f i` of one finite sum is less than\nor equal to the corresponding summand `g i` of another finite sum, then\n`∑ i ∈ s, f i ≤ ∑ i ∈ s, g i`. ",
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "theorem",
+          "module": "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+          "name": "Finset.sum_le_sum",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "lemma",
+          "statement_pretty": "∀ {ι : Type u_1} {N : Type u_5} [inst : AddCommMonoid N] [inst_1 : Preorder N] {f g : ι → N} {s : Finset ι}\n  [AddLeftMono N], (∀ i ∈ s, f i ≤ g i) → ∑ i ∈ s, f i ≤ ∑ i ∈ s, g i",
+          "target_role": "lemma"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "theorem",
+          "module": "PolynomialIsolation",
+          "name": "OAI.ErdosDistinctDistances.degree_separatorFactor",
+          "origin": "lean_infotree",
+          "project": true,
+          "role": "lemma",
+          "statement_pretty": "∀ {d : ℕ} (p : OAI.ErdosDistinctDistances.Point d) (r : ℝ),\n  (OAI.ErdosDistinctDistances.separatorFactor p r).totalDegree ≤ 2",
+          "target_role": "lemma"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "def",
+          "module": "PolynomialIsolation",
+          "name": "OAI.ErdosDistinctDistances.distances",
+          "origin": "lean_infotree",
+          "project": true,
+          "role": "definition",
+          "statement_pretty": "{d : ℕ} → Finset (OAI.ErdosDistinctDistances.Point d) → Finset ℝ",
+          "target_role": "definition"
+        },
+        {
+          "docstring": "The type `ℝ` of real numbers constructed as equivalence classes of Cauchy sequences of rational\nnumbers. ",
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "structure",
+          "module": "Mathlib.Basic.Real.Basic",
+          "name": "Real",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "type_former",
+          "statement_pretty": "Type",
+          "target_role": "type_former"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": false,
+          "kind": "instance",
+          "module": "Mathlib.Data.SetLike.Basic",
+          "name": "SetLike.instMembership",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "{A : Type u_1} → {B : Type u_2} → [i : SetLike A B] → Membership B A",
+          "target_role": "instance"
+        }
+      ],
+      "used_fvars": [
+        "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:variable:0",
+        "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:variable:1",
+        "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:variable:2"
+      ]
+    },
+    {
+      "declaration_kind": "structure",
+      "docstring": "`Finset α` is the type of finite sets of elements of `α`. It is implemented\nas a multiset (a list up to permutation) which has no duplicate elements. ",
+      "external": true,
+      "id": "decl:external:Finset",
+      "kind": "decl",
+      "module": "Mathlib.Data.Finset.Defs",
+      "name": "Finset",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "Type u_3 → Type u_3",
+      "target_role": "type_former"
+    },
+    {
+      "declaration_kind": "instance",
+      "docstring": "Convert a finset to a set in the natural way. ",
+      "external": true,
+      "id": "decl:external:Finset.instSetLike",
+      "kind": "decl",
+      "module": "Mathlib.Data.Finset.Defs",
+      "name": "Finset.instSetLike",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "{α : Type u_1} → SetLike (Finset α) α",
+      "target_role": "instance"
+    },
+    {
+      "declaration_kind": "theorem",
+      "docstring": "In an ordered additive commutative monoid, if each summand `f i` of one finite sum is less than\nor equal to the corresponding summand `g i` of another finite sum, then\n`∑ i ∈ s, f i ≤ ∑ i ∈ s, g i`. ",
+      "external": true,
+      "id": "decl:external:Finset.sum_le_sum",
+      "kind": "decl",
+      "module": "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+      "name": "Finset.sum_le_sum",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "∀ {ι : Type u_1} {N : Type u_5} [inst : AddCommMonoid N] [inst_1 : Preorder N] {f g : ι → N} {s : Finset ι}\n  [AddLeftMono N], (∀ i ∈ s, f i ≤ g i) → ∑ i ∈ s, f i ≤ ∑ i ∈ s, g i",
+      "target_role": "lemma"
+    },
+    {
+      "declaration_kind": "theorem",
+      "docstring": null,
+      "external": false,
+      "id": "decl:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_separatorFactor",
+      "kind": "decl",
+      "module": "PolynomialIsolation",
+      "name": "OAI.ErdosDistinctDistances.degree_separatorFactor",
+      "origin": "lean_env",
+      "project": true,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "∀ {d : ℕ} (p : OAI.ErdosDistinctDistances.Point d) (r : ℝ),\n  (OAI.ErdosDistinctDistances.separatorFactor p r).totalDegree ≤ 2",
+      "target_role": "lemma"
+    },
+    {
+      "declaration_kind": "def",
+      "docstring": null,
+      "external": false,
+      "id": "decl:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.distances",
+      "kind": "decl",
+      "module": "PolynomialIsolation",
+      "name": "OAI.ErdosDistinctDistances.distances",
+      "origin": "lean_env",
+      "project": true,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "{d : ℕ} → Finset (OAI.ErdosDistinctDistances.Point d) → Finset ℝ",
+      "target_role": "definition"
+    },
+    {
+      "declaration_kind": "structure",
+      "docstring": "The type `ℝ` of real numbers constructed as equivalence classes of Cauchy sequences of rational\nnumbers. ",
+      "external": true,
+      "id": "decl:external:Real",
+      "kind": "decl",
+      "module": "Mathlib.Basic.Real.Basic",
+      "name": "Real",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "Type",
+      "target_role": "type_former"
+    },
+    {
+      "declaration_kind": "instance",
+      "docstring": null,
+      "external": true,
+      "id": "decl:external:SetLike.instMembership",
+      "kind": "decl",
+      "module": "Mathlib.Data.SetLike.Basic",
+      "name": "SetLike.instMembership",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "{A : Type u_1} → {B : Type u_2} → [i : SetLike A B] → Membership B A",
+      "target_role": "instance"
+    },
+    {
+      "branch_tag": null,
+      "fan_out": 1,
+      "formal": "∑ _ ∈ distances P, 2 = 2 * (distances P).card",
+      "id": "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:calc:1:3",
+      "importance": 0.8333333333333334,
+      "importance_origin": "heuristic",
+      "inaccessible_name": false,
+      "introduced_by": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:1:calc:3",
+      "is_final": false,
+      "is_trivial": false,
+      "kind": "claim",
+      "origin": "heuristic",
+      "pretty": "∑ _ ∈ distances P, 2 = 2 * (distances P).card",
+      "proof_role": "main_line",
+      "range": {
+        "end": {
+          "column": 33,
+          "line": 183
+        },
+        "start": {
+          "column": 4,
+          "line": 183
+        }
+      },
+      "range_origin": "lean",
+      "role": "intermediate",
+      "role_origin": "heuristic",
+      "scope_id": "root",
+      "statement_pretty": "∑ _ ∈ distances P, 2 = 2 * (distances P).card",
+      "type_expr_id": "expr:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:calc:1:3",
+      "user_name": "calc_3"
+    },
+    {
+      "branch_tag": null,
+      "closed_by_automation": false,
+      "comment": null,
+      "depth": 2,
+      "depth_origin": "heuristic",
+      "expr_id": "expr:project-683cb2be9fa7ff9d:inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:1:calc:3",
+      "fan_out": 1,
+      "hierarchy_origin": "heuristic",
+      "id": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:1:calc:3",
+      "importance": 0.6066666666666667,
+      "importance_origin": "heuristic",
+      "is_trivial": false,
+      "is_trivial_origin": "heuristic",
+      "justification_type": "term_construction",
+      "kind": "inference",
+      "ordinal": 3,
+      "ordinal_origin": "heuristic",
+      "origin": "heuristic",
+      "parent_inference": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:1",
+      "partial_reason": "calc_step_type_unavailable",
+      "proof_term_pretty": null,
+      "range": {
+        "end": {
+          "column": 56,
+          "line": 183
+        },
+        "start": {
+          "column": 4,
+          "line": 183
+        }
+      },
+      "range_origin": "lean",
+      "role": "main_line",
+      "role_origin": "heuristic",
+      "scope_id": "root",
+      "scope_origin": "heuristic",
+      "status": "partial",
+      "subproof_step_count": 1,
+      "subproof_term_size": 0,
+      "syntax_kind": "Lean.calcStep",
+      "tactic_text": "_ = 2 * (distances P).card := by simp [Nat.mul_comm]",
+      "used_consts": [],
+      "used_fvars": []
+    },
+    {
+      "branch_tag": null,
+      "closed_by_automation": true,
+      "comment": null,
+      "depth": 1,
+      "depth_origin": "heuristic",
+      "expr_id": "expr:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:proof-term-4844:9080247801202137360",
+      "fan_out": 1,
+      "hierarchy_origin": "heuristic",
+      "id": "inference:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:2",
+      "importance": 0.5833333333333334,
+      "importance_origin": "heuristic",
+      "is_trivial": false,
+      "is_trivial_origin": "heuristic",
+      "justification_type": "automation:simp",
+      "kind": "inference",
+      "ordinal": 2,
+      "ordinal_origin": "heuristic",
+      "origin": "lean_infotree",
+      "parent_inference": null,
+      "partial_reason": null,
+      "proof_term_pretty": "of_eq_true\n  (Eq.trans\n    (congrFun' (congrArg Eq (Eq.trans (Finset.sum_const 2) (Nat.mul_comm (distances P).card 2)))\n      (2 * (distances P).card))\n    (eq_self (2 * (distances P).card)))",
+      "range": {
+        "end": {
+          "column": 56,
+          "line": 183
+        },
+        "start": {
+          "column": 37,
+          "line": 183
+        }
+      },
+      "range_origin": "lean",
+      "rewrites": [],
+      "role": "main_line",
+      "role_origin": "heuristic",
+      "scope_id": "root",
+      "scope_origin": "heuristic",
+      "status": "complete",
+      "subproof_step_count": 0,
+      "subproof_term_size": 191,
+      "syntax_kind": "Lean.Parser.Tactic.simp",
+      "tactic_text": "simp [Nat.mul_comm]",
+      "used_consts": [
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": true,
+          "kind": "instance",
+          "module": "Mathlib.Algebra.Group.Monoid",
+          "name": "AddCommMonoid.toAddMonoid",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "{M : Type u_2} → [self : AddCommMonoid M] → AddMonoid M",
+          "target_role": "instance"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": true,
+          "kind": "instance",
+          "module": "Mathlib.Algebra.Group.Monoid",
+          "name": "AddMonoid.toNSMul",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "{M : Type u_2} → [self : AddMonoid M] → NSMul M",
+          "target_role": "instance"
+        },
+        {
+          "docstring": "The equality relation. It has one introduction rule, `Eq.refl`.\nWe use `a = b` as notation for `Eq a b`.\nA fundamental property of equality is that it is an equivalence relation.\n```\nvariable (α : Type) (a b c d : α)\nvariable (hab : a = b) (hcb : c = b) (hcd : c = d)\n\nexample : a = d :=\n  Eq.trans (Eq.trans hab (Eq.symm hcb)) hcd\n```\nEquality is much more than an equivalence relation, however. It has the important property that every assertion\nrespects the equivalence, in the sense that we can substitute equal expressions without changing the truth value.\nThat is, given `h1 : a = b` and `h2 : p a`, we can construct a proof for `p b` using substitution: `Eq.subst h1 h2`.\nExample:\n```\nexample (α : Type) (a b : α) (p : α → Prop)\n        (h1 : a = b) (h2 : p a) : p b :=\n  Eq.subst h1 h2\n\nexample (α : Type) (a b : α) (p : α → Prop)\n    (h1 : a = b) (h2 : p a) : p b :=\n  h1 ▸ h2\n```\nThe triangle in the second presentation is a macro built on top of `Eq.subst` and `Eq.symm`, and you can enter it by typing `\\t`.\nFor more information: [Equality](https://lean-lang.org/theorem_proving_in_lean4/quantifiers_and_equality.html#equality)\n\n\nConventions for notations in identifiers:\n\n * The recommended spelling of `=` in identifiers is `eq`.",
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "inductive",
+          "module": "Init.Prelude",
+          "name": "Eq",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "type_former",
+          "statement_pretty": "{α : Sort u_1} → α → α → Prop",
+          "target_role": "type_former"
+        },
+        {
+          "docstring": "`s.card` is the number of elements of `s`, aka its cardinality.\n\nThe notation `#s` can be accessed in the `Finset` locale. ",
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "def",
+          "module": "Mathlib.Data.Finset.Card",
+          "name": "Finset.card",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "definition",
+          "statement_pretty": "{α : Type u_1} → Finset α → ℕ",
+          "target_role": "definition"
+        },
+        {
+          "docstring": "`∑ x ∈ s, f x` is the sum of `f x` as `x` ranges over the elements\nof the finite set `s`.\n\nWhen the index type is a `Fintype`, the notation `∑ x, f x`, is a shorthand for\n`∑ x ∈ Finset.univ, f x`. ",
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "def",
+          "module": "Mathlib.Algebra.BigOperators.Group.Finset.Defs",
+          "name": "Finset.sum",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "definition",
+          "statement_pretty": "{ι : Type u_1} → {M : Type u_3} → [AddCommMonoid M] → Finset ι → (ι → M) → M",
+          "target_role": "definition"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "theorem",
+          "module": "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+          "name": "Finset.sum_const",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "lemma",
+          "statement_pretty": "∀ {ι : Type u_1} {M : Type u_4} {s : Finset ι} [inst : AddCommMonoid M] (b : M), ∑ _x ∈ s, b = s.card • b",
+          "target_role": "lemma"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": false,
+          "kind": "instance",
+          "module": "Mathlib.Algebra.Group.Monoid",
+          "name": "NSMul.toSMul",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "{M : Type u_2} → [NSMul M] → SMul ℕ M",
+          "target_role": "instance"
+        },
+        {
+          "docstring": "The natural numbers, starting at zero.\n\nThis type is special-cased by both the kernel and the compiler, and overridden with an efficient\nimplementation. Both use a fast arbitrary-precision arithmetic library (usually\n[GMP](https://gmplib.org/)); at runtime, `Nat` values that are sufficiently small are unboxed.\n",
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "inductive",
+          "module": "Init.Prelude",
+          "name": "Nat",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "type_former",
+          "statement_pretty": "Type",
+          "target_role": "type_former"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": false,
+          "kind": "instance",
+          "module": "Mathlib.Algebra.Group.Nat.Defs",
+          "name": "Nat.instAddCommMonoid",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "AddCommMonoid ℕ",
+          "target_role": "instance"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "theorem",
+          "module": "Init.Data.Nat.Basic",
+          "name": "Nat.mul_comm",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "lemma",
+          "statement_pretty": "∀ (n m : ℕ), n * m = m * n",
+          "target_role": "lemma"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "def",
+          "module": "PolynomialIsolation",
+          "name": "OAI.ErdosDistinctDistances.distances",
+          "origin": "lean_infotree",
+          "project": true,
+          "role": "definition",
+          "statement_pretty": "{d : ℕ} → Finset (OAI.ErdosDistinctDistances.Point d) → Finset ℝ",
+          "target_role": "definition"
+        },
+        {
+          "docstring": "The type `ℝ` of real numbers constructed as equivalence classes of Cauchy sequences of rational\nnumbers. ",
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "structure",
+          "module": "Mathlib.Basic.Real.Basic",
+          "name": "Real",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "type_former",
+          "statement_pretty": "Type",
+          "target_role": "type_former"
+        },
+        {
+          "docstring": "`True` is a proposition and has only an introduction rule, `True.intro : True`.\nIn other words, `True` is simply true, and has a canonical proof, `True.intro`\nFor more information: [Propositional Logic](https://lean-lang.org/theorem_proving_in_lean4/propositions_and_proofs.html#propositional-logic)\n",
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "inductive",
+          "module": "Init.Prelude",
+          "name": "True",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "type_former",
+          "statement_pretty": "Prop",
+          "target_role": "type_former"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": false,
+          "is_projection": false,
+          "kind": "theorem",
+          "module": "Init.SimpLemmas",
+          "name": "eq_self",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "lemma",
+          "statement_pretty": "∀ {α : Sort u_1} (a : α), (a = a) = True",
+          "target_role": "lemma"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": false,
+          "kind": "instance",
+          "module": "Init.Prelude",
+          "name": "instHMul",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "{α : Type u_1} → [Mul α] → HMul α α α",
+          "target_role": "instance"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": false,
+          "kind": "instance",
+          "module": "Init.Prelude",
+          "name": "instHSMul",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "{α : Type u_1} → {β : Type u_2} → [SMul α β] → HSMul α β β",
+          "target_role": "instance"
+        },
+        {
+          "docstring": null,
+          "is_auto_generated": false,
+          "is_class": false,
+          "is_instance": true,
+          "is_projection": false,
+          "kind": "instance",
+          "module": "Init.Prelude",
+          "name": "instMulNat",
+          "origin": "lean_infotree",
+          "project": false,
+          "role": "instance",
+          "statement_pretty": "Mul ℕ",
+          "target_role": "instance"
+        }
+      ],
+      "used_fvars": [
+        "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:variable:0",
+        "claim:project-683cb2be9fa7ff9d:OAI.ErdosDistinctDistances.degree_physicalSeparator:variable:1"
+      ]
+    },
+    {
+      "declaration_kind": "instance",
+      "docstring": null,
+      "external": true,
+      "id": "decl:external:AddCommMonoid.toAddMonoid",
+      "kind": "decl",
+      "module": "Mathlib.Algebra.Group.Monoid",
+      "name": "AddCommMonoid.toAddMonoid",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "{M : Type u_2} → [self : AddCommMonoid M] → AddMonoid M",
+      "target_role": "instance"
+    },
+    {
+      "declaration_kind": "instance",
+      "docstring": null,
+      "external": true,
+      "id": "decl:external:AddMonoid.toNSMul",
+      "kind": "decl",
+      "module": "Mathlib.Algebra.Group.Monoid",
+      "name": "AddMonoid.toNSMul",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "{M : Type u_2} → [self : AddMonoid M] → NSMul M",
+      "target_role": "instance"
+    },
+    {
+      "declaration_kind": "inductive",
+      "docstring": "The equality relation. It has one introduction rule, `Eq.refl`.\nWe use `a = b` as notation for `Eq a b`.\nA fundamental property of equality is that it is an equivalence relation.\n```\nvariable (α : Type) (a b c d : α)\nvariable (hab : a = b) (hcb : c = b) (hcd : c = d)\n\nexample : a = d :=\n  Eq.trans (Eq.trans hab (Eq.symm hcb)) hcd\n```\nEquality is much more than an equivalence relation, however. It has the important property that every assertion\nrespects the equivalence, in the sense that we can substitute equal expressions without changing the truth value.\nThat is, given `h1 : a = b` and `h2 : p a`, we can construct a proof for `p b` using substitution: `Eq.subst h1 h2`.\nExample:\n```\nexample (α : Type) (a b : α) (p : α → Prop)\n        (h1 : a = b) (h2 : p a) : p b :=\n  Eq.subst h1 h2\n\nexample (α : Type) (a b : α) (p : α → Prop)\n    (h1 : a = b) (h2 : p a) : p b :=\n  h1 ▸ h2\n```\nThe triangle in the second presentation is a macro built on top of `Eq.subst` and `Eq.symm`, and you can enter it by typing `\\t`.\nFor more information: [Equality](https://lean-lang.org/theorem_proving_in_lean4/quantifiers_and_equality.html#equality)\n\n\nConventions for notations in identifiers:\n\n * The recommended spelling of `=` in identifiers is `eq`.",
+      "external": true,
+      "id": "decl:external:Eq",
+      "kind": "decl",
+      "module": "Init.Prelude",
+      "name": "Eq",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "{α : Sort u_1} → α → α → Prop",
+      "target_role": "type_former"
+    },
+    {
+      "declaration_kind": "def",
+      "docstring": "`s.card` is the number of elements of `s`, aka its cardinality.\n\nThe notation `#s` can be accessed in the `Finset` locale. ",
+      "external": true,
+      "id": "decl:external:Finset.card",
+      "kind": "decl",
+      "module": "Mathlib.Data.Finset.Card",
+      "name": "Finset.card",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "{α : Type u_1} → Finset α → ℕ",
+      "target_role": "definition"
+    },
+    {
+      "declaration_kind": "def",
+      "docstring": "`∑ x ∈ s, f x` is the sum of `f x` as `x` ranges over the elements\nof the finite set `s`.\n\nWhen the index type is a `Fintype`, the notation `∑ x, f x`, is a shorthand for\n`∑ x ∈ Finset.univ, f x`. ",
+      "external": true,
+      "id": "decl:external:Finset.sum",
+      "kind": "decl",
+      "module": "Mathlib.Algebra.BigOperators.Group.Finset.Defs",
+      "name": "Finset.sum",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "{ι : Type u_1} → {M : Type u_3} → [AddCommMonoid M] → Finset ι → (ι → M) → M",
+      "target_role": "definition"
+    },
+    {
+      "declaration_kind": "theorem",
+      "docstring": null,
+      "external": true,
+      "id": "decl:external:Finset.sum_const",
+      "kind": "decl",
+      "module": "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+      "name": "Finset.sum_const",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "∀ {ι : Type u_1} {M : Type u_4} {s : Finset ι} [inst : AddCommMonoid M] (b : M), ∑ _x ∈ s, b = s.card • b",
+      "target_role": "lemma"
+    },
+    {
+      "declaration_kind": "instance",
+      "docstring": null,
+      "external": true,
+      "id": "decl:external:NSMul.toSMul",
+      "kind": "decl",
+      "module": "Mathlib.Algebra.Group.Monoid",
+      "name": "NSMul.toSMul",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "{M : Type u_2} → [NSMul M] → SMul ℕ M",
+      "target_role": "instance"
+    },
+    {
+      "declaration_kind": "inductive",
+      "docstring": "The natural numbers, starting at zero.\n\nThis type is special-cased by both the kernel and the compiler, and overridden with an efficient\nimplementation. Both use a fast arbitrary-precision arithmetic library (usually\n[GMP](https://gmplib.org/)); at runtime, `Nat` values that are sufficiently small are unboxed.\n",
+      "external": true,
+      "id": "decl:external:Nat",
+      "kind": "decl",
+      "module": "Init.Prelude",
+      "name": "Nat",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "Type",
+      "target_role": "type_former"
+    },
+    {
+      "declaration_kind": "instance",
+      "docstring": null,
+      "external": true,
+      "id": "decl:external:Nat.instAddCommMonoid",
+      "kind": "decl",
+      "module": "Mathlib.Algebra.Group.Nat.Defs",
+      "name": "Nat.instAddCommMonoid",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "AddCommMonoid ℕ",
+      "target_role": "instance"
+    },
+    {
+      "declaration_kind": "theorem",
+      "docstring": null,
+      "external": true,
+      "id": "decl:external:Nat.mul_comm",
+      "kind": "decl",
+      "module": "Init.Data.Nat.Basic",
+      "name": "Nat.mul_comm",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "∀ (n m : ℕ), n * m = m * n",
+      "target_role": "lemma"
+    },
+    {
+      "declaration_kind": "inductive",
+      "docstring": "`True` is a proposition and has only an introduction rule, `True.intro : True`.\nIn other words, `True` is simply true, and has a canonical proof, `True.intro`\nFor more information: [Propositional Logic](https://lean-lang.org/theorem_proving_in_lean4/propositions_and_proofs.html#propositional-logic)\n",
+      "external": true,
+      "id": "decl:external:True",
+      "kind": "decl",
+      "module": "Init.Prelude",
+      "name": "True",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "Prop",
+      "target_role": "type_former"
+    },
+    {
+      "declaration_kind": "theorem",
+      "docstring": null,
+      "external": true,
+      "id": "decl:external:eq_self",
+      "kind": "decl",
+      "module": "Init.SimpLemmas",
+      "name": "eq_self",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "∀ {α : Sort u_1} (a : α), (a = a) = True",
+      "target_role": "lemma"
+    },
+    {
+      "declaration_kind": "instance",
+      "docstring": null,
+      "external": true,
+      "id": "decl:external:instHMul",
+      "kind": "decl",
+      "module": "Init.Prelude",
+      "name": "instHMul",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "{α : Type u_1} → [Mul α] → HMul α α α",
+      "target_role": "instance"
+    },
+    {
+      "declaration_kind": "instance",
+      "docstring": null,
+      "external": true,
+      "id": "decl:external:instHSMul",
+      "kind": "decl",
+      "module": "Init.Prelude",
+      "name": "instHSMul",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "{α : Type u_1} → {β : Type u_2} → [SMul α β] → HSMul α β β",
+      "target_role": "instance"
+    },
+    {
+      "declaration_kind": "instance",
+      "docstring": null,
+      "external": true,
+      "id": "decl:external:instMulNat",
+      "kind": "decl",
+      "module": "Init.Prelude",
+      "name": "instMulNat",
+      "origin": "lean_env",
+      "project": false,
+      "range": null,
+      "range_origin": "none",
+      "statement_pretty": "Mul ℕ",
+      "target_role": "instance"
+    }
+  ],
+  "project_id": "project-683cb2be9fa7ff9d",
+  "schema_version": 2
+}

@@ -1,0 +1,7 @@
+lean-toolchain: leanprover/lean4:v4.34.1
+4.36.0
+
+$ lake build
+warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
+Build completed successfully (8925 jobs).
+exit_code=0
