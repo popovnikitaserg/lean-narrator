@@ -42,7 +42,10 @@ def _proof_reachability_graph(data: dict) -> nx.DiGraph:
         if edge.get("kind") in {"premise", "conclusion"}:
             graph.add_edge(source, target)
         elif edge.get("kind") == "contains":
+            graph.add_edge(source, target)
             graph.add_edge(target, source)
+        elif edge.get("kind") == "next_step":
+            graph.add_edge(source, target)
 
     def bounds(node: dict) -> tuple[tuple[int, int], tuple[int, int]] | None:
         value = node.get("range")
@@ -63,6 +66,16 @@ def _proof_reachability_graph(data: dict) -> nx.DiGraph:
     for step_id, step in proof_nodes.items():
         if step.get("kind") != "inference" or step.get("syntax_kind") != "Lean.calcStep":
             continue
+        parent_id = step.get("parent_inference")
+        if parent_id in proof_nodes:
+            graph.add_edge(step_id, parent_id)
+            for edge in data["edges"]:
+                if (
+                    edge.get("source") == step_id
+                    and edge.get("kind") == "conclusion"
+                    and edge.get("target") in proof_nodes
+                ):
+                    graph.add_edge(edge["target"], parent_id)
         step_range = bounds(step)
         if not step_range:
             continue
@@ -98,13 +111,13 @@ def _proof_reachability_graph(data: dict) -> nx.DiGraph:
 
 def validate_graph_outputs(graphs_dir: Path) -> list[str]:
     expected = [
-        (graphs_dir / "declaration_dag.json", "declaration_dag.v2.json"),
-        (graphs_dir / "declaration_dag.full.json", "declaration_dag.v2.json"),
-        (graphs_dir / "declaration_dag.narrative.json", "declaration_dag.v2.json"),
-        (graphs_dir / "import_graph.json", "import_graph.v2.json"),
+        (graphs_dir / "declaration_dag.json", "declaration_dag.v3.json"),
+        (graphs_dir / "declaration_dag.full.json", "declaration_dag.v3.json"),
+        (graphs_dir / "declaration_dag.narrative.json", "declaration_dag.v3.json"),
+        (graphs_dir / "import_graph.json", "import_graph.v3.json"),
     ]
     expected.extend(
-        (path, "proof_claim.v2.json")
+        (path, "proof_claim.v3.json")
         for path in sorted((graphs_dir / "proofs").glob("*.json"))
     )
     failures: list[str] = []
@@ -821,6 +834,7 @@ class ValidationReport:
                         for edge in data["edges"]
                         if edge.get("kind") == "premise" and edge.get("target") == inference_id
                         and nodes_by_id.get(edge.get("source"), {}).get("kind") == "claim"
+                        and nodes_by_id.get(edge.get("source"), {}).get("role") != "subgoal"
                     }
                     if expected_fvars != actual_fvars:
                         flow_failures.append(
@@ -831,7 +845,7 @@ class ValidationReport:
                         for fvar in expected_fvars
                     ):
                         flow_failures.append(f"{proof_file.name}:{inference_id}:unmapped-fvar")
-                    if used_consts_by_inference.get(inference_id, set()) != refs_by_inference.get(
+                    if data.get("profile") != "narrative" and used_consts_by_inference.get(inference_id, set()) != refs_by_inference.get(
                         inference_id, set()
                     ):
                         flow_failures.append(
@@ -1033,6 +1047,221 @@ class ValidationReport:
             ),
         }
         return self.metrics
+
+    def validate_v3(
+        self,
+        *,
+        store_path: Path,
+        graphs_dir: Path,
+        proof_dir: Path,
+    ) -> None:
+        # V24: transitive axioms and witnesses.
+        v24_failures: list[str] = []
+        try:
+            with sqlite3.connect(store_path) as connection:
+                for name, has_sorry, nonstandard_json, witness_json in connection.execute(
+                    "SELECT name, has_sorry, nonstandard_axioms_json, axiom_witness_json FROM declaration"
+                ):
+                    try:
+                        nonstandard = json.loads(nonstandard_json or "[]")
+                        witnesses = json.loads(witness_json or "[]")
+                    except json.JSONDecodeError:
+                        nonstandard, witnesses = [], []
+                    if (has_sorry or nonstandard) and not witnesses:
+                        v24_failures.append(name)
+        except Exception as exc:
+            v24_failures.append(str(exc))
+        self.add(
+            "V24", "blocking", "transitive_axioms", len(v24_failures),
+            sorted(v24_failures)[:20], not v24_failures,
+        )
+
+        # V25: InfoTree parent/range integrity.
+        v25_failures: list[str] = []
+        tactic_payloads: list[dict] = []
+        try:
+            with sqlite3.connect(store_path) as connection:
+                tactic_payloads = [
+                    json.loads(row[0])
+                    for row in connection.execute("SELECT payload_json FROM tactic_node")
+                ]
+            by_record = {}
+            for payload in tactic_payloads:
+                key = payload.get("record_index", payload.get("ordinal"))
+                if key is not None:
+                    by_record[int(key)] = payload
+            for payload in tactic_payloads:
+                key = payload.get("record_index", payload.get("ordinal"))
+                parent = payload.get("parent_tactic_id")
+                if parent is None:
+                    continue
+                if int(parent) not in by_record:
+                    v25_failures.append(f"{key}:missing_parent:{parent}")
+                    continue
+                parent_payload = by_record[int(parent)]
+                child_range = payload.get("range")
+                parent_syntax = str(parent_payload.get("syntax_kind", ""))
+                parent_text = str(parent_payload.get("source_text", "")).strip()
+                if parent_syntax.startswith("Lean.Parser.Tactic.") and parent_text not in {
+                    "by", "have", "show", "suffices", "obtain", "]", ")", "·", "|", "(", ""
+                }:
+                    parent_range = parent_payload.get("range")
+                else:
+                    parent_range = None
+                if isinstance(child_range, dict) and isinstance(parent_range, dict):
+                    cs = child_range.get("start", {})
+                    ce = child_range.get("end", {})
+                    ps = parent_range.get("start", {})
+                    pe = parent_range.get("end", {})
+                    if (int(cs.get("line", 0)), int(cs.get("column", 0))) < (
+                        int(ps.get("line", 0)), int(ps.get("column", 0))
+                    ) or (int(ce.get("line", 0)), int(ce.get("column", 0))) > (
+                        int(pe.get("line", 0)), int(pe.get("column", 0))
+                    ):
+                        v25_failures.append(f"{key}:range_outside_parent")
+        except Exception as exc:
+            v25_failures.append(str(exc))
+        self.add(
+            "V25", "blocking", "infotree_integrity", len(tactic_payloads),
+            sorted(set(v25_failures))[:20], not v25_failures,
+        )
+
+        # V27: fragments are own-level.
+        v27_failures: list[str] = []
+        for payload in tactic_payloads:
+            own: set[str] = set()
+            for assignment in payload.get("assignments", []) or []:
+                for const in assignment.get("consts", []) or []:
+                    if isinstance(const, dict) and const.get("name"):
+                        own.add(str(const["name"]))
+            for const in payload.get("used_consts", []) or []:
+                name = const.get("name") if isinstance(const, dict) else str(const)
+                if name and str(name) not in own and payload.get("assignments"):
+                    v27_failures.append(f"{payload.get('record_index')}:{name}")
+        self.add(
+            "V27", "blocking", "fragment_const_scope", len(v27_failures),
+            sorted(set(v27_failures))[:20], not v27_failures,
+        )
+
+        # V28: liveness.
+        v28_failures: list[str] = []
+        live_false = 0
+        live_unknown = 0
+        for payload in tactic_payloads:
+            live = payload.get("live")
+            if live is False or live == "false":
+                live_false += 1
+            elif live == "unknown" or live is None:
+                live_unknown += 1
+                if not payload.get("live_reason"):
+                    v28_failures.append(str(payload.get("record_index")))
+        self.add(
+            "V28", "warning", "step_liveness",
+            {"false": live_false, "unknown": live_unknown},
+            sorted(set(v28_failures))[:20], not v28_failures,
+        )
+
+
+        # Collect proof graphs for V26, V29, V30, V33.
+        v26_failures: list[str] = []
+        v29_failures: list[str] = []
+        v30_failures: list[str] = []
+        v33_failures: list[str] = []
+        dag_ids: set[str] = set()
+        try:
+            dag_full = json.loads((graphs_dir / "declaration_dag.full.json").read_text(encoding="utf-8"))
+            dag_ids = {node["id"] for node in dag_full.get("nodes", [])}
+        except (OSError, json.JSONDecodeError):
+            dag_ids = set()
+        for proof_path in sorted(proof_dir.glob("*.json")):
+            try:
+                proof = json.loads(proof_path.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                continue
+            nodes = {node["id"]: node for node in proof.get("nodes", [])}
+            profile = proof.get("profile")
+            if any(node.get("kind") == "decl" for node in nodes.values()):
+                v30_failures.append(f"{proof_path.name}:decl-node")
+            authored = 0
+            total_refs = 0
+            closing_final = 0
+            conclusion_sources: set[str] = set()
+            for edge in proof.get("edges", []):
+                kind = edge.get("kind")
+                if kind == "premise":
+                    source = nodes.get(edge.get("source"), {})
+                    if source.get("role") in {"final_goal", "variable"}:
+                        v26_failures.append(
+                            f"{proof_path.name}:premise-from-{source.get('role')}"
+                        )
+                elif kind == "conclusion":
+                    conclusion_sources.add(str(edge.get("source")))
+                    target = nodes.get(edge.get("target"), {})
+                    if target.get("role") == "final_goal":
+                        closing_final += 1
+                elif kind == "refs":
+                    total_refs += 1
+                    if edge.get("provenance") == "authored":
+                        authored += 1
+                    target = str(edge.get("target", ""))
+                    if target not in dag_ids:
+                        v30_failures.append(f"{proof_path.name}:{target}")
+                    if profile == "narrative" and edge.get("provenance") == "automation_default":
+                        v29_failures.append(f"{proof_path.name}:automation_default-ref")
+            if profile == "narrative" and total_refs and authored / total_refs < 0.9:
+                v29_failures.append(f"{proof_path.name}:authored-ratio={authored}/{total_refs}")
+            for node_id, node in nodes.items():
+                if node.get("kind") != "inference":
+                    continue
+                if node.get("relevance") != "technical" and node_id not in conclusion_sources:
+                    v33_failures.append(f"{proof_path.name}:{node_id}:no-conclusion")
+            if closing_final != 1:
+                v33_failures.append(f"{proof_path.name}:final-closers={closing_final}")
+
+        self.add(
+            "V26", "blocking", "premise_semantics", len(v26_failures),
+            sorted(set(v26_failures))[:20], not v26_failures,
+        )
+        self.add(
+            "V29", "blocking", "reference_provenance", len(v29_failures),
+            sorted(set(v29_failures))[:20], not v29_failures,
+        )
+        self.add(
+            "V30", "blocking", "proof_reference_integrity", len(v30_failures),
+            sorted(set(v30_failures))[:20], not v30_failures,
+        )
+        self.add(
+            "V33", "blocking", "goal_chain", len(v33_failures),
+            sorted(set(v33_failures))[:20], not v33_failures,
+        )
+
+        # V31: service declarations folded out of graph projections.
+        v31_failures: list[str] = []
+        for dag_name in ("declaration_dag.full.json", "declaration_dag.narrative.json"):
+            try:
+                dag_data = json.loads((graphs_dir / dag_name).read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                continue
+            for node in dag_data.get("nodes", []):
+                name = str(node.get("name", ""))
+                if re.search(r"(?:^|[._])_?(?:proof|simp)_[0-9]+$", name) or name.endswith(".eq_1"):
+                    v31_failures.append(f"{dag_name}:{name}")
+        self.add(
+            "V31", "blocking", "auxiliary_folding", len(v31_failures),
+            sorted(set(v31_failures))[:20], not v31_failures,
+        )
+
+        # V32: size report.
+        sizes = {
+            str(path.relative_to(graphs_dir)): path.stat().st_size
+            for path in sorted(graphs_dir.rglob("*.json")) if path.is_file()
+        }
+        oversized = [name for name, size in sizes.items() if size > 20 * 1024 * 1024]
+        self.add(
+            "V32", "warning", "graph_size_bytes",
+            sum(sizes.values()), oversized, not oversized,
+        )
+
 
     def write(self, directory: Path) -> tuple[Path, Path]:
         directory.mkdir(parents=True, exist_ok=True)

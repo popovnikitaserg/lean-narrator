@@ -540,9 +540,19 @@ def _analyze_one(
                         )
                     ]
                     known_declarations: dict[str, dict] = {}
+                    constant_meta: dict[str, dict] = {}
+                    for row in raw_connection.execute(
+                        "SELECT const_name, payload_json FROM constant_meta"
+                    ):
+                        try:
+                            constant_meta[row["const_name"]] = json.loads(row["payload_json"])
+                        except json.JSONDecodeError:
+                            continue
                     for item in declarations:
                         metadata = {**item, "project": True}
-                        metadata["statement_pretty"] = item.get("type_pretty", "")
+                        metadata["statement_pretty"] = (
+                            item.get("statement_pretty") or item.get("type_pretty", "")
+                        )
                         metadata["target_role"] = _target_role(
                             item["name"],
                             item["kind"],
@@ -556,14 +566,25 @@ def _analyze_one(
                             name = ref["const_name"]
                             if name in known_declarations:
                                 continue
-                            metadata = {**ref, "project": False}
+                            meta = dict(ref)
+                            for key, value in constant_meta.get(name, {}).items():
+                                if value is not None and value != "":
+                                    meta[key] = value
+                            metadata = {**meta, "name": name, "project": False}
+                            metadata["statement_pretty"] = (
+                                metadata.get("statement_pretty")
+                                or metadata.get("type_pretty")
+                                or str(ref.get("statement_pretty") or name)
+                            )
+                            metadata["module"] = metadata.get("module") or metadata.get("module_name")
+                            metadata.setdefault("kind", "unknown")
                             try:
                                 metadata["target_role"] = _target_role(
                                     name,
-                                    ref.get("kind", "unknown"),
-                                    is_instance=bool(ref.get("is_instance", False)),
-                                    is_class=bool(ref.get("is_class", False)),
-                                    is_projection=bool(ref.get("is_projection", False)),
+                                    metadata.get("kind", "unknown"),
+                                    is_instance=bool(metadata.get("is_instance", False)),
+                                    is_class=bool(metadata.get("is_class", False)),
+                                    is_projection=bool(metadata.get("is_projection", False)),
                                 )
                             except ValueError:
                                 continue
@@ -571,7 +592,13 @@ def _analyze_one(
                     for declaration in declarations:
                         if declaration["kind"] not in {"thm", "theorem"}:
                             continue
-                        if "._proof_" in declaration["name"] or "._sparseCases" in declaration["name"]:
+                        if (
+                            declaration.get("is_auxiliary")
+                            or declaration.get("aux_parent")
+                            or "._proof_" in declaration["name"]
+                            or "._sparseCases" in declaration["name"]
+                            or declaration["name"].endswith(("eq_1", "eq_def"))
+                        ):
                             continue
                         source_path = loaded.root / f"{declaration['module'].replace('.', '/')}.lean"
                         if not source_path.is_file():
@@ -614,14 +641,58 @@ def _analyze_one(
                             "Lean.Parser.Term.byTactic",
                         }
                         candidate_rows: list[tuple[str, dict]] = []
-                        for row in raw_connection.execute(
-                            "SELECT id, payload_json FROM tactic_node ORDER BY rowid"
-                        ):
-                            payload = json.loads(row["payload_json"])
+                        all_payloads: list[dict] = []
+                        bare_tokens = {"have", ",", "←", "rwa [", "(", ")", "by", "·", "|", "with", "at"}
+                        raw_tactic_rows = [
+                            (row["id"], json.loads(row["payload_json"]))
+                            for row in raw_connection.execute(
+                                "SELECT id, payload_json FROM tactic_node ORDER BY rowid"
+                            )
+                        ]
+                        all_payloads = [payload for _, payload in raw_tactic_rows]
+                        payload_by_record = {
+                            int(payload.get("record_index", payload.get("ordinal", -1))): payload
+                            for payload in all_payloads
+                        }
+                        payload_children: dict[int, list[int]] = {}
+                        for key, payload in payload_by_record.items():
+                            parent_key = payload.get("parent_tactic_id")
+                            if parent_key is not None:
+                                payload_children.setdefault(int(parent_key), []).append(key)
+
+                        def gather_ident_refs(record_key: int) -> list[dict]:
+                            result: list[dict] = []
+                            stack = [record_key]
+                            seen_keys: set[int] = set()
+                            while stack:
+                                current = stack.pop()
+                                if current in seen_keys:
+                                    continue
+                                seen_keys.add(current)
+                                current_payload = payload_by_record.get(current)
+                                if current_payload:
+                                    for item in current_payload.get("ident_refs", []) or []:
+                                        if isinstance(item, dict):
+                                            result.append(item)
+                                stack.extend(payload_children.get(current, []))
+                            return result
+
+                        for row_id, payload in raw_tactic_rows:
                             if payload.get("module") != declaration["module"]:
                                 continue
-                            tactic_line = payload.get("range", {}).get("start", {}).get("line", 1)
-                            if tactic_line < matching_start or tactic_line >= next_start:
+                            decl_match = payload.get("decl_name") == declaration["name"]
+                            payload_range = payload.get("range")
+                            tactic_line = (
+                                payload_range.get("start", {}).get("line", 1)
+                                if isinstance(payload_range, dict)
+                                else 1
+                            )
+                            if not decl_match and not (
+                                matching_start <= tactic_line < next_start
+                            ):
+                                continue
+                            live = payload.get("live")
+                            if live is False or live == "false":
                                 continue
                             syntax_kind = payload.get("syntax_kind")
                             if (
@@ -629,15 +700,18 @@ def _analyze_one(
                                 or not (
                                     syntax_kind.startswith("Lean.Parser.Tactic.")
                                     or syntax_kind == "Lean.calcTactic"
+                                    or syntax_kind == "Lean.calcStep"
                                 )
                             ):
                                 continue
                             if syntax_kind in wrapper_kinds:
                                 continue
-                            elif payload.get("synthetic_syntax", True):
+                            text = (payload.get("tactic_text") or "").strip()
+                            if not text or text in bare_tokens or text.endswith("["):
                                 continue
-                            else:
-                                candidate_rows.append((row["id"], payload))
+                            if payload.get("synthetic_syntax", True):
+                                continue
+                            candidate_rows.append((row_id, payload))
 
                         selected_rows = candidate_rows
                         selected_rows.sort(
@@ -647,6 +721,30 @@ def _analyze_one(
                                 item[1].get("record_index", 0),
                             )
                         )
+                        for _row_id, payload in selected_rows:
+                            record_key = int(payload.get("record_index", payload.get("ordinal", -1)))
+                            own_refs = list(payload.get("ident_refs", []) or [])
+                            seen_ref_keys = {
+                                (
+                                    item.get("ident_text"),
+                                    item.get("resolved_const"),
+                                    item.get("resolved_fvar"),
+                                    str(item.get("range")),
+                                )
+                                for item in own_refs
+                                if isinstance(item, dict)
+                            }
+                            for item in gather_ident_refs(record_key):
+                                key = (
+                                    item.get("ident_text"),
+                                    item.get("resolved_const"),
+                                    item.get("resolved_fvar"),
+                                    str(item.get("range")),
+                                )
+                                if key not in seen_ref_keys:
+                                    seen_ref_keys.add(key)
+                                    own_refs.append(item)
+                            payload["ident_refs"] = own_refs
                         for graph_ordinal, (row_id, payload) in enumerate(selected_rows, start=1):
                             payload["graph_ordinal"] = graph_ordinal
                             text = (payload.get("tactic_text") or "").strip()
@@ -694,6 +792,25 @@ def _analyze_one(
                             project_id=project_id,
                             declaration=declaration["name"],
                         )
+            used_in_steps_sets: dict[str, set[str]] = {}
+            if proofs_dir.is_dir():
+                for proof_path in sorted(proofs_dir.glob("*.json")):
+                    if proof_path.name.endswith(".full.json"):
+                        continue
+                    try:
+                        proof_data = json.loads(proof_path.read_text(encoding="utf-8"))
+                    except (OSError, json.JSONDecodeError):
+                        continue
+                    for edge in proof_data.get("edges", []):
+                        if edge.get("kind") != "refs":
+                            continue
+                        if edge.get("provenance") != "authored":
+                            continue
+                        target = edge.get("target")
+                        source = edge.get("source")
+                        if isinstance(target, str) and isinstance(source, str):
+                            used_in_steps_sets.setdefault(target, set()).add(source)
+            used_in_steps = {key: len(value) for key, value in used_in_steps_sets.items()}
             graphs_dir = project_dir / "graphs"
             graphs_dir.mkdir(parents=True, exist_ok=True)
             dag = DeclarationDAG(project_id, scope, keep_aux=keep_aux)
@@ -701,6 +818,8 @@ def _analyze_one(
                 declarations,
                 source_files={},
                 tactic_records=tactic_records if result.status == "built" else [],
+                constant_meta=constant_meta if result.status == "built" else {},
+                used_in_steps=used_in_steps,
             )
             declaration_by_name = {item["name"]: item for item in declarations}
             for name, parent in dag.folded_into.items():
@@ -745,6 +864,11 @@ def _analyze_one(
                 project_root=loaded.root,
                 proof_dir=proofs_dir,
                 graphs_dir=graphs_dir,
+            )
+            report.validate_v3(
+                store_path=project_dir / "raw" / "facts.sqlite",
+                graphs_dir=graphs_dir,
+                proof_dir=proofs_dir,
             )
             report.write(project_dir / "reports")
             log_event(
@@ -932,7 +1056,7 @@ def inspect(
 ) -> None:
     found: list[tuple[Path, dict]] = []
     for proof_path in sorted(output_dir.rglob("*.json")):
-        if "proofs" not in proof_path.parts:
+        if "proofs" not in proof_path.parts or proof_path.name.endswith(".full.json"):
             continue
         try:
             data = json.loads(proof_path.read_text(encoding="utf-8"))
@@ -943,6 +1067,7 @@ def inspect(
     if not found:
         typer.echo(f"No proof claim graph found for {decl_name}", err=True)
         raise typer.Exit(1)
+    found.sort(key=lambda item: (item[1].get("profile") != "narrative", str(item[0])))
 
     proof_path, data = found[0]
     project_dir = proof_path.parents[2]
@@ -968,6 +1093,17 @@ def inspect(
     source_path = source_root / f"{module.replace('.', '/')}.lean"
     if not source_path.is_file():
         source_path = source_root / "Main.lean"
+    if not source_path.is_file():
+        manifest_path = project_dir / "run_manifest.json"
+        if manifest_path.is_file():
+            try:
+                manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+                project_root = Path(manifest.get("root", ""))
+                candidate = project_root / f"{module.replace('.', '/')}.lean"
+                if candidate.is_file():
+                    source_path = candidate
+            except (OSError, json.JSONDecodeError, TypeError):
+                pass
     source_lines = (
         source_path.read_text(encoding="utf-8", errors="replace").splitlines()
         if source_path.is_file()
@@ -1059,11 +1195,19 @@ def inspect(
             f"{inference.get('tactic_text', '')}{suffix}"
         )
         source_snippet(range_value, indent)
-        refs = sorted(
-            const.get("name", "")
-            for const in inference.get("used_consts", [])
-            if isinstance(const, dict) and const.get("name")
-        )
+        ref_names: list[str] = []
+        for edge in data["edges"]:
+            if edge.get("kind") == "refs" and edge.get("source") == step_id:
+                target = str(edge.get("target", ""))
+                target_name = target.split(":", 2)[-1]
+                ref_names.append(target_name)
+        if not ref_names:
+            ref_names = sorted(
+                const.get("name", "")
+                for const in inference.get("used_consts", [])
+                if isinstance(const, dict) and const.get("name")
+            )
+        refs = sorted(set(ref_names))
         if refs:
             typer.echo(f"{indent}  refs: {', '.join(refs)}")
         if inference.get("comment"):
@@ -1075,7 +1219,7 @@ def inspect(
     typer.echo("")
     if variables:
         typer.echo("variables: " + ", ".join(
-            f"{claim.get('user_name', '')}: {claim.get('statement_pretty', '')}"
+            str(claim.get("statement_pretty", ""))
             for claim in variables
         ))
     if assumptions:

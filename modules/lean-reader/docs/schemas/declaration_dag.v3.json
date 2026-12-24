@@ -1,13 +1,23 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "lean2graph/declaration-dag/v2",
+  "$id": "lean2graph/declaration-dag/v3",
   "type": "object",
-  "required": ["directed", "project_id", "edge_convention", "schema_version", "profile", "nodes", "edges"],
+  "required": ["directed", "project_id", "edge_convention", "schema_version", "reference_filter", "profile", "nodes", "edges"],
   "properties": {
     "directed": {"const": true},
     "project_id": {"type": "string", "minLength": 1},
-    "edge_convention": {"const": "dependent -> dependency"},
+    "edge_convention": {"const": "declaration: dependent -> dependency; proof: claim -> inference -> claim; refs: inference -> declaration"},
     "schema_version": {"type": "integer", "const": 3},
+    "reference_filter": {
+      "type": "object",
+      "required": ["exclude_target_roles", "exclude_name_prefixes", "exclude_name_patterns"],
+      "properties": {
+        "exclude_target_roles": {"type": "array", "items": {"type": "string"}},
+        "exclude_name_prefixes": {"type": "array", "items": {"type": "string"}},
+        "exclude_name_patterns": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": false
+    },
     "profile": {"enum": ["full", "narrative"]},
     "nodes": {
       "type": "array",
@@ -21,9 +31,9 @@
           "module": {"type": ["string", "null"]},
           "statement_pretty": {"type": "string"},
           "type_expr_id": {"type": "string"},
-          "docstring": {"type": ["string", "null"]},
+          "docstring": {"type": "string"},
           "target_role": {
-            "enum": ["lemma", "definition", "instance", "projection", "constructor", "type_former", "recursor", "axiom", "notation_infra", "logic_infra", "automation_internal"]
+            "enum": ["lemma", "definition", "instance", "projection", "constructor", "type_former", "recursor", "axiom", "notation_infra", "logic_infra", "automation_internal", "type_abbrev"]
           },
           "origin": {"type": "string"},
           "project": {"type": "boolean"},
@@ -41,17 +51,23 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["source", "target", "type", "usage_kind", "count", "origin", "evidence", "target_role"],
+        "required": ["source", "target", "key", "type", "usage_kind", "count", "origin", "evidence", "target_role"],
         "properties": {
           "source": {"type": "string"},
           "target": {"type": "string"},
+          "key": {"type": "string"},
           "type": {"enum": ["type_uses", "proof_uses", "body_uses"]},
-          "usage_kind": {"enum": ["applied_head", "argument", "type_level"]},
+          "usage_kind": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {"enum": ["applied_head", "argument", "type_level"]}
+          },
           "count": {"type": "integer", "minimum": 1},
           "origin": {"type": "string"},
           "evidence": {"type": "string"},
           "target_role": {
-            "enum": ["lemma", "definition", "instance", "projection", "constructor", "type_former", "recursor", "axiom", "notation_infra", "logic_infra", "automation_internal"]
+            "enum": ["lemma", "definition", "instance", "projection", "constructor", "type_former", "recursor", "axiom", "notation_infra", "logic_infra", "automation_internal", "type_abbrev"]
           }
         },
         "additionalProperties": true

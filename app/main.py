@@ -16,7 +16,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title="Lean Proof Narrator",
     version="1.0.0",
-    description="Backend for converting Lean proofs into proof narratives",
+    description="Бэкенд для перевода формального доказательства lean в человекочитаемый нарратив.",
     lifespan=lifespan,
 )
 

@@ -75,7 +75,8 @@ class PassAExtractor:
 
         for name, record in declarations.items():
             direct = set(record.get("axioms_direct", record.get("axioms", [])))
-            transitive = collect(name)
+            extractor_transitive = set(record.get("axioms_transitive", []))
+            transitive = extractor_transitive or collect(name)
             nonstandard = sorted(transitive - allowed)
             witnesses: list[list[str]] = []
             for axiom in nonstandard:
@@ -101,45 +102,28 @@ class PassAExtractor:
                 witnesses.append(witness or [name, axiom])
             record["axioms_direct"] = sorted(direct)
             record["axioms_transitive"] = sorted(transitive)
-            record["axioms"] = sorted(direct)
+            record["axioms"] = sorted(transitive)
             record["has_sorry"] = "sorryAx" in transitive
             record["uses_native_decide"] = bool(
                 {"Lean.ofReduceBool", "Lean.trustCompiler"} & transitive
             )
             record["nonstandard_axioms"] = nonstandard
             record["axiom_witness"] = witnesses
-            record["aux_parent"] = None
-            record["aux_kind"] = None
-            is_aux = bool(record.get("is_auxiliary") or record.get("is_matcher") or record.get("is_private"))
-            if is_aux or name.startswith("_private.") or any(
-                suffix in name
-                for suffix in ("._proof_", "._simp_", ".proof_", ".eq_", ".match_", "._unfold", "._sunfold")
-            ):
-                kind = "other"
-                if "_proof_" in name or name.startswith("_proof_"):
-                    kind = "proof"
-                elif "_simp_" in name:
-                    kind = "simp"
-                elif ".eq_" in name or "eq_def" in name:
-                    kind = "eq"
-                elif ".match_" in name:
-                    kind = "match"
-                elif "_unfold" in name or "_sunfold" in name:
-                    kind = "unfold"
-                record["aux_kind"] = kind
-                candidates: set[str] = set()
-                for marker in ("._proof_", ".proof_", "._simp_", ".eq_", ".match_", "._unfold", "._sunfold"):
-                    if marker in name:
-                        candidate = name.split(marker, 1)[0]
-                        candidates.add(candidate)
-                candidates.update(
-                    candidate
-                    for candidate in declarations
-                    if candidate != name and name.startswith(candidate + ".")
-                )
-                existing = sorted(candidate for candidate in candidates if candidate in declarations)
-                record["aux_parent"] = existing[0] if existing else None
-                record["aux_statement_pretty"] = record.get("type_pretty", "")
+            extractor_aux = record.get("aux_parent") or record.get("aux_kind")
+            if not extractor_aux:
+                is_aux = bool(record.get("is_auxiliary") or record.get("is_matcher") or record.get("is_private"))
+                if is_aux or name.startswith("_private."):
+                    record["aux_kind"] = record.get("aux_kind") or "other"
+                    candidates: set[str] = set()
+                    candidates.update(
+                        candidate
+                        for candidate in declarations
+                        if candidate != name and name.startswith(candidate + ".")
+                    )
+                    existing = sorted(candidate for candidate in candidates if candidate in declarations)
+                    record["aux_parent"] = existing[0] if existing else None
+            if record.get("aux_parent") or record.get("aux_kind"):
+                record.setdefault("aux_statement_pretty", record.get("type_pretty", ""))
         return records
 
     def run(
@@ -175,12 +159,19 @@ class PassAExtractor:
                 hashlib.sha256(source.read_bytes()).hexdigest(),
                 content,
             )
+            dependency_files = sorted(
+                p
+                for p in root.rglob("*.lean")
+                if ".lake" not in p.parts and p != source
+            )
             cache_key = (
                 cache.key(
                     source=source,
                     toolchain=toolchain,
                     exporter=self.exporter,
                     pass_name="pass_a",
+                    dependency_files=dependency_files,
+                    lake_manifest=root / "lake-manifest.json",
                 )
                 if cache is not None
                 else None
@@ -194,6 +185,18 @@ class PassAExtractor:
                         if only_decl and record.get("name") != only_decl:
                             continue
                         store.put_declaration(project_id, module, record)
+                    elif record.get("record") == "constant_meta":
+                        store.put_constant_meta(project_id, module, record)
+                    elif record.get("record") == "warning":
+                        store.put_warning(
+                            project_id,
+                            module,
+                            record.get("declaration"),
+                            record.get("message", ""),
+                            record.get("severity", "warning"),
+                            record.get("kind", "other"),
+                            record.get("range"),
+                        )
                 if cache_hits is not None:
                     cache_hits.append(str(source.relative_to(root)))
                 continue
@@ -236,6 +239,7 @@ class PassAExtractor:
 
                 stdout_file.seek(0)
                 module_records: list[dict] = []
+                module_meta: dict[str, dict] = {}
                 for line in stdout_file:
                     if not line.startswith(b"{"):
                         continue
@@ -251,6 +255,10 @@ class PassAExtractor:
                             continue
                         result_records.append(record)
                         module_records.append(record)
+                    elif record.get("record") == "constant_meta":
+                        store.put_constant_meta(project_id, module, record)
+                        module_meta[record.get("const_name", "")] = record
+                        result_records.append(record)
                     elif record.get("record") == "error":
                         store.put_error(project_id, "declaration", module, record["message"])
                         result_records.append(record)
@@ -267,6 +275,30 @@ class PassAExtractor:
                         result_records.append(record)
                 module_records = self.enrich_axioms(module_records)
                 for record in module_records:
+                    for ref in record.get("const_refs", []):
+                        meta = module_meta.get(ref.get("const_name", ""))
+                        if meta:
+                            for key in (
+                                "kind",
+                                "module_name",
+                                "is_instance",
+                                "is_class",
+                                "is_projection",
+                                "is_auto_generated",
+                                "is_auxiliary",
+                                "aux_parent",
+                                "aux_kind",
+                                "statement_pretty",
+                                "type_expr_id",
+                                "type_expr_raw",
+                                "docstring",
+                            ):
+                                if key in meta and key not in ref:
+                                    ref[key] = meta[key]
+                            if "module" not in ref and meta.get("module_name"):
+                                ref["module"] = meta.get("module_name")
+                            if not ref.get("statement_pretty"):
+                                ref["statement_pretty"] = meta.get("statement_pretty") or ref.get("const_name", "")
                     store.put_declaration(project_id, module, record)
                     records.append(record)
                 if result.returncode != 0:

@@ -22,12 +22,13 @@ class NarrativeGeneratorAdapter:
         source_graphs = run_dir / "graphs" if (run_dir / "graphs").is_dir() else run_dir
         normalized_graphs = normalized / "graphs"
         normalized_graphs.mkdir(parents=True, exist_ok=True)
-        dag_source = source_graphs / "declaration_dag.full.json"
+        dag_source = source_graphs / "declaration_dag.narrative.json"
+        if not dag_source.is_file():
+            dag_source = source_graphs / "declaration_dag.full.json"
         if not dag_source.is_file():
             raise PipelineError("Lean Reader did not produce declaration_dag.full.json")
         dag_data = json.loads(dag_source.read_text(encoding="utf-8"))
-        dag_data["schema_version"] = 2
-        (normalized_graphs / dag_source.name).write_text(
+        (normalized_graphs / "declaration_dag.full.json").write_text(
             json.dumps(dag_data, ensure_ascii=False, indent=2),
             encoding="utf-8",
         )
@@ -35,6 +36,8 @@ class NarrativeGeneratorAdapter:
         if source_proofs.is_dir():
             target_proofs = normalized_graphs / "proofs"
             for path in source_proofs.rglob("*.json"):
+                if path.name.endswith(".full.json"):
+                    continue
                 destination = target_proofs / path.relative_to(source_proofs)
                 destination.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(path, destination)

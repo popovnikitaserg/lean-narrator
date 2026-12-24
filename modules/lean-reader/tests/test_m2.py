@@ -18,6 +18,8 @@ def test_versioned_schemas_are_valid_and_packaged() -> None:
     for name in (
         "declaration_dag.v2.json",
         "proof_claim.v2.json",
+        "declaration_dag.v3.json",
+        "proof_claim.v3.json",
         "import_graph.v2.json",
         "validation_report.v2.json",
     ):
@@ -152,7 +154,15 @@ def test_declaration_dag_write_and_graphml_roundtrip(tmp_path: Path) -> None:
     )
     json_path, graphml_path = dag.write(tmp_path)
     data = json.loads(json_path.read_text(encoding="utf-8"))
-    assert data["edge_convention"] == "dependent -> dependency"
+    assert data["edge_convention"] == (
+        "declaration: dependent -> dependency; "
+        "proof: claim -> inference -> claim; refs: inference -> declaration"
+    )
+    assert data["reference_filter"]["exclude_target_roles"] == [
+        "automation_internal",
+        "logic_infra",
+        "notation_infra",
+    ]
     assert len(data["nodes"]) == 2
     loaded = nx.read_graphml(graphml_path)
     assert loaded.number_of_nodes() == 2
@@ -203,6 +213,102 @@ def test_narrative_dag_keeps_only_project_lemmas_and_definitions(tmp_path: Path)
     assert "decl:external:Lean.Omega.foo" not in narrative_targets
     assert "decl:external:Nat" not in narrative_targets
     assert full_targets > narrative_targets
+
+
+def test_declaration_dag_coalesces_edges_and_normalizes_project_nodes(
+    tmp_path: Path,
+) -> None:
+    declarations = [
+        {
+            "name": "Main.source",
+            "kind": "thm",
+            "module": "Main",
+            "type_pretty": "True",
+            "statement_pretty": "True",
+            "docstring": "",
+            "const_refs": [
+                {
+                    "const_name": "Main.helper",
+                    "origin": "proof",
+                    "usage_kind": "argument",
+                    "count": 2,
+                },
+                {
+                    "const_name": "Main.helper",
+                    "origin": "proof",
+                    "usage_kind": "applied_head",
+                    "count": 3,
+                },
+                {
+                    "const_name": "Main.source._simp_1",
+                    "origin": "proof",
+                    "usage_kind": "argument",
+                    "count": 1,
+                },
+            ],
+        },
+        {
+            "name": "Main.helper",
+            "kind": "defn",
+            "module": "Main",
+            "type_pretty": "Nat",
+            "statement_pretty": "Nat",
+            "docstring": "A documented helper.",
+            "const_refs": [],
+        },
+        {
+            "name": "Main.source._simp_1",
+            "kind": "thm",
+            "module": "Main",
+            "type_pretty": "True",
+            "docstring": "",
+            "is_auto_generated": True,
+            "range": None,
+            "const_refs": [],
+        },
+    ]
+    dag = DeclarationDAG("project-test")
+    dag.add_project_declarations(declarations, source_files={})
+    json_path, _ = dag.write(tmp_path)
+    data = json.loads(json_path.read_text(encoding="utf-8"))
+    nodes = {node["id"]: node for node in data["nodes"]}
+    source_id = "decl:project-test:Main.source"
+    helper_id = "decl:project-test:Main.helper"
+    simp_id = "decl:external:Main.source._simp_1"
+    helper_edges = [
+        edge
+        for edge in data["edges"]
+        if edge["source"] == source_id and edge["target"] == helper_id
+    ]
+
+    assert len(helper_edges) == 1
+    assert helper_edges[0]["count"] == 5
+    assert helper_edges[0]["usage_kind"] == ["applied_head", "argument"]
+    assert json.loads(helper_edges[0]["key"]) == [
+        source_id,
+        helper_id,
+        "proof_uses",
+        ["applied_head", "argument"],
+    ]
+    assert nodes[simp_id]["project"] is False
+    assert nodes[helper_id]["docstring"] == "A documented helper."
+    assert "docstring" not in nodes[source_id]
+    assert "docstring" not in nodes[simp_id]
+    assert all(
+        "pretty" not in node and "type_pretty" not in node
+        for node in data["nodes"]
+    )
+    assert len(
+        {
+            (edge["source"], edge["target"], edge["type"])
+            for edge in data["edges"]
+        }
+    ) == len(data["edges"])
+    schema = json.loads(
+        (Path(__file__).parents[1] / "docs" / "schemas" / "declaration_dag.v3.json")
+        .read_text(encoding="utf-8")
+    )
+    Draft202012Validator(schema).validate(data)
 
 
 def test_dag_folds_auxiliaries_and_classifies_definition_and_type_edges(

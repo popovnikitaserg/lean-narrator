@@ -119,6 +119,15 @@ class RawStore:
                 nonstandard_axioms_json TEXT NOT NULL DEFAULT '[]',
                 axiom_witness_json TEXT NOT NULL DEFAULT '[]'
             );
+            CREATE TABLE IF NOT EXISTS constant_meta (
+                project_id TEXT NOT NULL,
+                const_name TEXT NOT NULL,
+                module TEXT NOT NULL,
+                payload_json TEXT NOT NULL,
+                origin TEXT NOT NULL DEFAULT 'lean_env',
+                schema_version TEXT NOT NULL,
+                PRIMARY KEY (project_id, const_name)
+            );
             CREATE TABLE IF NOT EXISTS warning (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 project_id TEXT NOT NULL,
@@ -487,6 +496,39 @@ class RawStore:
             ),
         )
         self.connection.commit()
+
+    def put_constant_meta(self, project_id: str, module: str, record: dict) -> None:
+        const_name = record.get("const_name")
+        if not const_name:
+            return
+        self.connection.execute(
+            """
+            INSERT OR REPLACE INTO constant_meta
+                (project_id, const_name, module, payload_json, origin, schema_version)
+            VALUES (?, ?, ?, ?, ?, ?)
+            """,
+            (
+                project_id,
+                const_name,
+                module,
+                json.dumps(record, ensure_ascii=False, sort_keys=True),
+                "lean_env",
+                SCHEMA_VERSION,
+            ),
+        )
+
+    def iter_constant_meta(self, project_id: str) -> dict[str, dict]:
+        rows = self.connection.execute(
+            "SELECT const_name, payload_json FROM constant_meta WHERE project_id = ?",
+            (project_id,),
+        )
+        result: dict[str, dict] = {}
+        for const_name, payload in rows:
+            try:
+                result[const_name] = json.loads(payload)
+            except json.JSONDecodeError:
+                continue
+        return result
 
     def clear_infotree_module(self, project_id: str, module: str) -> None:
         decl_id = f"decl:{project_id}:{module}"

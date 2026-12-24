@@ -31,8 +31,11 @@ DEFAULT_CHAIN_TITLES = {
 
 def _load(path: Path) -> dict:
     data = json.loads(path.read_text(encoding="utf-8"))
-    if data.get("schema_version") != 2:
-        raise ValueError(f"{path.name}: ожидается schema_version 2, получено {data.get('schema_version')}")
+    if data.get("schema_version") not in {2, 3}:
+        raise ValueError(
+            f"{path.name}: ожидается schema_version 2 или 3, "
+            f"получено {data.get('schema_version')}"
+        )
     return data
 
 

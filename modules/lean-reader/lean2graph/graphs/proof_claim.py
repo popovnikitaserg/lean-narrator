@@ -8,6 +8,8 @@ from pathlib import Path
 import networkx as nx
 import yaml
 
+from lean2graph.graphs.reference_filter import REFERENCE_FILTER, is_infrastructure_reference
+
 
 _TACTIC_ROLES = yaml.safe_load(
     files("lean2graph").joinpath("config", "tactic_roles.yaml").read_text(encoding="utf-8")
@@ -195,6 +197,62 @@ def _rewrite_entries(tactic_text: str) -> list[dict[str, str]]:
     return parsed
 
 
+def _unfold_entries(tactic_text: str) -> list[dict[str, str]]:
+    match = re.search(r"\bunfold\s+(.+?)(?:\s+at\s+|$)", tactic_text, re.DOTALL)
+    if not match:
+        return []
+    return [
+        {"lemma": name, "direction": "forward"}
+        for name in re.findall(r"[^\W\d]\w*(?:\.[^\W\d]\w*)*", match.group(1), re.UNICODE)
+    ]
+
+
+def _is_wrapper_tactic(tactic_text: str, syntax_kind: str) -> bool:
+    tail = syntax_kind.rsplit(".", 1)[-1]
+    text = tactic_text.strip()
+    return (
+        tail in {
+            "skip",
+            "case",
+            "caseTag",
+            "byTactic",
+            "tacticSeq",
+            "tacticSeq1Indented",
+            "tacticSeqBracketed",
+        }
+        or (
+            not text
+            and tail
+            in {
+                "byTactic",
+                "tacticSeq",
+                "tacticSeq1Indented",
+                "tacticSeqBracketed",
+            }
+        )
+        or text in {"by", "skip"}
+        or bool(re.match(r"^case\s+[\w'.]+\s*=>", text))
+        or bool(re.match(r"^(?:have|suffices|obtain)\b.*:=\s*by\b", text, re.DOTALL))
+    )
+
+
+def _is_trivial_wrapper(tactic_text: str, syntax_kind: str) -> bool:
+    tail = syntax_kind.rsplit(".", 1)[-1]
+    return (
+        tail in {
+            "skip",
+            "case",
+            "caseTag",
+            "byTactic",
+            "tacticSeq",
+            "tacticSeq1Indented",
+            "tacticSeqBracketed",
+        }
+        or not tactic_text.strip()
+        or tactic_text.strip() in {"by", "skip"}
+    )
+
+
 class ProofClaimGraph:
     def __init__(self, project_id: str, decl_name: str) -> None:
         self.project_id = project_id
@@ -203,24 +261,77 @@ class ProofClaimGraph:
         self.graph.graph.update(
             project_id=project_id,
             decl_name=decl_name,
-            edge_convention="claim -> inference -> claim",
+            edge_convention=(
+                "proof: claim -> inference -> claim; "
+                "refs: inference -> declaration; declaration dependencies: dependent -> dependency"
+            ),
             schema_version=3,
+            reference_filter=REFERENCE_FILTER,
         )
 
     def classify_tactic(self, text: str, syntax_kind: str) -> tuple[str, str]:
         kind = syntax_kind or ""
+        stripped = (text or "").strip()
+        tail = kind.rsplit(".", 1)[-1].lower()
+        if _is_wrapper_tactic(text, kind) and _is_trivial_wrapper(text, kind):
+            return "wrapper", "open"
         for tactic, syntax_name in _TACTIC_ROLES.get("automation", {}).items():
             if kind == syntax_name or kind.endswith(f".{tactic}"):
                 return f"automation:{tactic}", "closed"
+        if re.match(r"^(?:have|suffices|obtain|let)\b", stripped):
+            if re.match(r"^(?:have|suffices|obtain|let)\b", stripped) and ":= by" in stripped:
+                return "claim_introduction", "open"
+            if stripped.startswith("let "):
+                return "local_definition", "open"
+            return "claim_introduction", "open"
+        if tail in {"calc", "calctactic"} or kind in {"Lean.calcTactic", "Lean.calcStep"} or stripped == "calc":
+            if kind == "Lean.calcStep":
+                return "term_construction", "open"
+            return "calc", "open"
+        text_automation = {
+            "omega": "omega",
+            "linarith": "linarith",
+            "nlinarith": "nlinarith",
+            "norm_num": "norm_num",
+            "ring": "ring",
+            "positivity": "positivity",
+            "decide": "decide",
+            "aesop": "aesop",
+            "simpa": "simpa",
+            "norm_cast": "norm_cast",
+            "push_cast": "push_cast",
+            "simp": "simp",
+        }
+        first_word = stripped.split(None, 1)[0] if stripped else ""
+        if first_word in text_automation:
+            return f"automation:{text_automation[first_word]}", "closed"
+        if first_word in {"rw", "rwa", "rewrite"} or re.match(r"^rw\s*\[", stripped):
+            return "rewrite", "closed"
+        if first_word == "unfold":
+            return "definition_unfolding", "open"
+        if first_word in {"exact", "apply", "refine"}:
+            return "lemma_application", "closed"
+        if first_word in {"intro", "intros", "rintro"}:
+            return "intro", "open"
+        if first_word == "classical":
+            return "context_setup", "open"
+        if first_word in {"constructor", "left", "right", "split"}:
+            return "case_split", "open"
+        if first_word in {"cases", "rcases", "by_cases", "match"}:
+            return "case_split", "open"
+        if first_word in {"induction", "induct"}:
+            return "induction", "open"
+        if first_word == "let":
+            return "local_definition", "open"
         for role, syntax_kinds in _TACTIC_ROLES.items():
             if role == "automation":
                 continue
-            if any(kind == name or kind.endswith(name.removeprefix("Lean.Parser.Tactic"))
-                   for name in syntax_kinds):
-                return role, "closed"
+            for name in syntax_kinds:
+                if kind == name or kind.endswith("." + name.rsplit(".", 1)[-1]):
+                    return role, "open"
         if kind.startswith("Lean.Parser.Tactic."):
             return "other", "open"
-        lower = (text or "").strip().lower()
+        lower = stripped.lower()
         if lower and not lower.startswith(("·", "|")):
             return "other", "open"
         return "other", "open"
@@ -251,15 +362,12 @@ class ProofClaimGraph:
                     for ref in metadata.get("const_refs", [])
                     if ref.get("origin") == "proof"
                 )
-        names = {
-            name for name in expanded
-            if "_proof_" not in name and not name.endswith(".eq_1")
-        }
+        names = expanded
         result = []
         for name in sorted(names):
             metadata = known_declarations.get(name, {})
             target_role = metadata.get("target_role")
-            if target_role in {"notation_infra", "logic_infra", "automation_internal"}:
+            if is_infrastructure_reference(name, target_role):
                 continue
             kind = metadata.get("kind", "theorem")
             role = {
@@ -276,7 +384,7 @@ class ProofClaimGraph:
                 "quot": "type_former",
             }.get(kind, "lemma")
             target_role = target_role or role
-            result.append({
+            item = {
                 "name": name,
                 "role": role,
                 "target_role": target_role,
@@ -290,9 +398,505 @@ class ProofClaimGraph:
                 "is_auto_generated": bool(metadata.get("is_auto_generated", False)),
                 "statement_pretty": metadata.get("statement_pretty")
                 or metadata.get("type_pretty", ""),
-                "docstring": metadata.get("docstring"),
-            })
+            }
+            docstring = metadata.get("docstring")
+            if isinstance(docstring, str) and docstring.strip():
+                item["docstring"] = docstring
+            result.append(item)
         return result
+
+    @staticmethod
+    def _resolve_const_name(name: str, known_declarations: dict[str, dict]) -> str | None:
+        if name in known_declarations:
+            return name
+        matches = [
+            candidate
+            for candidate in known_declarations
+            if candidate.endswith("." + name)
+        ]
+        return matches[0] if len(matches) == 1 else None
+
+    def _rewrite_data(
+        self,
+        tactic_text: str,
+        justification: str,
+        known_declarations: dict[str, dict],
+        ident_refs: list[dict] | None = None,
+    ) -> tuple[list[dict[str, str]], list[dict]]:
+        if justification not in {"rewrite", "definition_unfolding"}:
+            return [], []
+        unfold_tactic = justification == "definition_unfolding"
+        entries = _unfold_entries(tactic_text) if unfold_tactic else _rewrite_entries(tactic_text)
+        consts_by_name: dict[str, dict] = {}
+        for entry in entries:
+            resolved_candidates = {
+                str(item.get("resolved_const"))
+                for item in ident_refs or []
+                if isinstance(item, dict)
+                and item.get("resolved_const")
+                and (
+                    item.get("resolved_const") == entry["lemma"]
+                    or str(item["resolved_const"]).endswith("." + entry["lemma"])
+                )
+            }
+            resolved = (
+                next(iter(resolved_candidates))
+                if len(resolved_candidates) == 1
+                else self._resolve_const_name(entry["lemma"], known_declarations)
+            )
+            metadata = known_declarations.get(resolved or "", {})
+            entry["kind"] = (
+                "unfold"
+                if unfold_tactic or metadata.get("kind") in {"def", "defn", "definition", "opaque"}
+                else "lemma"
+            )
+            if resolved:
+                for const in self.used_consts(
+                    {"used_consts": [resolved]},
+                    known_declarations,
+                ):
+                    consts_by_name[const["name"]] = const
+        return entries, list(consts_by_name.values())
+
+    def _add_reference_edges(
+        self,
+        inference_id: str,
+        payload: dict,
+        used_consts: list[dict],
+        known_declarations: dict[str, dict],
+    ) -> None:
+        ident_refs = payload.get("ident_refs", [])
+        authored_names = {
+            item.get("resolved_const")
+            for item in ident_refs
+            if isinstance(item, dict)
+        }
+        tactic_text = str(payload.get("tactic_text") or "")
+        for const in used_consts:
+            name = const["name"]
+            metadata = known_declarations.get(name, const)
+            if name not in known_declarations:
+                self.graph.nodes[inference_id]["status"] = "partial"
+                self.graph.nodes[inference_id]["partial_reason"] = "missing_const_metadata"
+            is_project = bool(metadata.get("project", const.get("project", False)))
+            ref_id = (
+                f"decl:{self.project_id}:{name}"
+                if is_project
+                else f"decl:external:{name}"
+            )
+            provenance = (
+                "authored"
+                if name in authored_names
+                else "automation_default"
+                if any(token in tactic_text for token in ("simp", "rw", "omega", "norm_cast", "push_cast", "ring", "linarith", "norm_num", "decide", "aesop"))
+                else "elaborated"
+            )
+            self.graph.add_edge(inference_id, ref_id, kind="refs", provenance=provenance)
+
+    def _normalize_inference_graph(
+        self,
+        known_declarations: dict[str, dict],
+        reference_payloads: dict[str, dict],
+    ) -> None:
+        inference_ids = [
+            node for node, data in self.graph.nodes(data=True)
+            if data.get("kind") == "inference"
+        ]
+        inference_set = set(inference_ids)
+        metadata = dict(known_declarations)
+        for _node, data in self.graph.nodes(data=True):
+            if data.get("kind") == "decl" and data.get("name"):
+                metadata.setdefault(
+                    data["name"],
+                    {
+                        "kind": data.get("declaration_kind", "unknown"),
+                        "target_role": data.get("target_role"),
+                        "module": data.get("module"),
+                        "project": data.get("project", False),
+                        "statement_pretty": data.get("statement_pretty", ""),
+                        "docstring": data.get("docstring"),
+                    },
+                )
+
+        ranges = {
+            node: _normalize_range(self.graph.nodes[node].get("range"))
+            for node in inference_ids
+        }
+        parent_by_id: dict[str, str] = {}
+        for child in inference_ids:
+            child_range = ranges[child]
+            child_data = self.graph.nodes[child]
+            if child_data.get("hierarchy_origin") == "lean_infotree":
+                old_parent = child_data.get("parent_inference")
+                if old_parent in inference_set:
+                    parent_by_id[child] = old_parent
+                continue
+            if child_data.get("syntax_kind") == "Lean.calcStep":
+                old_parent = child_data.get("parent_inference")
+                if old_parent in inference_set:
+                    parent_by_id[child] = old_parent
+                continue
+            if not child_range:
+                old_parent = child_data.get("parent_inference")
+                if old_parent in inference_set:
+                    parent_by_id[child] = old_parent
+                continue
+            child_start = child_range["start"]
+            child_end = child_range["end"]
+            enclosing = []
+            for parent in inference_ids:
+                if parent == child or not ranges[parent]:
+                    continue
+                if self.graph.nodes[parent].get("syntax_kind") == "Lean.calcStep":
+                    continue
+                parent_range = ranges[parent]
+                parent_start = parent_range["start"]
+                parent_end = parent_range["end"]
+                starts_before = (parent_start["line"], parent_start["column"]) < (
+                    child_start["line"],
+                    child_start["column"],
+                )
+                ends_after = (parent_end["line"], parent_end["column"]) > (
+                    child_end["line"],
+                    child_end["column"],
+                )
+                if (
+                    (parent_start["line"], parent_start["column"])
+                    <= (child_start["line"], child_start["column"])
+                    and (parent_end["line"], parent_end["column"])
+                    >= (child_end["line"], child_end["column"])
+                    and (starts_before or ends_after)
+                ):
+                    span = (
+                        (parent_end["line"] - parent_start["line"]) * 1_000_000
+                        + parent_end["column"]
+                        - parent_start["column"]
+                    )
+                    enclosing.append((span, parent))
+            if enclosing:
+                parent_by_id[child] = min(enclosing)[1]
+            else:
+                old_parent = child_data.get("parent_inference")
+                if old_parent in inference_set:
+                    parent_by_id[child] = old_parent
+
+        reset_scope_nodes = set()
+        for node in inference_ids:
+            data = self.graph.nodes[node]
+            if node not in parent_by_id and str(data.get("scope_id") or "root") != "root":
+                data["scope_id"] = "root"
+                reset_scope_nodes.add(node)
+        for node in reset_scope_nodes:
+            related_edges = [
+                *self.graph.in_edges(node, data=True),
+                *self.graph.out_edges(node, data=True),
+            ]
+            for source, target, edge in related_edges:
+                if edge.get("kind") == "premise":
+                    claim_id = source
+                elif edge.get("kind") == "conclusion":
+                    claim_id = target
+                else:
+                    continue
+                if self.graph.nodes[claim_id].get("kind") == "claim":
+                    self.graph.nodes[claim_id]["scope_id"] = "root"
+
+        depths: dict[str, int] = {}
+
+        def depth_for(node: str, visiting: set[str] | None = None) -> int:
+            if node in depths:
+                return depths[node]
+            if visiting is None:
+                visiting = set()
+            if node in visiting:
+                raise ValueError("Tactic source ranges form a containment cycle")
+            visiting.add(node)
+            parent = parent_by_id.get(node)
+            depth = depth_for(parent, visiting) + 1 if parent else 1
+            visiting.remove(node)
+            depths[node] = depth
+            return depth
+
+        for node in inference_ids:
+            depth_for(node)
+
+        for source, target, edge in list(self.graph.edges(data=True)):
+            if edge.get("kind") in {"contains", "next_step"}:
+                self.graph.remove_edge(source, target)
+
+        children_by_parent: dict[str, list[str]] = {}
+        siblings: dict[tuple[str, str], list[str]] = {}
+        for node in inference_ids:
+            data = self.graph.nodes[node]
+            parent = parent_by_id.get(node)
+            data["parent_inference"] = parent
+            data["depth"] = depths[node]
+            data["depth_origin"] = (
+                "lean_infotree"
+                if data.get("hierarchy_origin") == "lean_infotree"
+                else "heuristic"
+            )
+            if parent:
+                children_by_parent.setdefault(parent, []).append(node)
+            if parent:
+                self.graph.add_edge(parent, node, kind="contains")
+            siblings.setdefault((str(data.get("scope_id", "root")), parent or "root"), []).append(node)
+
+        def source_order(node: str) -> tuple[int, int, int, int, str]:
+            value = ranges[node]
+            if value:
+                start = value["start"]
+                end = value["end"]
+                return (
+                    start["line"],
+                    start["column"],
+                    end["line"],
+                    end["column"],
+                    node,
+                )
+            return (10**9, int(self.graph.nodes[node].get("ordinal", 0)), 0, 0, node)
+
+        for sibling_ids in siblings.values():
+            sibling_ids.sort(key=source_order)
+            for ordinal, node in enumerate(sibling_ids, start=1):
+                self.graph.nodes[node]["ordinal"] = ordinal
+                self.graph.nodes[node]["ordinal_origin"] = "heuristic"
+            for previous, current in zip(sibling_ids, sibling_ids[1:]):
+                self.graph.add_edge(previous, current, kind="next_step")
+
+        wrapper_ids = set()
+        for node in inference_ids:
+            data = self.graph.nodes[node]
+            tactic_text = str(data.get("tactic_text", ""))
+            syntax_kind = str(data.get("syntax_kind", ""))
+            if not _is_wrapper_tactic(tactic_text, syntax_kind):
+                continue
+            is_have_wrapper = bool(
+                re.match(r"^(?:have|suffices|obtain)\b.*:=\s*by\b", tactic_text, re.DOTALL)
+            )
+            if is_have_wrapper and not children_by_parent.get(node):
+                continue
+            wrapper_ids.add(node)
+        for node in wrapper_ids:
+            data = self.graph.nodes[node]
+            syntax_kind = str(data.get("syntax_kind", ""))
+            tactic_text = str(data.get("tactic_text", ""))
+            if _is_trivial_wrapper(tactic_text, syntax_kind):
+                data["justification_type"] = "wrapper"
+                data["is_trivial"] = True
+                data["role"] = "wrapper"
+                data["main_line"] = False
+                data["importance"] = 0.01
+        for node in inference_ids:
+            data = self.graph.nodes[node]
+            justification = str(data.get("justification_type", ""))
+            tactic_text = str(data.get("tactic_text", ""))
+            rewrites, rewrite_consts = self._rewrite_data(
+                tactic_text,
+                justification,
+                metadata,
+                reference_payloads.get(node, {}).get("ident_refs"),
+            )
+            data["rewrites"] = rewrites
+            consts_by_name = {
+                const["name"]: const
+                for const in data.get("used_consts", [])
+                if isinstance(const, dict) and const.get("name")
+            }
+            consts_by_name.update(
+                {const["name"]: const for const in rewrite_consts}
+            )
+            data["used_consts"] = [
+                consts_by_name[name] for name in sorted(consts_by_name)
+            ]
+
+        def subtree_symbols(
+            node: str,
+            visited: set[str],
+        ) -> tuple[dict[str, dict], set[str]]:
+            if node in visited:
+                return {}, set()
+            visited.add(node)
+            node_data = self.graph.nodes[node]
+            consts = {
+                const["name"]: const
+                for const in node_data.get("used_consts", [])
+                if isinstance(const, dict) and const.get("name")
+            }
+            fvars = {
+                str(value) for value in node_data.get("used_fvars", []) if value
+            }
+            for child in children_by_parent.get(node, []):
+                child_consts, child_fvars = subtree_symbols(child, visited)
+                consts.update(child_consts)
+                fvars.update(child_fvars)
+            return consts, fvars
+
+        def externally_visible_fvars(parent: str, values: set[str]) -> set[str]:
+            descendant_nodes: set[str] = set()
+            pending = list(children_by_parent.get(parent, []))
+            while pending:
+                descendant = pending.pop()
+                if descendant in descendant_nodes:
+                    continue
+                descendant_nodes.add(descendant)
+                pending.extend(children_by_parent.get(descendant, []))
+            locally_produced_claims = {
+                target
+                for source, target, edge in self.graph.edges(data=True)
+                if source in descendant_nodes
+                and edge.get("kind") == "conclusion"
+                and self.graph.nodes[target].get("kind") == "claim"
+            }
+            parent_scope = str(
+                self.graph.nodes[parent].get("scope_id") or "root"
+            )
+            return {
+                claim_id
+                for claim_id in values
+                if claim_id not in locally_produced_claims
+                and (
+                    not self.graph.has_node(claim_id)
+                    or self.graph.nodes[claim_id].get("kind") != "claim"
+                    or str(self.graph.nodes[claim_id].get("scope_id") or "root")
+                    == parent_scope
+                )
+            }
+
+        for node in sorted(wrapper_ids, key=lambda item: depths[item], reverse=True):
+            data = self.graph.nodes[node]
+            child_ids = children_by_parent.get(node, [])
+            if child_ids:
+                data["proof_term_pretty"] = None
+                data["subproof_term_size"] = 0
+            consts_by_name: dict[str, dict] = {}
+            fvars: set[str] = set()
+            for child in child_ids:
+                child_consts, child_fvars = subtree_symbols(child, set())
+                consts_by_name.update(child_consts)
+                fvars.update(child_fvars)
+            fvars = externally_visible_fvars(node, fvars)
+            data["contains_consts"] = [
+                consts_by_name[name] for name in sorted(consts_by_name)
+            ]
+            data["contains_fvars"] = sorted(fvars)
+
+        calc_parent_ids = {
+            parent
+            for parent, child_ids in children_by_parent.items()
+            if any(
+                self.graph.nodes[child].get("syntax_kind") == "Lean.calcStep"
+                for child in child_ids
+            )
+        }
+        for node in calc_parent_ids:
+            data = self.graph.nodes[node]
+            data["used_fvars"] = sorted(
+                externally_visible_fvars(node, set(data.get("used_fvars", [])))
+            )
+
+        final_goal_ids = [
+            node for node, data in self.graph.nodes(data=True)
+            if data.get("kind") == "claim" and data.get("role") == "final_goal"
+        ]
+        final_goal_id = final_goal_ids[0] if len(final_goal_ids) == 1 else None
+        if final_goal_id:
+            hierarchy_graph = nx.DiGraph()
+            hierarchy_graph.add_nodes_from(inference_ids)
+            hierarchy_graph.add_edges_from(
+                (source, target)
+                for source, target, edge in self.graph.edges(data=True)
+                if edge.get("kind") == "contains"
+            )
+            candidates = [
+                source
+                for source, target, edge in self.graph.in_edges(final_goal_id, data=True)
+                if edge.get("kind") == "conclusion" and source in inference_set
+            ]
+            candidate_set = set(candidates)
+            leaf_candidates = [
+                candidate
+                for candidate in candidates
+                if not any(
+                    descendant in candidate_set
+                    for descendant in nx.descendants(hierarchy_graph, candidate)
+                )
+            ]
+            if leaf_candidates:
+                chosen = max(
+                    leaf_candidates,
+                    key=lambda node: (
+                        depths.get(node, 1),
+                        source_order(node),
+                        int(self.graph.nodes[node].get("ordinal", 0)),
+                    ),
+                )
+                final_scope = str(
+                    self.graph.nodes[final_goal_id].get("scope_id") or "root"
+                )
+                later_outer_steps = [
+                    node
+                    for node in inference_ids
+                    if parent_by_id.get(node) is None
+                    and str(self.graph.nodes[node].get("scope_id") or "root")
+                    == final_scope
+                    and node != chosen
+                    and not nx.has_path(hierarchy_graph, node, chosen)
+                    and source_order(node) > source_order(chosen)
+                ]
+                if later_outer_steps:
+                    chosen = max(later_outer_steps, key=source_order)
+                    self.graph.add_edge(chosen, final_goal_id, kind="conclusion")
+                for source in candidates:
+                    if source != chosen:
+                        self.graph.remove_edge(source, final_goal_id)
+
+        for node in inference_ids:
+            data = self.graph.nodes[node]
+            if node in wrapper_ids or node in calc_parent_ids:
+                for source, target, edge in list(self.graph.in_edges(node, data=True)):
+                    if edge.get("kind") == "premise" and self.graph.nodes[source].get("kind") == "claim":
+                        self.graph.remove_edge(source, node)
+                for claim_id in data.get("used_fvars", []):
+                    if self.graph.has_node(claim_id):
+                        self.graph.add_edge(claim_id, node, kind="premise")
+            for source, target, edge in list(self.graph.out_edges(node, data=True)):
+                if edge.get("kind") == "refs":
+                    self.graph.remove_edge(node, target)
+            payload = reference_payloads.get(node, {"tactic_text": data.get("tactic_text", "")})
+            self._add_reference_edges(
+                node,
+                payload,
+                data.get("used_consts", []),
+                metadata,
+            )
+
+        contains_graph = nx.DiGraph()
+        contains_graph.add_nodes_from(inference_ids)
+        contains_graph.add_edges_from(
+            (source, target)
+            for source, target, edge in self.graph.edges(data=True)
+            if edge.get("kind") == "contains"
+        )
+        for node in inference_ids:
+            data = self.graph.nodes[node]
+            data["subproof_step_count"] = len(nx.descendants(contains_graph, node))
+            if data.get("is_trivial") and data.get("justification_type") == "wrapper":
+                data["role"] = "wrapper"
+                data["main_line"] = False
+                data["importance"] = 0.01
+            else:
+                data["main_line"] = data.get("role") == "main_line"
+
+        final_goal_id = final_goal_ids[0] if len(final_goal_ids) == 1 else None
+        if final_goal_id:
+            goal_importance = float(self.graph.nodes[final_goal_id].get("importance", 0.0))
+            for _node, data in self.graph.nodes(data=True):
+                if data.get("kind") == "claim" and data.get("role") in {"variable", "assumption"}:
+                    data["importance"] = min(
+                        float(data.get("importance", 0.0)),
+                        max(0.0, goal_importance - 0.01),
+                    )
 
     def _add_claim(
         self,
@@ -353,6 +957,41 @@ class ProofClaimGraph:
         final_statement = _clean_statement(
             statement_context.get("goal_pretty") or type_pretty
         )
+        root_binders: list[dict] = []
+        for _row_id, payload_json in tactic_rows:
+            try:
+                payload = json.loads(payload_json)
+            except (TypeError, json.JSONDecodeError):
+                continue
+            if payload.get("is_root_tactic") or payload.get("parent_tactic_id") is None:
+                goals = payload.get("goals_before") or []
+                if goals:
+                    locals_ = goals[0].get("locals", []) or []
+                    marked = [local for local in locals_ if local.get("is_binder_of_decl")]
+                    if marked:
+                        root_binders = marked
+                if root_binders and goals:
+                    root_target = goals[0].get("target_pretty")
+                    if root_target and ":" not in final_statement[:1]:
+                        final_statement = _clean_statement(root_target)
+                    break
+        if root_binders:
+            context_variables = []
+            context_assumptions = []
+            for local in root_binders:
+                entry = {
+                    "name": local.get("user_name") or local.get("name", ""),
+                    "user_name": local.get("user_name") or local.get("name", ""),
+                    "fvar_id": local.get("fvar_id"),
+                    "type_pretty": local.get("type_pretty", ""),
+                    "type_expr_id": local.get("type_expr_id"),
+                    "inaccessible_name": local.get("inaccessible_name", False),
+                    "is_let": local.get("is_let", False),
+                }
+                if local.get("is_prop"):
+                    context_assumptions.append(entry)
+                else:
+                    context_variables.append(entry)
         fallback_variables: list[tuple[str, str]] = []
         fallback_assumptions: list[str] = []
         if not context_variables and not context_assumptions and type_pretty.startswith("∀"):
@@ -474,6 +1113,7 @@ class ProofClaimGraph:
         known_declarations = known_declarations or {}
         term_records = term_records or []
         source_lines = source_text.splitlines()
+        reference_payloads: dict[str, dict] = {}
 
         def claim_visible(claim_id: str, scope_id: str) -> bool:
             claim_scope = str(self.graph.nodes[claim_id].get("scope_id", "root"))
@@ -670,10 +1310,28 @@ class ProofClaimGraph:
                         step_status = "partial"
                         partial_reason = "unmapped_fvar"
                         all_complete = False
-                step_consts = self.used_consts(
-                    {"used_consts": term_record.get("used_consts", []) if term_record else []},
-                    known_declarations,
-                )
+                step_consts_map = {
+                    const["name"]: const
+                    for const in self.used_consts(
+                        {"used_consts": term_record.get("used_consts", []) if term_record else []},
+                        known_declarations,
+                    )
+                }
+                row_ident_refs: list[dict] = []
+                for candidate_name in re.findall(
+                    r"(?<![\w.])[A-Za-z_][\w']*(?:\.[A-Za-z_][\w']*)*",
+                    str(row.get("rhs_text", "")),
+                ):
+                    resolved = self._resolve_const_name(candidate_name, known_declarations)
+                    if not resolved:
+                        continue
+                    row_ident_refs.append({"ident_text": candidate_name, "resolved_const": resolved})
+                    for const in self.used_consts(
+                        {"used_consts": [resolved]},
+                        known_declarations,
+                    ):
+                        step_consts_map[const["name"]] = const
+                step_consts = [step_consts_map[name] for name in sorted(step_consts_map)]
                 self.graph.add_node(
                     child_id,
                     kind="inference",
@@ -726,6 +1384,10 @@ class ProofClaimGraph:
                     importance=0.4,
                     role="side_claim",
                 )
+                reference_payloads[child_id] = {
+                    "tactic_text": code,
+                    "ident_refs": row_ident_refs,
+                }
                 # Calc rows are ordered child inferences, not hierarchy children:
                 # linking a containing inference back through contains would create
                 # a cycle with the final logical premise chain.
@@ -741,83 +1403,112 @@ class ProofClaimGraph:
                         kind="next_step",
                     )
                 child_inference_ids.append(child_id)
-                for const in step_consts:
-                    metadata = known_declarations.get(const["name"])
-                    if metadata is None:
-                        self.graph.nodes[child_id]["status"] = "partial"
-                        self.graph.nodes[child_id]["partial_reason"] = "missing_const_metadata"
-                        all_complete = False
-                        continue
-                    is_project = bool(metadata.get("project", False))
-                    ref_id = (
-                        f"decl:{self.project_id}:{const['name']}"
-                        if is_project
-                        else f"decl:external:{const['name']}"
-                    )
-                    if not self.graph.has_node(ref_id):
-                        self.graph.add_node(
-                            ref_id,
-                            kind="decl",
-                            name=const["name"],
-                            target_role=const["target_role"],
-                            declaration_kind=metadata.get("kind", "unknown"),
-                            module=metadata.get("module"),
-                            statement_pretty=metadata.get("statement_pretty")
-                            or metadata.get("type_pretty")
-                            or "",
-                            docstring=metadata.get("docstring"),
-                            origin="lean_env",
-                            range=None,
-                            range_origin="none",
-                            project=is_project,
-                            external=not is_project,
-                        )
-                    ident_refs = payload.get("ident_refs", [])
-                    authored_names = {
-                        item.get("resolved_const")
-                        for item in ident_refs
-                        if isinstance(item, dict)
-                    }
-                    tactic_text = str(payload.get("tactic_text") or "")
-                    provenance = (
-                        "authored"
-                        if const["name"] in authored_names
-                        else "automation_default"
-                        if any(name in tactic_text for name in ("simp", "rw", "omega", "norm_cast", "push_cast"))
-                        else "elaborated"
-                    )
-                    self.graph.add_edge(child_id, ref_id, kind="refs", provenance=provenance)
-
             return claim_ids, all_complete
 
+
+        all_payload_by_record: dict[int, dict] = {}
+        for _row_id, payload_json in tactic_rows:
+            try:
+                payload = json.loads(payload_json)
+            except (TypeError, json.JSONDecodeError):
+                continue
+            record_key = payload.get("record_index", payload.get("ordinal", -1))
+            all_payload_by_record[int(record_key)] = payload
+        tactic_children: dict[int, list[int]] = {}
+        for record_key, payload in all_payload_by_record.items():
+            parent = payload.get("parent_tactic_id")
+            if parent is not None:
+                tactic_children.setdefault(int(parent), []).append(record_key)
+
+        def descendant_ident_refs(record_key: int) -> list[dict]:
+            collected: list[dict] = []
+            stack = [record_key]
+            seen_keys: set[int] = set()
+            while stack:
+                current = stack.pop()
+                if current in seen_keys:
+                    continue
+                seen_keys.add(current)
+                payload = all_payload_by_record.get(current)
+                if payload:
+                    for item in payload.get("ident_refs", []) or []:
+                        if isinstance(item, dict):
+                            collected.append(item)
+                stack.extend(tactic_children.get(current, []))
+            return collected
 
         selected_steps = []
         for row_id, payload_json in tactic_rows:
             payload = json.loads(payload_json)
             if payload.get("status") != "dead" and payload.get("synthetic_syntax") is not True:
+                record_key = int(payload.get("record_index", payload.get("ordinal", -1)))
+                own_refs = list(payload.get("ident_refs", []) or [])
+                seen_ref_keys = {
+                    (item.get("ident_text"), item.get("resolved_const"), item.get("resolved_fvar"), str(item.get("range")))
+                    for item in own_refs if isinstance(item, dict)
+                }
+                for item in descendant_ident_refs(record_key):
+                    key = (item.get("ident_text"), item.get("resolved_const"), item.get("resolved_fvar"), str(item.get("range")))
+                    if key not in seen_ref_keys:
+                        seen_ref_keys.add(key)
+                        own_refs.append(item)
+                payload["ident_refs"] = own_refs
                 selected_steps.append((row_id, payload))
         step_ranges = [
             _normalize_range(payload.get("range"))
             for _, payload in selected_steps
         ]
+        selected_by_record = {
+            int(payload.get("record_index", payload.get("ordinal", -1))): index
+            for index, (_, payload) in enumerate(selected_steps)
+        }
+        all_by_record = {}
+        for _, payload_json in tactic_rows:
+            payload = json.loads(payload_json)
+            record_key = payload.get("record_index", payload.get("ordinal", -1))
+            all_by_record[int(record_key)] = payload
         parent_indices: dict[int, int] = {}
         step_depths: dict[int, int] = {}
+        hierarchy_origins: dict[int, str] = {}
+        for index, (_, payload) in enumerate(selected_steps):
+            parent_tactic = payload.get("parent_tactic_id")
+            if parent_tactic is not None:
+                candidate = int(parent_tactic)
+                seen_nodes: set[int] = set()
+                while candidate not in selected_by_record and candidate in all_by_record and candidate not in seen_nodes:
+                    seen_nodes.add(candidate)
+                    next_parent = all_by_record[candidate].get("parent_tactic_id")
+                    if next_parent is None:
+                        break
+                    candidate = int(next_parent)
+                if candidate in selected_by_record and selected_by_record[candidate] != index:
+                    parent_indices[index] = selected_by_record[candidate]
+                    hierarchy_origins[index] = "lean_infotree"
+                    continue
         for index, range_value in enumerate(step_ranges):
+            if index in parent_indices:
+                continue
             if not range_value:
                 step_depths[index] = 1
+                hierarchy_origins.setdefault(index, "heuristic")
                 continue
             start = range_value["start"]
             end = range_value["end"]
             enclosing = []
             for candidate, outer in enumerate(step_ranges):
-                if candidate == index or not outer:
+                if candidate == index or not outer or candidate in parent_indices:
                     continue
                 outer_start = outer["start"]
                 outer_end = outer["end"]
                 if (
                     (outer_start["line"], outer_start["column"]) <= (start["line"], start["column"])
                     and (outer_end["line"], outer_end["column"]) >= (end["line"], end["column"])
-                    and (outer_end["line"], outer_end["column"]) > (end["line"], end["column"])
+                    and (
+                        (outer_start["line"], outer_start["column"])
+                        < (start["line"], start["column"])
+                        or (outer_end["line"], outer_end["column"])
+                        > (end["line"], end["column"])
+                    )
                 ):
                     span = (
                         (outer_end["line"] - outer_start["line"]) * 1_000_000
@@ -826,8 +1517,10 @@ class ProofClaimGraph:
                     enclosing.append((span, candidate))
             if enclosing:
                 parent_indices[index] = min(enclosing)[1]
+                hierarchy_origins[index] = "heuristic"
             else:
                 step_depths[index] = 1
+                hierarchy_origins[index] = "heuristic"
 
         def resolve_depth(index: int, visiting: set[int] | None = None) -> int:
             if index in step_depths:
@@ -943,6 +1636,10 @@ class ProofClaimGraph:
                         claim_role="assumption",
                     )
 
+            is_pattern_tactic = (
+                justification in {"intro", "case_split", "induction"}
+                or bool(re.match(r"^(?:obtain|rintro|rcases|cases|intro|intros)\b", tactic_text))
+            )
             for goal in payload.get("goals_after", []) or []:
                 for local in goal.get("locals", []) or []:
                     local_id = str(local.get("fvar_id", ""))
@@ -953,9 +1650,13 @@ class ProofClaimGraph:
                             inference_id=inference_id,
                             scope_id=scope_id,
                             range_value=range_value,
+                            claim_role="assumption" if is_pattern_tactic else "intermediate",
                         )
                         if claim_id:
                             new_claim_ids.append(claim_id)
+                            if is_pattern_tactic:
+                                self.graph.nodes[claim_id]["pattern_variable"] = True
+                                self.graph.nodes[claim_id]["pattern_of"] = inference_id
                     else:
                         map_local_fvar(
                             local,
@@ -990,6 +1691,7 @@ class ProofClaimGraph:
                         claim_names[name] = claim_id
 
             used_fvars: list[str] = []
+            mentioned_vars: list[str] = []
             unmapped = False
             raw_used_fvars = payload.get("used_fvars", []) or []
             if not raw_used_fvars:
@@ -1003,10 +1705,17 @@ class ProofClaimGraph:
                     fvar_id = str(raw_fvar.get("fvar_id", ""))
                     user_name = str(raw_fvar.get("user_name", ""))
                     claim_id = fvar_claim_ids.get(fvar_id) or claim_names.get(user_name)
+                    is_premise_fvar = bool(
+                        raw_fvar.get("is_prop", True) or raw_fvar.get("is_let", False)
+                    )
                     if claim_id and claim_id in new_claim_ids:
                         continue
                     if claim_id and claim_visible(claim_id, scope_id):
-                        used_fvars.append(claim_id)
+                        claim_role = str(self.graph.nodes[claim_id].get("role", ""))
+                        if is_premise_fvar and claim_role not in {"variable"}:
+                            used_fvars.append(claim_id)
+                        else:
+                            mentioned_vars.append(claim_id)
                     elif claim_id:
                         unmapped = True
                     elif fvar_id:
@@ -1017,7 +1726,11 @@ class ProofClaimGraph:
                     if claim_id and claim_id in new_claim_ids:
                         continue
                     if claim_id and claim_visible(claim_id, scope_id):
-                        used_fvars.append(claim_id)
+                        claim_role = str(self.graph.nodes[claim_id].get("role", ""))
+                        if claim_role == "variable":
+                            mentioned_vars.append(claim_id)
+                        else:
+                            used_fvars.append(claim_id)
                     elif claim_id:
                         unmapped = True
                     elif name:
@@ -1028,8 +1741,36 @@ class ProofClaimGraph:
                 partial_reason = "unmapped_fvar"
             if status == "partial" and not partial_reason:
                 partial_reason = "incomplete_assignment"
+            if justification == "other" and not partial_reason:
+                partial_reason = "unclassified_tactic"
 
             used_consts = self.used_consts(payload, known_declarations)
+            rewrites, rewrite_consts = self._rewrite_data(
+                tactic_text,
+                justification,
+                known_declarations,
+                payload.get("ident_refs"),
+            )
+            consts_by_name = {const["name"]: const for const in used_consts}
+            consts_by_name.update(
+                {const["name"]: const for const in rewrite_consts}
+            )
+            for ident_ref in payload.get("ident_refs", []) or []:
+                if not isinstance(ident_ref, dict):
+                    continue
+                resolved = ident_ref.get("resolved_const")
+                if not resolved:
+                    continue
+                if str(resolved) in consts_by_name:
+                    continue
+                for const in self.used_consts(
+                    {"used_consts": [resolved]},
+                    known_declarations,
+                ):
+                    consts_by_name[const["name"]] = const
+            used_consts = [
+                consts_by_name[name] for name in sorted(consts_by_name)
+            ]
             safe_proof_term = assignment_text
             if any(token in safe_proof_term for token in ("_fvar.", "?m.", "_uniq.")):
                 safe_proof_term = ""
@@ -1051,9 +1792,12 @@ class ProofClaimGraph:
                 range_origin="lean" if range_value else "none",
                 used_consts=used_consts,
                 used_fvars=sorted(set(used_fvars)),
+                mentions=sorted(set(mentioned_vars)),
                 closed_by_automation=justification.startswith("automation:"),
                 status=status,
                 partial_reason=partial_reason,
+                parent_tactic_id=payload.get("parent_tactic_id"),
+                record_index=payload.get("record_index", payload.get("ordinal")),
                 proof_term_pretty=safe_proof_term or None,
                 expr_id=direct_expr_ids[0] if direct_expr_ids else f"expr:{self.project_id}:{inference_id}",
                 origin="lean_infotree",
@@ -1063,17 +1807,13 @@ class ProofClaimGraph:
                     re.match(r"^exact\s+[A-Za-z_][A-Za-z0-9_]*$", tactic_text)
                 ),
                 is_trivial_origin="heuristic",
-                rewrites=(
-                    _rewrite_entries(tactic_text)
-                    if justification == "rewrite"
-                    else []
-                ),
+                rewrites=rewrites,
                 subproof_step_count=1,
                 subproof_term_size=len(assignment_text),
                 fan_out=0,
                 depth=depth,
                 depth_origin=(
-                    "lean_infotree" if payload.get("depth") is not None else "heuristic"
+                    "lean_infotree" if hierarchy_origins.get(step_index) == "lean_infotree" else "heuristic"
                 ),
                 ordinal=sibling_ordinal,
                 ordinal_origin="heuristic",
@@ -1087,14 +1827,11 @@ class ProofClaimGraph:
                     else None
                 ),
                 parent_inference=parent_inference,
-                hierarchy_origin=(
-                    "lean_infotree"
-                    if payload.get("parent_inference") is not None
-                    else "heuristic"
-                ),
+                hierarchy_origin=hierarchy_origins.get(step_index, "heuristic"),
                 role="main_line",
                 importance=0.5,
             )
+            reference_payloads[inference_id] = payload
 
             if justification == "calc":
                 calc_claims, calc_complete = add_calc_substeps(
@@ -1122,51 +1859,35 @@ class ProofClaimGraph:
                 for claim_id in set(used_fvars):
                     if claim_id != decl_id:
                         self.graph.add_edge(claim_id, inference_id, kind="premise")
+            if mentioned_vars:
+                for claim_id in set(mentioned_vars):
+                    if claim_id != decl_id and not self.graph.has_edge(claim_id, inference_id):
+                        self.graph.add_edge(claim_id, inference_id, kind="mentions")
             for claim_id in sorted(set(new_claim_ids)):
                 self.graph.add_edge(inference_id, claim_id, kind="conclusion")
+            subgoal_claim_id: str | None = None
+            if not new_claim_ids and payload.get("goals_after"):
+                goal_after = payload["goals_after"][0]
+                target_statement = _clean_statement(str(goal_after.get("target_pretty", "")))
+                if target_statement:
+                    subgoal_claim_id = (
+                        f"claim:{self.project_id}:{self.decl_name}:subgoal:{inference_count}"
+                    )
+                    self._add_claim(
+                        subgoal_claim_id,
+                        role="subgoal",
+                        user_name="",
+                        statement=target_statement,
+                        range_value=range_value,
+                        introduced_by=inference_id,
+                        origin="lean_infotree",
+                        scope_id=scope_id,
+                        type_expr_id=goal_after.get("target_expr_id"),
+                    )
+                    self.graph.nodes[subgoal_claim_id]["goal_after_of"] = inference_id
+                    self.graph.add_edge(inference_id, subgoal_claim_id, kind="conclusion")
             if payload.get("goals_after") == [] and not new_claim_ids:
                 self.graph.add_edge(inference_id, decl_id, kind="conclusion")
-
-            for const in used_consts:
-                name = const["name"]
-                metadata = known_declarations.get(name)
-                if metadata is None:
-                    status = "partial"
-                    self.graph.nodes[inference_id]["status"] = status
-                    self.graph.nodes[inference_id]["partial_reason"] = "missing_const_metadata"
-                    continue
-                is_project = bool(metadata.get("project", False))
-                ref_id = (
-                    f"decl:{self.project_id}:{name}"
-                    if is_project
-                    else f"decl:external:{name}"
-                )
-                if not self.graph.has_node(ref_id):
-                    self.graph.add_node(
-                        ref_id,
-                        kind="decl",
-                        name=name,
-                        target_role=const["target_role"],
-                        declaration_kind=metadata.get("kind", const.get("kind", "unknown")),
-                        module=metadata.get("module", const.get("module")),
-                        statement_pretty=metadata.get("statement_pretty")
-                        or metadata.get("type_pretty")
-                        or const.get("statement_pretty", ""),
-                        docstring=metadata.get("docstring", const.get("docstring")),
-                        origin="lean_env",
-                        range=None,
-                        range_origin="none",
-                        project=is_project,
-                        external=not is_project,
-                    )
-                ident_refs = payload.get("ident_refs", []) if isinstance(payload, dict) else []
-                authored_names = {
-                    item.get("resolved_const")
-                    for item in ident_refs
-                    if isinstance(item, dict)
-                }
-                provenance = "authored" if const["name"] in authored_names else "elaborated"
-                self.graph.add_edge(inference_id, ref_id, kind="refs", provenance=provenance)
 
             if parent_inference and self.graph.has_node(parent_inference):
                 self.graph.add_edge(parent_inference, inference_id, kind="contains")
@@ -1174,6 +1895,147 @@ class ProofClaimGraph:
             if previous_inference:
                 self.graph.add_edge(previous_inference, inference_id, kind="next_step")
             previous_by_scope[sibling_key] = inference_id
+
+        step_index_by_inference = {
+            inference_ids[index]: index for index in range(len(selected_steps))
+        }
+        for node_id, node_data in list(self.graph.nodes(data=True)):
+            if node_data.get("kind") != "claim" or node_data.get("role") != "subgoal":
+                continue
+            parent_inference = node_data.get("goal_after_of")
+            parent_index = step_index_by_inference.get(parent_inference)
+            if parent_index is None:
+                continue
+            parent_scope = str(node_data.get("scope_id", "root"))
+            has_consumer = any(
+                edge.get("kind") == "premise"
+                for _source, _target, edge in self.graph.out_edges(node_id, data=True)
+            )
+            if has_consumer:
+                continue
+            candidate = None
+            for index in range(parent_index + 1, len(selected_steps)):
+                candidate_id = inference_ids[index]
+                candidate_data = self.graph.nodes[candidate_id]
+                candidate_scope = str(candidate_data.get("scope_id", "root"))
+                if candidate_scope == parent_scope or candidate_scope.startswith(parent_scope + "/"):
+                    candidate = candidate_id
+                    break
+            if candidate is not None:
+                self.graph.add_edge(node_id, candidate, kind="premise")
+            else:
+                self.graph.remove_node(node_id)
+
+        # Ensure every non-technical inference has a conclusion (goal chain).
+        final_closer = None
+        for source, target, edge in self.graph.edges(data=True):
+            if edge.get("kind") == "conclusion" and target == decl_id:
+                final_closer = source
+                break
+        for inference_id, inference_data in list(self.graph.nodes(data=True)):
+            if inference_data.get("kind") != "inference":
+                continue
+            justification = str(inference_data.get("justification_type", ""))
+            tactic_text_local = str(inference_data.get("tactic_text", "")).strip()
+            if justification in {"context_setup", "wrapper"} or tactic_text_local.split(None, 1)[0] in {"first", "try", "focus", "case"}:
+                continue
+            has_conclusion = any(
+                edge.get("kind") == "conclusion"
+                for _source, _target, edge in self.graph.out_edges(inference_id, data=True)
+            )
+            if has_conclusion:
+                continue
+            statement = ""
+            for _row_id, payload_json in tactic_rows:
+                try:
+                    p = json.loads(payload_json)
+                except (TypeError, json.JSONDecodeError):
+                    continue
+                if int(p.get("record_index", p.get("ordinal", -1))) == int(
+                    inference_data.get("record_index", -1)
+                ):
+                    goals_before = p.get("goals_before") or []
+                    if goals_before:
+                        statement = _clean_statement(str(goals_before[0].get("target_pretty", "")))
+                    break
+            if not statement:
+                statement = final_statement
+            if not statement:
+                continue
+            claim_id = f"claim:{self.project_id}:{self.decl_name}:subgoal:{inference_id.rsplit(':', 1)[-1]}:extra"
+            if not self.graph.has_node(claim_id):
+                self._add_claim(
+                    claim_id,
+                    role="subgoal",
+                    user_name="",
+                    statement=statement,
+                    range_value=inference_data.get("range"),
+                    introduced_by=inference_id,
+                    origin="lean_infotree",
+                    scope_id=str(inference_data.get("scope_id", "root")),
+                    type_expr_id=None,
+                )
+                self.graph.nodes[claim_id]["goal_after_of"] = inference_id
+                self.graph.add_edge(inference_id, claim_id, kind="conclusion")
+            if final_closer and final_closer != inference_id:
+                self.graph.add_edge(claim_id, final_closer, kind="premise")
+
+        self._normalize_inference_graph(known_declarations, reference_payloads)
+
+        contains_pre = nx.DiGraph()
+        contains_pre.add_nodes_from(
+            node for node, data in self.graph.nodes(data=True)
+            if data.get("kind") == "inference"
+        )
+        contains_pre.add_edges_from(
+            (source, target)
+            for source, target, edge in self.graph.edges(data=True)
+            if edge.get("kind") == "contains"
+        )
+        final_closer_ids = [
+            source
+            for source, target, edge in self.graph.edges(data=True)
+            if edge.get("kind") == "conclusion" and target == decl_id
+        ]
+        final_closer_after = final_closer_ids[0] if final_closer_ids else None
+        for inference_id, inference_data in list(self.graph.nodes(data=True)):
+            if inference_data.get("kind") != "inference":
+                continue
+            justification = str(inference_data.get("justification_type", ""))
+            tactic_text_local = str(inference_data.get("tactic_text", "")).strip()
+            if justification in {"context_setup", "wrapper"} or tactic_text_local.split(None, 1)[0] in {"first", "try", "focus", "case"}:
+                inference_data["relevance_override"] = "technical"
+                continue
+            has_conclusion = any(
+                edge.get("kind") == "conclusion"
+                for _source, _target, edge in self.graph.out_edges(inference_id, data=True)
+            )
+            if has_conclusion:
+                continue
+            if final_closer_after and final_closer_after != inference_id and nx.has_path(
+                contains_pre, inference_id, final_closer_after
+            ):
+                inference_data["relevance_override"] = "technical"
+                continue
+            statement = str(final_statement or "")
+            if not statement:
+                continue
+            claim_id = f"claim:{self.project_id}:{self.decl_name}:subgoal:{inference_id.rsplit(':', 1)[-1]}:extra"
+            if not self.graph.has_node(claim_id):
+                self._add_claim(
+                    claim_id,
+                    role="subgoal",
+                    user_name="",
+                    statement=statement,
+                    range_value=inference_data.get("range"),
+                    introduced_by=inference_id,
+                    origin="lean_infotree",
+                    scope_id=str(inference_data.get("scope_id", "root")),
+                    type_expr_id=None,
+                )
+                self.graph.add_edge(inference_id, claim_id, kind="conclusion")
+            if final_closer_after and final_closer_after != inference_id:
+                self.graph.add_edge(claim_id, final_closer_after, kind="premise")
 
         logical_graph = nx.DiGraph()
         logical_graph.add_nodes_from(
@@ -1232,6 +2094,14 @@ class ProofClaimGraph:
             )
             data["importance_origin"] = "heuristic"
 
+        final_goal_importance = float(self.graph.nodes[decl_id].get("importance", 0.0))
+        for claim_id, data in self.graph.nodes(data=True):
+            if data.get("kind") == "claim" and data.get("role") in {"variable", "assumption"}:
+                data["importance"] = min(
+                    float(data.get("importance", 0.0)),
+                    max(0.0, final_goal_importance - 0.01),
+                )
+
         for inference_id, data in list(self.graph.nodes(data=True)):
             if data.get("kind") != "inference":
                 continue
@@ -1242,67 +2112,140 @@ class ProofClaimGraph:
                 and self.graph.nodes[target].get("kind") == "claim"
             })
             data["fan_out"] = fan_out
-            subproof_size = sum(
-                1
-                for child in nx.descendants(contains_graph, inference_id)
-                if not str(self.graph.nodes[child].get("justification_type", "")).startswith(
-                    "automation:"
+            subproof_size = len(nx.descendants(contains_graph, inference_id))
+            if data.get("is_trivial") and data.get("justification_type") == "wrapper":
+                role = "wrapper"
+                importance = 0.01
+                data["main_line"] = False
+            else:
+                role = (
+                    "case_branch"
+                    if data.get("scope_id") != "root"
+                    else "main_line"
+                    if inference_id in critical_nodes
+                    else "side_claim"
                 )
-            )
-            if not str(data.get("justification_type", "")).startswith("automation:"):
-                subproof_size += 1
-            role = (
-                "case_branch"
-                if data.get("scope_id") != "root"
-                else "main_line"
-                if inference_id in critical_nodes
-                else "side_claim"
-            )
+                importance = min(
+                    1.0,
+                    (0.45 if inference_id in critical_nodes else 0.0)
+                    + 0.25 * min(fan_out / 3, 1)
+                    + 0.2 * min((subproof_size + 1) / 5, 1)
+                    + 0.1 / (1 + int(data.get("depth", 1))),
+                )
             data["role"] = role
             data["role_origin"] = "heuristic"
-            data["importance"] = min(
-                1.0,
-                (0.45 if inference_id in critical_nodes else 0.0)
-                + 0.25 * min(fan_out / 3, 1)
-                + 0.2 * min(subproof_size / 5, 1)
-                + 0.1 / (1 + int(data.get("depth", 1))),
-            )
+            data["importance"] = importance
+            data["main_line"] = role == "main_line"
             data["importance_origin"] = "heuristic"
             data["subproof_step_count"] = subproof_size
             data["is_trivial_origin"] = "heuristic"
+            justification_type = str(data.get("justification_type", ""))
+            tactic_text = str(data.get("tactic_text", "")).strip()
+            if data.get("relevance_override") == "technical":
+                relevance = "technical"
+            elif justification_type in {"context_setup", "wrapper"}:
+                relevance = "technical"
+            elif justification_type == "automation:simp" and tactic_text.startswith("simp only"):
+                relevance = "technical"
+            elif justification_type == "intro" and tactic_text in {"intro", "intro _", "intros"}:
+                relevance = "technical"
+            elif justification_type.startswith("automation:"):
+                relevance = "supporting"
+            else:
+                relevance = "essential"
+            data["relevance"] = relevance
+            data["relevance_origin"] = "heuristic"
+            if relevance == "technical":
+                collapsed_into = data.get("parent_inference")
+                if not collapsed_into:
+                    siblings = [
+                        node for node in contains_graph.nodes
+                        if node != inference_id
+                        and self.graph.nodes[node].get("scope_id") == data.get("scope_id")
+                    ]
+                    collapsed_into = siblings[0] if siblings else decl_id
+                data["collapsed_into"] = collapsed_into
+            if relevance == "technical":
+                data["importance"] = min(importance, 0.05)
+            elif relevance == "supporting":
+                data["importance"] = min(importance, 0.35)
 
     def write(self, directory: Path) -> tuple[Path, Path]:
         directory.mkdir(parents=True, exist_ok=True)
-        json_path = directory / f"{self.decl_name.replace('.', '_')}.json"
-        graphml_path = directory / f"{self.decl_name.replace('.', '_')}.graphml"
-        data = {
-            "directed": True,
-            "project_id": self.project_id,
-            "decl_name": self.decl_name,
-            "schema_version": 3,
-            "edge_convention": "claim -> inference -> claim",
-            "nodes": [
-                {"id": node, **dict(attrs)}
-                for node, attrs in self.graph.nodes(data=True)
-                if attrs.get("kind") in {"claim", "inference"}
-            ],
-            "edges": [
-                {"source": source, "target": target, **dict(attrs)}
-                for source, target, attrs in self.graph.edges(data=True)
-            ],
-        }
-        json_path.write_text(json.dumps(data, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        base = self.decl_name.replace(".", "_")
+        json_path = directory / f"{base}.json"
+        full_path = directory / f"{base}.full.json"
+        graphml_path = directory / f"{base}.graphml"
+        nodes = [
+            {"id": node, **dict(attrs)}
+            for node, attrs in self.graph.nodes(data=True)
+            if attrs.get("kind") in {"claim", "inference"}
+        ]
+        all_edges = [
+            {"source": source, "target": target, **dict(attrs)}
+            for source, target, attrs in self.graph.edges(data=True)
+        ]
+        narrative_edges = []
+        for edge in all_edges:
+            kind = edge.get("kind")
+            if kind == "mentions":
+                continue
+            if kind == "refs":
+                target = str(edge.get("target", ""))
+                provenance = edge.get("provenance")
+                is_project_target = target.startswith(f"decl:{self.project_id}:")
+                if provenance != "authored" and not is_project_target:
+                    continue
+            narrative_edges.append(edge)
+
+        def payload(profile: str, edges: list[dict]) -> dict:
+            return {
+                "directed": True,
+                "project_id": self.project_id,
+                "decl_name": self.decl_name,
+                "schema_version": 3,
+                "profile": profile,
+                "edge_convention": self.graph.graph["edge_convention"],
+                "reference_filter": REFERENCE_FILTER,
+                "nodes": nodes,
+                "edges": edges,
+            }
+
+        json_path.write_text(
+            json.dumps(payload("narrative", narrative_edges), ensure_ascii=False, indent=2, sort_keys=True) + "\n",
+            encoding="utf-8",
+        )
+        full_path.write_text(
+            json.dumps(payload("full", all_edges), ensure_ascii=False, indent=2, sort_keys=True) + "\n",
+            encoding="utf-8",
+        )
         graphml_graph = nx.DiGraph()
-        graphml_graph.graph.update(self.graph.graph)
-        for node, attrs in self.graph.nodes(data=True):
+        graphml_graph.graph.update(
+            {
+                key: json.dumps(value) if isinstance(value, (dict, list)) else value
+                for key, value in self.graph.graph.items()
+            }
+        )
+        included_nodes = {node["id"] for node in nodes}
+        for node in nodes:
+            attrs = {key: value for key, value in node.items() if key != "id"}
             graphml_graph.add_node(
-                node,
+                node["id"],
                 **{
                     key: json.dumps(value) if isinstance(value, (dict, list)) else ("" if value is None else value)
                     for key, value in attrs.items()
                 },
             )
-        for source, target, attrs in self.graph.edges(data=True):
-            graphml_graph.add_edge(source, target, **attrs)
+        for edge in narrative_edges:
+            if edge["source"] in included_nodes and edge["target"] in included_nodes:
+                graphml_graph.add_edge(
+                    edge["source"],
+                    edge["target"],
+                    **{
+                        key: json.dumps(value) if isinstance(value, (dict, list)) else ("" if value is None else value)
+                        for key, value in edge.items()
+                        if key not in {"source", "target"}
+                    },
+                )
         nx.write_graphml(graphml_graph, graphml_path)
         return json_path, graphml_path

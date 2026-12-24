@@ -15,6 +15,7 @@ class Settings:
         self.max_archive_size = int(os.getenv("MAX_ARCHIVE_SIZE", str(500 * 1024 * 1024)))
         self.max_concurrent_jobs = int(os.getenv("MAX_CONCURRENT_JOBS", "2"))
         self.job_timeout = int(os.getenv("JOB_TIMEOUT", "1200"))
+        self.lean_reader_timeout = int(os.getenv("LEAN_READER_TIMEOUT", "7200"))
         self.lean_executable = os.getenv("LEAN_EXECUTABLE", "lean")
         self.lake_executable = os.getenv("LAKE_EXECUTABLE", "lake")
         self.elan_executable = os.getenv("ELAN_EXECUTABLE", "elan")

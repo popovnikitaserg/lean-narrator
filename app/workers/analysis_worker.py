@@ -20,22 +20,27 @@ class AnalysisWorker:
         self.queue: queue.Queue[str] = queue.Queue()
         self.pipeline = AnalysisPipeline()
         self.input_cache: dict[str, bytes] = {}
-        self._thread: threading.Thread | None = None
+        self._threads: list[threading.Thread] = []
         self._start_lock = threading.Lock()
 
     def start(self) -> None:
         with self._start_lock:
-            if self._thread and self._thread.is_alive():
-                return
-            self._recover()
-            self._thread = threading.Thread(
-                target=self._loop, name="analysis-worker", daemon=True
-            )
-            self._thread.start()
+            self._threads = [thread for thread in self._threads if thread.is_alive()]
+            if not self._threads:
+                self._recover()
+            worker_count = max(1, settings.max_concurrent_jobs)
+            for index in range(len(self._threads), worker_count):
+                thread = threading.Thread(
+                    target=self._loop,
+                    name=f"analysis-worker-{index + 1}",
+                    daemon=True,
+                )
+                self._threads.append(thread)
+                thread.start()
 
     @property
     def is_running(self) -> bool:
-        return self._thread is not None and self._thread.is_alive()
+        return any(thread.is_alive() for thread in self._threads)
 
     def _recover(self) -> None:
         with SessionLocal() as session:

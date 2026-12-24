@@ -63,12 +63,19 @@ class PassBExtractor:
                 continue
             log_event("pass_b_module_start", project_id=project_id, module=module)
             # store.clear_infotree_module(project_id, module)
+            dependency_files = sorted(
+                p
+                for p in root.rglob("*.lean")
+                if ".lake" not in p.parts and p != source
+            )
             cache_key = (
                 cache.key(
                     source=source,
                     toolchain=toolchain,
                     exporter=self.exporter,
                     pass_name="pass_b",
+                    dependency_files=dependency_files,
+                    lake_manifest=root / "lake-manifest.json",
                 )
                 if cache is not None
                 else None
@@ -96,6 +103,16 @@ class PassBExtractor:
                     elif kind in {"term", "macro"}:
                         store.put_infotree_record(project_id, module, record)
                         counts[kind] += 1
+                    elif kind == "warning":
+                        store.put_warning(
+                            project_id,
+                            module,
+                            record.get("declaration"),
+                            record.get("message", ""),
+                            record.get("severity", "warning"),
+                            record.get("kind", "other"),
+                            record.get("range"),
+                        )
                     elif kind == "error":
                         store.put_error(project_id, "declaration", module, record["message"])
                         counts["error"] += 1
@@ -189,44 +206,51 @@ class PassBExtractor:
                         cache_records,
                     )
 
-                # При ошибке exporter не заменяем старые данные.
-                if result.returncode == 0:
+                # При ошибке exporter старые данные модуля не удаляем,
+                # но уже прочитанные записи сохраняем, чтобы не терять частичный результат.
+                if result.returncode == 0 and not only_decl:
+                    store.clear_infotree_module(project_id, module)
 
-                    # Только теперь удаляем предыдущий результат.
-                    # Для выборочной декларации пока не удаляем весь модуль.
-                    if not only_decl:
-                        store.clear_infotree_module(project_id, module)
+                # Записываем результат завершившегося exporter (в том числе частичный).
+                for record in records:
+                    if only_decl and record.get("decl_name") not in {
+                        only_decl,
+                        "unknown",
+                    }:
+                        continue
 
-                    # Записываем результат успешно завершившегося exporter.
-                    for record in records:
-                        if only_decl and record.get("decl_name") not in {
-                            only_decl,
-                            "unknown",
-                        }:
-                            continue
+                    kind = record.get("record")
 
-                        kind = record.get("record")
-
-                        if kind == "tactic":
+                    if kind in {"tactic", "term", "macro"}:
+                        kind_label = record.get("record")
+                        if kind_label == "tactic":
                             store.put_tactic(project_id, module, record)
                             counts["tactic"] += 1
-
-                        elif kind in {"term", "macro"}:
+                        else:
                             store.put_infotree_record(project_id, module, record)
-                            counts[kind] += 1
+                            counts[kind_label] += 1
+                    elif kind == "warning":
+                        store.put_warning(
+                            project_id,
+                            module,
+                            record.get("declaration"),
+                            record.get("message", ""),
+                            record.get("severity", "warning"),
+                            record.get("kind", "other"),
+                            record.get("range"),
+                        )
+                    elif kind == "error":
+                        store.put_error(
+                            project_id,
+                            "declaration",
+                            module,
+                            record.get("message", "Unknown error"),
+                        )
+                        counts["error"] += 1
 
-                        elif kind == "error":
-                            store.put_error(
-                                project_id,
-                                "declaration",
-                                module,
-                                record.get("message", "Unknown error"),
-                            )
-                            counts["error"] += 1
-
+                if result.returncode == 0:
                     if cache is not None and cache_key:
                         cache.complete_stream(cache_key)
-
                 else:
                     if cache is not None and cache_key:
                         cache.abort_stream(cache_key)

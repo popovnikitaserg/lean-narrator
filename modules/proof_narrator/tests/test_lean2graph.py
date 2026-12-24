@@ -1,4 +1,5 @@
 """Переходник lean2graph → нарратор на синтетическом выводе lean2graph (tests/fixtures)."""
+import json
 import shutil
 import tempfile
 import unittest
@@ -60,6 +61,24 @@ class TestConvert(unittest.TestCase):
             aud = Audience.load_all(ROOT / "data" / "audiences.json")["student"]
             s = Storyteller(g, PhraseBank(ROOT / "data" / "phrasebank.json")).tell(aud)
             self.assertTrue(check_story(g, s).ok)
+
+    def test_schema_v3_graphs_are_accepted(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            run = Path(tmp) / "run"
+            shutil.copytree(RUN, run)
+            graph_files = [
+                run / "graphs" / "declaration_dag.full.json",
+                run / "graphs" / "proofs" / "OAI_ErdosDistinctDistances_elementary_card_bound.json",
+            ]
+            for path in graph_files:
+                data = json.loads(path.read_text(encoding="utf-8"))
+                data["schema_version"] = 3
+                path.write_text(
+                    json.dumps(data, ensure_ascii=False),
+                    encoding="utf-8",
+                )
+            raw, _ = convert(run, "elementary_card_bound", TEXTS)
+            self.assertIn("elementary_card_bound", {node["id"] for node in raw["nodes"]})
 
     def test_unknown_decl(self):
         with self.assertRaises(ValueError):

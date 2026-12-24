@@ -64,3 +64,47 @@ theorem shifted_type_uses_example (n : Nat) : shifted n = n := by
 
 theorem omega_aux_example (n : Nat) (h : n = 0) : n ≤ 0 := by
   omega
+
+-- Fixtures for extractor v3.
+theorem branch_have_example (p q : Prop) (h : p ∨ q) : p ∨ q := by
+  cases h with
+  | inl hp =>
+      have hp' : p := hp
+      exact Or.inl hp'
+  | inr hq =>
+      have hq' : q := hq
+      exact Or.inr hq'
+
+theorem rintro_obtain_example : ∀ p q : Prop, p ∧ q → q ∧ p := by
+  intro p q h
+  obtain ⟨hp, hq⟩ := h
+  exact ⟨hq, hp⟩
+
+theorem constructor_example (p q : Prop) (hp : p) (hq : q) : p ∧ q := by
+  constructor
+  · exact hp
+  · exact hq
+
+theorem dot_ident_example (p q : Prop) (h : p ∧ q) : p := by
+  have hp := h.left
+  exact hp
+
+theorem term_mode_inner_by_example (p : Prop) (hp : p) : p :=
+  (by exact hp)
+
+theorem transitive_sorry_example (p : Prop) : p := by
+  have h : p := by sorry
+  exact h
+
+theorem native_decide_example : 2 + 2 = 4 := by
+  native_decide
+
+theorem try_rollback_example (p : Prop) (hp : p) : p := by
+  first | exact hp | exact hp
+
+section
+variable {α : Type} (f : α → α)
+
+theorem variable_section_example (a : α) : f a = f a := by
+  rfl
+end

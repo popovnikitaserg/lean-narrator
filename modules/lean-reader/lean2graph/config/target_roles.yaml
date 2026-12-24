@@ -35,6 +35,11 @@ logic_infra:
   - of_eq_true
   - id
   - False.elim
+  - Ne
+  - Not
+  - rfl
+  - eq_self
+  - Exists.intro
 automation_internal:
   - Lean.Omega
   - Lean.Meta
@@ -43,3 +48,4 @@ automation_internal:
   - Mathlib.Tactic
   - Mathlib.Meta
   - Mathlib.Lean.Elab
+  - native_decide

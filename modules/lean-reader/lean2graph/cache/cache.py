@@ -8,8 +8,8 @@ from pathlib import Path
 
 
 class ModuleCache:
-    SCHEMA_VERSION = "m8-1"
-    STREAM_SCHEMA_VERSION = "pass-b-stream-v3"
+    SCHEMA_VERSION = "v3-1"
+    STREAM_SCHEMA_VERSION = "pass-b-stream-v4"
 
     def __init__(self, path: Path) -> None:
         path.parent.mkdir(parents=True, exist_ok=True)

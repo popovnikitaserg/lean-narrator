@@ -1,6 +1,7 @@
 from fastapi import APIRouter, HTTPException
 from pathlib import Path
 import json
+from typing import Literal
 
 from app.core.config import settings
 
@@ -35,12 +36,17 @@ def get_result(analysis_id: str):
         "narratives": narratives,
         "annotated": annotated,
         "trace": report.get("trace", {}),
+        "lean_validation": report.get("lean_validation"),
         "metadata": metadata,
     }
 
 
 @router.get("/api/v1/analyses/{analysis_id}/graph")
-def get_graph(analysis_id: str, declaration: str | None = None):
+def get_graph(
+    analysis_id: str,
+    declaration: str | None = None,
+    profile: Literal["full", "narrative"] = "full",
+):
     root = result_dir(analysis_id)
     converted = list((root / "narrative").glob("*.graph.json")) if (root / "narrative").is_dir() else []
     if declaration:
@@ -49,7 +55,10 @@ def get_graph(analysis_id: str, declaration: str | None = None):
     if converted:
         path = converted[0]
         return json.loads(path.read_text(encoding="utf-8"))
-    path = root / "graph" / "declaration_dag.full.json"
+    graph_dir = root / "graph"
+    path = graph_dir / f"declaration_dag.{profile}.json"
+    if not path.is_file() and profile == "narrative":
+        path = graph_dir / "declaration_dag.full.json"
     if not path.is_file():
         raise HTTPException(status_code=404, detail="Граф не найден")
     return json.loads(path.read_text(encoding="utf-8"))

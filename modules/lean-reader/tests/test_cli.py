@@ -375,8 +375,8 @@ def test_core_fixture_v2_regressions(tmp_path: Path) -> None:
     rewrite_nodes = [node for node in rewrite_steps if node.get("justification_type") == "rewrite"]
     assert len(rewrite_nodes) == 1
     assert rewrite_nodes[0]["rewrites"] == [
-        {"lemma": "h", "direction": "forward"},
-        {"lemma": "Nat.zero_add", "direction": "forward"},
+        {"lemma": "h", "direction": "forward", "kind": "lemma"},
+        {"lemma": "Nat.zero_add", "direction": "forward", "kind": "lemma"},
     ]
 
     calc = graph_for("calc_mixed_example")

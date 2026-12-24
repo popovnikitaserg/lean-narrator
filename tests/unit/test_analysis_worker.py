@@ -1,5 +1,6 @@
 import asyncio
 from io import BytesIO
+import threading
 from unittest.mock import MagicMock, Mock, patch
 
 from fastapi import UploadFile
@@ -76,6 +77,39 @@ def test_upload_ensures_worker_is_running_before_enqueue():
         response.analysis_id, "Main.lean", b"theorem t : True := trivial"
     )
     enqueue.assert_called_once_with(response.analysis_id, b"theorem t : True := trivial")
+
+
+def test_worker_starts_configured_number_of_consumers(monkeypatch):
+    monkeypatch.setattr(settings, "max_concurrent_jobs", 2)
+    entered = 0
+    entered_lock = threading.Lock()
+    both_entered = threading.Event()
+    release = threading.Event()
+
+    def loop():
+        nonlocal entered
+        with entered_lock:
+            entered += 1
+            if entered == 2:
+                both_entered.set()
+        release.wait(timeout=2)
+
+    with patch("app.workers.analysis_worker.AnalysisPipeline"):
+        worker = AnalysisWorker()
+    monkeypatch.setattr(worker, "_recover", Mock())
+    monkeypatch.setattr(worker, "_loop", loop)
+
+    worker.start()
+    try:
+        assert both_entered.wait(timeout=1)
+        assert worker.is_running
+        assert len(worker._threads) == 2
+        worker.start()
+        assert len(worker._threads) == 2
+    finally:
+        release.set()
+        for thread in worker._threads:
+            thread.join(timeout=1)
 
 
 def test_persist_input_uses_atomic_final_filename(tmp_path):

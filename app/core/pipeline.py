@@ -78,7 +78,18 @@ class AnalysisPipeline:
                 json.dumps(graph_payload, ensure_ascii=False, indent=2),
                 encoding="utf-8",
             )
+            narrative_graph_path = run_dir / "graphs" / "declaration_dag.narrative.json"
+            if narrative_graph_path.is_file():
+                (result_dir / "graph" / "declaration_dag.narrative.json").write_bytes(
+                    narrative_graph_path.read_bytes()
+                )
             trace = self.narrator.get_trace(narrative_dir)
+            validation_path = run_dir / "reports" / "validation.json"
+            lean_validation = (
+                json.loads(validation_path.read_text(encoding="utf-8"))
+                if validation_path.is_file()
+                else None
+            )
             (result_dir / "metadata.json").write_text(
                 json.dumps({
                     "analysis_id": analysis.id,
@@ -89,7 +100,11 @@ class AnalysisPipeline:
                 encoding="utf-8",
             )
             (result_dir / "report.json").write_text(
-                json.dumps({"trace": trace}, ensure_ascii=False, indent=2),
+                json.dumps(
+                    {"trace": trace, "lean_validation": lean_validation},
+                    ensure_ascii=False,
+                    indent=2,
+                ),
                 encoding="utf-8",
             )
 

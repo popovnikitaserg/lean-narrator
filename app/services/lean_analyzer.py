@@ -25,7 +25,7 @@ class LeanAnalyzerAdapter:
             sys.executable, "-m", "lean2graph", "analyze", str(environment.project_dir),
             "--out", str(out),
             "--scope", "project",
-            "--timeout-module", "300",
+            "--timeout-module", str(settings.job_timeout),
             "--timeout-decl", "60",
             "--mathlib-cache", "none",
             "--verbose",
@@ -40,11 +40,14 @@ class LeanAnalyzerAdapter:
                     cwd=LEAN_READER,
                     capture_output=True,
                     text=True,
-                    timeout=settings.job_timeout,
+                    timeout=settings.lean_reader_timeout,
                     env=self.environments.runtime_env(),
                 )
         except subprocess.TimeoutExpired as exc:
-            raise PipelineError("Превышено время выполнения Lean Reader") from exc
+            raise PipelineError(
+                "Превышено время выполнения Lean Reader "
+                f"({settings.lean_reader_timeout} с)"
+            ) from exc
         if completed.returncode != 0:
             detail = (completed.stderr or completed.stdout).strip()
             raise PipelineError(detail[-4000:] or "Lean Reader завершился с ошибкой")
@@ -54,6 +57,20 @@ class LeanAnalyzerAdapter:
             raise PipelineError("Lean Reader не создал run_manifest.json")
         manifest = json.loads(manifests[0].read_text(encoding="utf-8"))
         run_dir = manifests[0].parent
+        if manifest.get("status") != "built":
+            build_log_path = run_dir / "reports" / "build.log"
+            build_log = (
+                build_log_path.read_text(encoding="utf-8").strip()
+                if build_log_path.is_file()
+                else ""
+            )
+            detail = (
+                "Lean Reader project build failed "
+                f"(status: {manifest.get('status', 'unknown')})"
+            )
+            if build_log:
+                detail += f":\n{build_log[-4000:]}"
+            raise PipelineError(detail)
         return {
             "manifest": manifest,
             "run_dir": run_dir,

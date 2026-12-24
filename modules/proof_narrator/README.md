@@ -85,6 +85,13 @@ python -m narrator --lean2graph out/<project_id> --decl elementary_card_bound \
 
 Всё отброшенное и узлы без человеческого текста перечислены в `<теорема>.conversion.json`.
 
+Оба исходных графа публикуют одинаковый `reference_filter`: при сверке proof-`refs` с прямыми
+зависимостями теоремы исключаются роли `notation_infra`, `logic_infra`, `automation_internal`,
+перечисленные в `exclude_name_prefixes` обозначения Lean-инфраструктуры и имена,
+совпадающие с `exclude_name_patterns` (служебные `_proof_N` и `.eq_N`). Конвенции рёбер:
+доказательство `claim -> inference -> claim`, ссылки из шага `inference -> declaration`,
+зависимости объявлений `dependent -> dependency`.
+
 ### Проверено на настоящем графе
 
 Запуск lean2graph на `PolynomialIsolation.lean` (Lean 4.34.1, сборка прошла) лежит в урезанном виде в

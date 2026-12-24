@@ -1,14 +1,24 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "lean2graph/proof-claim/v2",
+  "$id": "lean2graph/proof-claim/v3",
   "type": "object",
-  "required": ["directed", "project_id", "decl_name", "schema_version", "edge_convention", "nodes", "edges"],
+  "required": ["directed", "project_id", "decl_name", "schema_version", "edge_convention", "reference_filter", "nodes", "edges"],
   "properties": {
     "directed": {"const": true},
     "project_id": {"type": "string", "minLength": 1},
     "decl_name": {"type": "string", "minLength": 1},
     "schema_version": {"type": "integer", "const": 3},
-    "edge_convention": {"const": "claim -> inference -> claim"},
+    "edge_convention": {"const": "proof: claim -> inference -> claim; refs: inference -> declaration; declaration dependencies: dependent -> dependency"},
+    "reference_filter": {
+      "type": "object",
+      "required": ["exclude_target_roles", "exclude_name_prefixes", "exclude_name_patterns"],
+      "properties": {
+        "exclude_target_roles": {"type": "array", "items": {"type": "string"}},
+        "exclude_name_prefixes": {"type": "array", "items": {"type": "string"}},
+        "exclude_name_patterns": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": false
+    },
     "nodes": {
       "type": "array",
       "items": {
@@ -16,7 +26,7 @@
         "required": ["id", "kind", "range", "range_origin", "origin"],
         "properties": {
           "id": {"type": "string"},
-          "kind": {"enum": ["claim", "inference", "decl"]},
+          "kind": {"enum": ["claim", "inference"]},
           "range": {"$ref": "#/$defs/rangeOrNull"},
           "range_origin": {"enum": ["lean", "heuristic", "none"]},
           "origin": {"type": "string"},
@@ -31,6 +41,20 @@
           "tactic_text": {"type": "string"},
           "syntax_kind": {"type": "string"},
           "justification_type": {"type": "string"},
+          "main_line": {"type": "boolean"},
+          "rewrites": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["lemma", "direction", "kind"],
+              "properties": {
+                "lemma": {"type": "string"},
+                "direction": {"enum": ["forward", "backward"]},
+                "kind": {"enum": ["lemma", "unfold"]}
+              },
+              "additionalProperties": true
+            }
+          },
           "parent_inference": {"type": ["string", "null"]},
           "depth": {"type": "integer", "minimum": 0},
           "ordinal": {"type": "integer", "minimum": 0},
@@ -63,7 +87,7 @@
         "properties": {
           "source": {"type": "string"},
           "target": {"type": "string"},
-          "kind": {"enum": ["premise", "conclusion", "contains", "next_step", "refs"]}
+          "kind": {"enum": ["premise", "conclusion", "contains", "next_step", "refs", "mentions"]}
         },
         "additionalProperties": true
       }
