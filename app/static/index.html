@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lean Proof Narrator</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --line: #d0d4da; --muted: #666; --accent: #2f5fd0; --ok: #1d7a3a; --bad: #b3261e; --bg2: #f5f6f8; }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; margin: 0; color: #222; background: #fff; }
+  header { padding: 12px 20px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 16px; }
+  header h1 { font-size: 18px; margin: 0; }
+  #health { font-size: 13px; color: var(--muted); }
+  #health.ok { color: var(--ok); } #health.bad { color: var(--bad); }
+  main { display: grid; grid-template-columns: 300px 1fr; min-height: calc(100vh - 50px); }
+  aside { border-right: 1px solid var(--line); padding: 16px; background: var(--bg2); }
+  section#work { padding: 16px 24px; min-width: 0; }
+  h2 { font-size: 15px; margin: 18px 0 8px; }
+  h2:first-child { margin-top: 0; }
+  label { display: block; font-size: 13px; margin: 10px 0 4px; color: #333; }
+  input[type=text], select { width: 100%; padding: 6px 8px; border: 1px solid var(--line); border-radius: 4px; font: inherit; background: #fff; }
+  input[type=file] { width: 100%; font-size: 13px; }
+  .check { display: flex; gap: 6px; align-items: center; font-size: 13px; margin-top: 10px; }
+  .check label { margin: 0; }
+  button { font: inherit; padding: 7px 14px; border: 1px solid var(--accent); background: var(--accent); color: #fff; border-radius: 4px; cursor: pointer; }
+  button.secondary { background: #fff; color: var(--accent); }
+  button:disabled { opacity: .5; cursor: default; }
+  .hint { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  #recent { list-style: none; padding: 0; margin: 0; font-size: 13px; }
+  #recent li { padding: 5px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+  #recent li:hover { color: var(--accent); }
+  #recent .meta { color: var(--muted); font-size: 12px; }
+  .status { border: 1px solid var(--line); border-radius: 6px; padding: 12px; margin-bottom: 16px; }
+  .bar { height: 8px; background: #e6e8ec; border-radius: 4px; overflow: hidden; margin: 8px 0; }
+  .bar > div { height: 100%; background: var(--accent); width: 0; transition: width .4s; }
+  .err { color: var(--bad); white-space: pre-wrap; font-family: ui-monospace, monospace; font-size: 12px; }
+  .tabs { display: flex; gap: 4px; flex-wrap: wrap; border-bottom: 1px solid var(--line); margin-bottom: 12px; }
+  .tabs button { background: none; color: #333; border: none; border-bottom: 2px solid transparent; border-radius: 0; padding: 6px 10px; }
+  .tabs button.active { border-bottom-color: var(--accent); color: var(--accent); }
+  .tabs.small button { font-size: 13px; padding: 4px 8px; }
+  .md { line-height: 1.6; max-width: 820px; }
+  .md h1 { font-size: 18px; } .md h2 { font-size: 16px; } .md h3 { font-size: 15px; }
+  .md code { background: var(--bg2); padding: 0 3px; border-radius: 3px; }
+  .split { display: grid; grid-template-columns: 1fr 360px; gap: 16px; align-items: start; }
+  .sent { padding: 4px 6px; border-radius: 4px; cursor: pointer; margin: 1px 0; }
+  .sent:hover { background: var(--bg2); }
+  .sent.sel { background: #e3ebff; }
+  .sent.dep { background: #fff4d6; }
+  .sent.intro { font-weight: 600; margin-top: 10px; cursor: default; }
+  .sent.service { color: var(--muted); font-style: italic; }
+  .chip { display: inline-block; font-size: 11px; padding: 0 5px; border-radius: 3px; background: #e3ebff; color: #23408f; margin-left: 4px; font-family: ui-monospace, monospace; }
+  .chip.col { background: #eee; color: #777; }
+  .panel { border: 1px solid var(--line); border-radius: 6px; padding: 12px; position: sticky; top: 12px; font-size: 13px; max-height: calc(100vh - 40px); overflow: auto; }
+  .panel h3 { margin: 0 0 6px; font-size: 14px; }
+  .panel .node { border-top: 1px solid var(--line); padding-top: 8px; margin-top: 8px; }
+  .panel .k { color: var(--muted); }
+  .panel a { color: var(--accent); cursor: pointer; }
+  .panel code { word-break: break-all; }
+  #stErr .first { font-family: inherit; font-size: 14px; margin-bottom: 6px; }
+  #stErr summary { cursor: pointer; color: var(--muted); font-family: inherit; }
+  table { border-collapse: collapse; font-size: 13px; margin: 6px 0 14px; }
+  td, th { border: 1px solid var(--line); padding: 4px 8px; text-align: left; vertical-align: top; }
+  th { background: var(--bg2); }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .cols select { margin-bottom: 8px; }
+  .okmark { color: var(--ok); font-weight: 600; } .badmark { color: var(--bad); font-weight: 600; }
+  .empty { color: var(--muted); padding: 30px 0; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } .split, .cols { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Lean Proof Narrator</h1>
+  <span id="health">проверяю сервер…</span>
+</header>
+<main>
+  <aside>
+    <h2>Новый запуск</h2>
+    <form id="form">
+      <label for="file">Файл .lean или .zip проекта</label>
+      <input id="file" type="file" accept=".lean,.zip" required>
+      <label for="audience">Аудитория</label>
+      <select id="audience">
+        <option value="all">все сразу</option>
+        <option value="school">школьник (6 класс)</option>
+        <option value="student">студент 2 курса</option>
+        <option value="phd">PhD по математике</option>
+        <option value="combinatorics">студент-комбинаторик</option>
+        <option value="algebra">студент-алгебраист</option>
+      </select>
+      <label for="decl">Теорема (необязательно)</label>
+      <input id="decl" type="text" placeholder="пусто = весь файл">
+      <div class="hint">Например: elementary_card_bound</div>
+      <div class="check"><input id="polish" type="checkbox"><label for="polish">LLM-шлифовка языка</label></div>
+      <div class="hint">Работает, только если на сервере задан ключ API.</div>
+      <p><button id="go" type="submit">Запустить</button></p>
+    </form>
+    <h2>Недавние запуски</h2>
+    <ul id="recent"></ul>
+    <div class="hint">Хранятся в этом браузере.</div>
+  </aside>
+
+  <section id="work">
+    <div id="statusBox" class="status" hidden>
+      <div><b id="stTitle"></b> <span id="stId" class="hint"></span></div>
+      <div class="bar"><div id="stBar"></div></div>
+      <div id="stMsg" class="hint"></div>
+      <div id="stErr" class="err"></div>
+    </div>
+    <div id="result">
+      <div class="empty">Загрузите файл слева или откройте один из недавних запусков.</div>
+    </div>
+  </section>
+</main>
+
+<script>
+// ---------- настройки ----------
+const API = new URLSearchParams(location.search).get('api') || '';
+const AUD_TITLES = { school: 'Школьник', student: 'Студент', phd: 'PhD', combinatorics: 'Комбинаторик', algebra: 'Алгебраист' };
+const STAGES = { queued: 'В очереди', preparing: 'Подготовка', lean_analysis: 'Строим граф (Lean)', narrative_generation: 'Пишем текст', completed: 'Готово', failed: 'Ошибка' };
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+async function api(path, opts) {
+  const r = await fetch(API + path, opts);
+  if (!r.ok) {
+    let detail = r.status + ' ' + r.statusText;
+    try { const j = await r.json(); if (j.detail) detail = j.detail; } catch (e) {}
+    throw new Error(detail);
+  }
+  return r;
+}
+
+// ---------- мини-markdown ----------
+function inline(s) {
+  return esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`([^`]+)`/g, '<code>$1</code>');
+}
+function md(text) {
+  const out = []; let para = []; let list = null;
+  const flush = () => {
+    if (para.length) { out.push('<p>' + para.map(inline).join(' ') + '</p>'); para = []; }
+    if (list) { out.push('<ul>' + list.map(x => '<li>' + inline(x) + '</li>').join('') + '</ul>'); list = null; }
+  };
+  for (const line of String(text).split('\n')) {
+    const h = line.match(/^(#{1,4})\s+(.*)$/);
+    if (h) { flush(); out.push(`<h${h[1].length}>${inline(h[2])}</h${h[1].length}>`); continue; }
+    const li = line.match(/^\s*[-*]\s+(.*)$/);
+    if (li) { if (para.length) { out.push('<p>' + para.map(inline).join(' ') + '</p>'); para = []; } (list = list || []).push(li[1]); continue; }
+    if (!line.trim()) { flush(); continue; }
+    if (list) flush();
+    para.push(line);
+  }
+  flush();
+  return '<div class="md">' + out.join('\n') + '</div>';
+}
+
+// ---------- недавние запуски ----------
+function loadRecent() { try { return JSON.parse(localStorage.getItem('narrator.recent') || '[]'); } catch (e) { return []; } }
+function saveRecent(list) { try { localStorage.setItem('narrator.recent', JSON.stringify(list.slice(0, 15))); } catch (e) {} }
+function addRecent(item) { saveRecent([item, ...loadRecent().filter(x => x.id !== item.id)]); renderRecent(); }
+function renderRecent() {
+  const list = loadRecent();
+  $('recent').innerHTML = list.length ? list.map(x =>
+    `<li data-id="${esc(x.id)}">${esc(x.file)}<div class="meta">${esc(x.audience)}${x.decl ? ' · ' + esc(x.decl) : ' · весь файл'} · ${esc(x.time)}</div></li>`
+  ).join('') : '<li class="meta" style="cursor:default">пока нет</li>';
+  $('recent').querySelectorAll('li[data-id]').forEach(li => li.onclick = () => track(li.dataset.id));
+}
+
+// ---------- запуск и опрос статуса ----------
+let pollTimer = null;
+$('form').onsubmit = async (e) => {
+  e.preventDefault();
+  const f = $('file').files[0];
+  if (!f) return;
+  const fd = new FormData();
+  fd.append('file', f);
+  fd.append('audience', $('audience').value);
+  if ($('decl').value.trim()) fd.append('declaration', $('decl').value.trim());
+  fd.append('polish', $('polish').checked ? 'true' : 'false');
+  $('go').disabled = true;
+  try {
+    const j = await (await api('/api/v1/analyses', { method: 'POST', body: fd })).json();
+    addRecent({ id: j.analysis_id, file: f.name, audience: $('audience').value, decl: $('decl').value.trim(),
+                time: new Date().toLocaleString('ru-RU', { dateStyle: 'short', timeStyle: 'short' }) });
+    track(j.analysis_id);
+  } catch (err) {
+    showStatus({ status: 'failed', progress: { stage: 'failed', percent: 0, message: '' }, error: 'Не удалось отправить файл: ' + err.message });
+  } finally { $('go').disabled = false; }
+};
+
+function showStatus(s, id) {
+  $('statusBox').hidden = false;
+  const stage = s.progress?.stage || s.status;
+  $('stTitle').textContent = STAGES[stage] || stage;
+  $('stId').textContent = id ? 'запуск ' + id.slice(0, 8) : '';
+  $('stBar').style.width = (s.progress?.percent || 0) + '%';
+  $('stBar').style.background = s.status === 'failed' ? 'var(--bad)' : s.status === 'completed' ? 'var(--ok)' : 'var(--accent)';
+  $('stMsg').textContent = s.status === 'failed' ? '' : (s.progress?.message || '');
+  const err = String(s.error || '').trim();
+  const last = err.split('\n').filter(x => x.trim()).pop() || '';
+  $('stErr').innerHTML = !err ? '' : err.includes('\n')
+    ? `<div class="first">${esc(last)}</div><details><summary>подробнее</summary>${esc(err)}</details>`
+    : `<div class="first">${esc(err)}</div>`;
+}
+
+async function track(id) {
+  clearTimeout(pollTimer);
+  $('result').innerHTML = '<div class="empty">Ждём результат…</div>';
+  const t0 = Date.now();
+  const tick = async () => {
+    try {
+      const s = await (await api('/api/v1/analyses/' + id)).json();
+      showStatus(s, id);
+      if (s.status === 'completed') return loadResult(id);
+      if (s.status === 'failed') { $('result').innerHTML = ''; return; }
+      const sec = Math.round((Date.now() - t0) / 1000);
+      $('stMsg').textContent = (s.progress?.message || '') + ` · прошло ${sec} с`;
+      pollTimer = setTimeout(tick, 1500);
+    } catch (err) {
+      showStatus({ status: 'failed', progress: { stage: 'failed', percent: 0 }, error: err.message }, id);
+      $('result').innerHTML = '';
+    }
+  };
+  tick();
+}
+
+// ---------- результат ----------
+let R = null;      // { id, result, graph, files, nodes }
+let view = { aud: null, tab: 'text', sel: null };
+
+async function loadResult(id) {
+  try {
+    const [result, graph, files] = await Promise.all([
+      api(`/api/v1/analyses/${id}/result`).then(r => r.json()),
+      api(`/api/v1/analyses/${id}/graph`).then(r => r.json()).catch(() => null),
+      api(`/api/v1/analyses/${id}/files`).then(r => r.json()).catch(() => ({ files: [] })),
+    ]);
+    const nodes = {};
+    for (const n of (graph?.nodes || [])) nodes[n.id] = n;
+    R = { id, result, graph, files: files.files || [], nodes, plans: {} };
+    const auds = Object.keys(result.narratives || {});
+    view = { aud: auds[0], tab: 'text', sel: null, cmp: [auds[0], auds[1] || auds[0]] };
+    renderResult();
+  } catch (err) {
+    $('result').innerHTML = `<div class="err">Не удалось загрузить результат: ${esc(err.message)}</div>`;
+  }
+}
+
+function renderResult() {
+  const auds = Object.keys(R.result.narratives || {});
+  if (!auds.length) { $('result').innerHTML = '<div class="empty">В результате нет текстов.</div>'; return; }
+  const tabs = [['text', 'Текст'], ['trace', 'Разбор по графу'], ['plan', 'План изложения'], ['check', 'Проверка'], ['compare', 'Сравнить аудитории'], ['files', 'Файлы']];
+  let html = `<div class="tabs">${auds.map(a => `<button data-aud="${a}" class="${a === view.aud ? 'active' : ''}">${esc(AUD_TITLES[a] || a)}</button>`).join('')}</div>`;
+  html += `<div class="tabs small">${tabs.map(([k, t]) => `<button data-tab="${k}" class="${k === view.tab ? 'active' : ''}">${t}</button>`).join('')}</div>`;
+  html += '<div id="pane"></div>';
+  $('result').innerHTML = html;
+  $('result').querySelectorAll('[data-aud]').forEach(b => b.onclick = () => { view.aud = b.dataset.aud; view.sel = null; renderResult(); });
+  $('result').querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { view.tab = b.dataset.tab; renderResult(); });
+  ({ text: paneText, trace: paneTrace, plan: panePlan, check: paneCheck, compare: paneCompare, files: paneFiles })[view.tab]();
+}
+
+function trace() { return (R.result.trace || {})[view.aud] || null; }
+
+function paneText() {
+  $('pane').innerHTML = md(R.result.narratives[view.aud]);
+}
+
+// Разбор: каждое предложение привязано к узлам графа
+function paneTrace() {
+  const t = trace();
+  if (!t || !t.sentences) { $('pane').innerHTML = '<div class="empty">Для этой аудитории нет трассы.</div>'; return; }
+  const polished = String(t.polish || '').startsWith('применено');
+  const sents = t.sentences.map((s, i) => {
+    const cls = s.kind === 'intro' ? 'intro' : ['announce', 'recall', 'omitted'].includes(s.kind) ? 'service' : '';
+    const chips = s.nodes.map(n => `<span class="chip">${esc(n)}</span>`).join('') +
+                  (s.collapsed.length ? `<span class="chip col" title="свёрнутые узлы: ${esc(s.collapsed.join(', '))}">+${s.collapsed.length} свёрнуто</span>` : '');
+    return `<div class="sent ${cls}" data-i="${i}">${esc(s.text)}${chips}</div>`;
+  }).join('');
+  $('pane').innerHTML = (polished ? '<p class="hint">Текст ниже — черновик до LLM-шлифовки: именно он привязан к графу.</p>' : '') +
+    `<div class="split"><div id="sents">${sents}</div><div class="panel" id="panel"><h3>Как читать</h3>
+     Нажмите на предложение, чтобы увидеть, какие узлы графа доказательства оно излагает, на что эти узлы опираются и где эти опоры появились в тексте.
+     <p><span class="chip">узел</span> излагается в предложении; <span class="chip col">+N свёрнуто</span> детали, спрятанные для этой аудитории.</p></div></div>`;
+  document.querySelectorAll('#sents .sent:not(.intro)').forEach(el => el.onclick = () => selectSentence(+el.dataset.i));
+  if (view.sel != null) selectSentence(view.sel);
+}
+
+function selectSentence(i) {
+  const t = trace(); const s = t.sentences[i];
+  view.sel = i;
+  // где в тексте впервые появился каждый узел
+  const where = {};
+  t.sentences.forEach((x, j) => [...x.nodes, ...x.collapsed].forEach(n => { if (!(n in where)) where[n] = j; }));
+  const deps = new Set();
+  for (const id of [...s.nodes, ...s.collapsed]) for (const d of (R.nodes[id]?.deps || [])) deps.add(d.id);
+  document.querySelectorAll('#sents .sent').forEach(el => {
+    const j = +el.dataset.i;
+    el.classList.toggle('sel', j === i);
+    el.classList.toggle('dep', j !== i && [...deps].some(d => where[d] === j));
+  });
+  const reg = { school: 'kid', phd: 'formal' }[view.aud] || 'plain';
+  const nodeHtml = (id, folded) => {
+    const n = R.nodes[id];
+    if (!n) return `<div class="node"><b>${esc(id)}</b> <span class="k">нет в графе</span></div>`;
+    const ch = (R.graph.chains || []).find(c => c.id === n.chain);
+    const depLinks = (n.deps || []).map(d => {
+      const j = where[d.id];
+      return j != null ? `<a data-go="${j}">${esc(d.id)}</a>` : `<span class="k">${esc(d.id)}</span>`;
+    }).join(', ') || '<span class="k">нет</span>';
+    return `<div class="node"><b>${esc(n.id)}</b>${folded ? ' <span class="k">(свёрнут)</span>' : ''}
+      <div><span class="k">Lean:</span> <code>${esc(n.lean)}</code></div>
+      <div><span class="k">вид:</span> ${esc(n.kind)} · <span class="k">роль:</span> ${esc(n.role)} · <span class="k">функция:</span> ${esc(n.function)}</div>
+      ${ch ? `<div><span class="k">кусок:</span> ${esc(ch.titles?.plain || ch.id)}</div>` : ''}
+      <div><span class="k">текст узла:</span> ${esc(n.texts?.[reg] || '')}</div>
+      <div><span class="k">опирается на:</span> ${depLinks}</div></div>`;
+  };
+  const ids = [...s.nodes.map(x => [x, false]), ...s.collapsed.map(x => [x, true])];
+  $('panel').innerHTML = `<h3>Предложение ${i + 1}</h3><div>${esc(s.text)}</div>
+    <div class="hint">тип: ${esc(s.kind)} · функция: ${esc(s.function)}${s.refs?.length ? ' · ссылки на: ' + esc(s.refs.join(', ')) : ''}</div>
+    ${ids.length ? ids.map(([x, f]) => nodeHtml(x, f)).join('') : '<p class="k">Служебное предложение: узлов графа не излагает.</p>'}
+    <p class="hint">Жёлтым подсвечены предложения, где появились опоры.</p>`;
+  $('panel').querySelectorAll('[data-go]').forEach(a => a.onclick = () => {
+    const j = +a.dataset.go; selectSentence(j);
+    document.querySelector(`#sents .sent[data-i="${j}"]`)?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  });
+}
+
+async function panePlan() {
+  const aud = view.aud;
+  const name = (R.files.find(f => f.name.endsWith(`/${aud}.plan.md`) || f.name === `${aud}.plan.md`) || {}).name;
+  if (!name) { $('pane').innerHTML = '<div class="empty">План не найден среди файлов результата.</div>'; return; }
+  if (!(aud in R.plans)) {
+    $('pane').innerHTML = '<div class="empty">Загружаю…</div>';
+    try { R.plans[aud] = await (await api(fileUrl(name))).text(); }
+    catch (err) { $('pane').innerHTML = `<div class="err">Не удалось загрузить план: ${esc(err.message)}. Возможно, на сервере нет ручки /files/{путь}.</div>`; return; }
+  }
+  if (view.tab === 'plan' && view.aud === aud) $('pane').innerHTML = md(R.plans[aud]);
+}
+
+function paneCheck() {
+  const t = trace();
+  if (!t) { $('pane').innerHTML = '<div class="empty">Нет трассы.</div>'; return; }
+  const c = t.check || {};
+  let h = `<p>${c.ok ? '<span class="okmark">Проверка пройдена</span>' : '<span class="badmark">Есть ошибки</span>'}: каждый узел графа изложен или свёрнут, ни одно предложение не опирается на то, что ещё не введено.</p>`;
+  if (c.problems?.length) h += '<ul>' + c.problems.map(p => `<li class="err">${esc(p)}</li>`).join('') + '</ul>';
+  h += '<table>' + Object.entries(c.stats || {}).map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('') + '</table>';
+  h += `<p class="hint">LLM-шлифовка: ${esc(t.polish)}</p>`;
+  if (t.reader?.length) {
+    h += '<h3>Что читатель узнаёт по кускам</h3><table><tr><th>#</th><th>Кусок</th><th>Знакомство с областями куска</th><th>Новое</th><th>Опирается на прежние куски</th></tr>';
+    h += t.reader.map((e, k) => `<tr><td>${k + 1}</td><td>${esc(e.title)}</td><td>${Math.round((e.familiarity || 0) * 100)}%</td>
+      <td>${esc((e.introduced || []).join(', ')) || '—'}</td><td>${esc((e.relies_on_earlier || []).join(', ')) || '—'}</td></tr>`).join('') + '</table>';
+  }
+  $('pane').innerHTML = h;
+}
+
+function paneCompare() {
+  const auds = Object.keys(R.result.narratives);
+  if (auds.length < 2) { $('pane').innerHTML = '<div class="empty">Для сравнения запустите с аудиторией «все сразу».</div>'; return; }
+  const sel = (k) => `<select data-cmp="${k}">${auds.map(a => `<option value="${a}" ${a === view.cmp[k] ? 'selected' : ''}>${esc(AUD_TITLES[a] || a)}</option>`).join('')}</select>`;
+  $('pane').innerHTML = `<div class="cols"><div>${sel(0)}${md(R.result.narratives[view.cmp[0]])}</div><div>${sel(1)}${md(R.result.narratives[view.cmp[1]])}</div></div>`;
+  $('pane').querySelectorAll('[data-cmp]').forEach(s => s.onchange = () => { view.cmp[+s.dataset.cmp] = s.value; paneCompare(); });
+}
+
+function fileUrl(name) { return `/api/v1/analyses/${R.id}/files/` + name.split('/').map(encodeURIComponent).join('/'); }
+function paneFiles() {
+  const rows = R.files.map(f => `<tr><td><a href="${esc(API + fileUrl(f.name))}" target="_blank">${esc(f.name)}</a></td><td>${(f.size / 1024).toFixed(1)} КБ</td></tr>`).join('');
+  $('pane').innerHTML = `<table><tr><th>Файл</th><th>Размер</th></tr>${rows}</table>`;
+}
+
+// ---------- старт ----------
+renderRecent();
+api('/health').then(r => r.json()).then(j => {
+    $('health').textContent = j.demo ? 'демо-сервер: Lean не запускается, берётся готовый граф' : 'сервер работает';
+    $('health').className = 'ok';
+  })
+  .catch(() => { $('health').textContent = 'сервер не отвечает'; $('health').className = 'bad'; });
+</script>
+</body>
+</html>
