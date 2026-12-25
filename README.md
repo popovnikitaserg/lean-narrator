@@ -43,6 +43,10 @@ python -m uvicorn app.main:app --env-file .env --host 127.0.0.1 --port 8000
 
 Swagger UI: `http://127.0.0.1:8000/docs`.
 
+## Веб-интерфейс
+
+После запуска сервера страница доступна на `http://127.0.0.1:8000/`. Показать её без Lean можно через `python tools/demo_server.py`. Подробности: [docs/WEB_UI.md](docs/WEB_UI.md).
+
 ## Docker
 
 ```bash

@@ -1,4 +1,5 @@
 from fastapi import APIRouter, HTTPException
+from fastapi.responses import FileResponse
 from pathlib import Path
 import json
 from typing import Literal
@@ -62,6 +63,15 @@ def get_graph(
     if not path.is_file():
         raise HTTPException(status_code=404, detail="Граф не найден")
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+@router.get("/api/v1/analyses/{analysis_id}/files/{name:path}")
+def get_file(analysis_id: str, name: str):
+    root = result_dir(analysis_id).resolve()
+    path = (root / name).resolve()
+    if root not in path.parents or not path.is_file():
+        raise HTTPException(status_code=404, detail="Файл не найден")
+    return FileResponse(path)
 
 
 @router.get("/api/v1/analyses/{analysis_id}/files")

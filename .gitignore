@@ -8,3 +8,6 @@ outputs/
 shared/
 .env
 
+
+# Результаты демо-сервера веб-интерфейса
+demo_results/
