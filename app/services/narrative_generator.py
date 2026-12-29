@@ -51,9 +51,12 @@ class NarrativeGeneratorAdapter:
         declaration: str | None = None,
         polish: bool = False,
         texts: Path | None = None,
+        *,
+        normalized_input: bool = False,
     ) -> dict:
         out.mkdir(parents=True, exist_ok=True)
-        run_dir = self._normalize_for_narrator(run_dir, out)
+        if not normalized_input:
+            run_dir = self._normalize_for_narrator(run_dir, out)
         normalized = AUDIENCE_ALIASES.get(audience, audience)
         if normalized not in {"all", "school", "student", "phd", "combinatorics", "algebra"}:
             raise PipelineError(f"Неизвестная аудитория: {audience}")

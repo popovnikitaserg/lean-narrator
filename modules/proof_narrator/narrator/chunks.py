@@ -143,7 +143,8 @@ def familiarity(profile: dict[str, float], known: dict[str, float]) -> float:
 
 
 def order_chunks(chain_deps: dict[str, set[str]], profiles: dict[str, dict], rank: dict[str, int],
-                 known: dict[str, float], learn_rate: float = 0.5):
+                 known: dict[str, float], learn_rate: float = 0.5, *,
+                 fallback_rank: dict[str, int] | None = None):
     """Топологический порядок кусков: из доступных — самый знакомый читателю.
 
     После каждого куска его области становятся частично знакомыми (learn_rate): следующий
@@ -154,13 +155,17 @@ def order_chunks(chain_deps: dict[str, set[str]], profiles: dict[str, dict], ran
     log = []
     left = set(chain_deps)
     while left:
-        ready = [c for c in left if chain_deps[c] <= set(done)]
-        if not ready:
+        ready = [c for c in left if chain_deps[c].isdisjoint(left)]
+        if ready:
+            c = min(ready, key=lambda c: (-familiarity(profiles.get(c, {}), known), rank[c]))
+        elif fallback_rank is not None:
+            # A cycle between groups need not be a cycle between proof steps.
+            c = min(left, key=lambda c: (fallback_rank[c], rank[c]))
+        else:
             raise RuntimeError(f"цикл между кусками: {sorted(left)}")
-        scored = sorted(ready, key=lambda c: (-familiarity(profiles.get(c, {}), known), rank[c]))
-        c = scored[0]
         log.append({"chunk": c, "familiarity": round(familiarity(profiles.get(c, {}), known), 2),
-                    "known_domains": {k: round(v, 2) for k, v in known.items() if v}})
+                    "known_domains": {k: round(v, 2) for k, v in known.items() if v},
+                    "interleaved": not ready})
         done.append(c)
         left.remove(c)
         for dom, w in profiles.get(c, {}).items():

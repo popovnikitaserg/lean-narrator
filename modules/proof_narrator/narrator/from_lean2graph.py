@@ -55,9 +55,9 @@ def _line(rng) -> int | None:
 def convert(run_dir: str | Path, decl: str | None, texts_path: str | Path | None = None) -> tuple[dict, dict]:
     """Возвращает (граф в формате нарратора, отчёт о преобразовании).
 
-    decl — имя теоремы (одна теорема, с шагами из её proof-графа) или None — весь файл:
+    decl — имя теоремы или None для автовыбора:
     итоговыми считаются все теоремы проекта, на которые не опираются другие объявления,
-    изложение идёт на уровне теорем, а сами теоремы группируются в макрокуски (chunks.py).
+    единственная разбирается по шагам, несколько группируются в макрокуски (chunks.py).
     """
     run_dir = Path(run_dir)
     graphs = run_dir / "graphs" if (run_dir / "graphs").is_dir() else run_dir
@@ -77,8 +77,11 @@ def convert(run_dir: str | Path, decl: str | None, texts_path: str | Path | None
 
     # --- целевая теорема или итоговые теоремы файла -------------------------
     if decl:
-        matches = [n for n in dag["nodes"] if n.get("project") and
-                   (n["name"] == decl or n["name"].endswith("." + decl))]
+        own_nodes = [n for n in dag["nodes"] if n.get("project")]
+        matches = (
+            [n for n in own_nodes if n["name"] == decl]
+            or [n for n in own_nodes if n["name"].endswith("." + decl)]
+        )
         if len(matches) != 1:
             raise ValueError(f"объявление {decl!r} найдено {len(matches)} раз(а) в declaration DAG")
         targets = matches
@@ -91,6 +94,9 @@ def convert(run_dir: str | Path, decl: str | None, texts_path: str | Path | None
         if not targets:
             raise ValueError("в файле не найдено итоговых теорем")
     target = targets[0]
+    if not decl and len(targets) == 1:
+        decl = target["name"]
+    report["selected_declaration"] = target["name"] if decl else None
     namespace = target["name"].rsplit(".", 1)[0] if "." in target["name"] else ""
 
     nodes: dict[str, dict] = {}       # id нарратора -> узел
@@ -248,10 +254,11 @@ def convert(run_dir: str | Path, decl: str | None, texts_path: str | Path | None
                     if x:
                         deps.append({"id": x, "kind": "premise"})
                 for r in refs.get(inf, []):
-                    dag_id = r if r in dnodes else _find_decl(dnodes, pn[r].get("name"))
+                    name = pn.get(r, {}).get("name")
+                    dag_id = r if r in dnodes else _find_decl(dnodes, name)
                     x = nid_for_decl(dag_id, i.get("tactic_text") or "") if dag_id else None
                     if dag_id is None:
-                        report["warnings"].append(f"refs без узла в DAG: {pn[r].get('name')}")
+                        report["warnings"].append(f"refs без узла в DAG: {name or r}")
                     if x:
                         deps.append({"id": x, "kind": "cites"})
             seen, uniq = set(), []

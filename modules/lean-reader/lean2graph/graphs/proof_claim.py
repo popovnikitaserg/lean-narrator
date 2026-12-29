@@ -669,7 +669,8 @@ class ProofClaimGraph:
             data = self.graph.nodes[node]
             tactic_text = str(data.get("tactic_text", ""))
             syntax_kind = str(data.get("syntax_kind", ""))
-            if not _is_wrapper_tactic(tactic_text, syntax_kind):
+            classical_wrapper = syntax_kind.endswith(".classical") and children_by_parent.get(node)
+            if not classical_wrapper and not _is_wrapper_tactic(tactic_text, syntax_kind):
                 continue
             is_have_wrapper = bool(
                 re.match(r"^(?:have|suffices|obtain)\b.*:=\s*by\b", tactic_text, re.DOTALL)
@@ -681,7 +682,7 @@ class ProofClaimGraph:
             data = self.graph.nodes[node]
             syntax_kind = str(data.get("syntax_kind", ""))
             tactic_text = str(data.get("tactic_text", ""))
-            if _is_trivial_wrapper(tactic_text, syntax_kind):
+            if syntax_kind.endswith(".classical") or _is_trivial_wrapper(tactic_text, syntax_kind):
                 data["justification_type"] = "wrapper"
                 data["is_trivial"] = True
                 data["role"] = "wrapper"
@@ -1280,6 +1281,7 @@ class ProofClaimGraph:
                 claim_ids.append(claim_id)
 
                 used_fvars_for_step: list[str] = []
+                mentioned_fvars_for_step: set[str] = set()
                 step_status = "complete" if parsed and term_record else "partial"
                 partial_reason = None
                 if step_status == "partial":
@@ -1301,7 +1303,10 @@ class ProofClaimGraph:
                     )
                     if claim_for_fvar:
                         if claim_visible(claim_for_fvar, scope_id):
-                            used_fvars_for_step.append(claim_for_fvar)
+                            if self.graph.nodes[claim_for_fvar].get("role") == "variable":
+                                mentioned_fvars_for_step.add(claim_for_fvar)
+                            else:
+                                used_fvars_for_step.append(claim_for_fvar)
                         else:
                             step_status = "partial"
                             partial_reason = "cross_scope_fvar"
@@ -1393,6 +1398,8 @@ class ProofClaimGraph:
                 # a cycle with the final logical premise chain.
                 for premise in sorted(set(used_fvars_for_step)):
                     self.graph.add_edge(premise, child_id, kind="premise")
+                for variable in sorted(mentioned_fvars_for_step):
+                    self.graph.add_edge(variable, child_id, kind="mentions")
                 self.graph.add_edge(child_id, claim_id, kind="conclusion")
                 if previous_claim_id:
                     self.graph.add_edge(previous_claim_id, child_id, kind="premise")
@@ -2170,7 +2177,10 @@ class ProofClaimGraph:
             elif relevance == "supporting":
                 data["importance"] = min(importance, 0.35)
 
-    def write(self, directory: Path) -> tuple[Path, Path]:
+    def write(
+        self, directory: Path, *, full_targets: set[str] | None = None,
+        narrative_targets: set[str] | None = None,
+    ) -> tuple[Path, Path]:
         directory.mkdir(parents=True, exist_ok=True)
         base = self.decl_name.replace(".", "_")
         json_path = directory / f"{base}.json"
@@ -2185,6 +2195,26 @@ class ProofClaimGraph:
             {"source": source, "target": target, **dict(attrs)}
             for source, target, attrs in self.graph.edges(data=True)
         ]
+        if full_targets is not None:
+            missing: dict[str, set[str]] = {}
+            resolved_edges = []
+            for edge in all_edges:
+                target = edge["target"]
+                if edge.get("kind") == "refs" and target not in full_targets:
+                    missing.setdefault(edge["source"], set()).add(target.split(":", 2)[-1])
+                else:
+                    resolved_edges.append(edge)
+            for node in nodes:
+                names = missing.get(node["id"])
+                if not names:
+                    continue
+                node["unresolved_refs"] = sorted(names)
+                node["status"] = "partial"
+                node["partial_reason"] = node.get("partial_reason") or "unresolved_reference"
+                node["used_consts"] = [
+                    const for const in node.get("used_consts", []) if const.get("name") not in names
+                ]
+            all_edges = resolved_edges
         narrative_edges = []
         for edge in all_edges:
             kind = edge.get("kind")
@@ -2194,6 +2224,10 @@ class ProofClaimGraph:
                 target = str(edge.get("target", ""))
                 provenance = edge.get("provenance")
                 is_project_target = target.startswith(f"decl:{self.project_id}:")
+                if narrative_targets is not None and target not in narrative_targets:
+                    continue
+                if provenance == "automation_default":
+                    continue
                 if provenance != "authored" and not is_project_target:
                     continue
             narrative_edges.append(edge)

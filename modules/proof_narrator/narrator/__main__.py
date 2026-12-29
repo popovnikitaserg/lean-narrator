@@ -1,7 +1,7 @@
 """Запуск: python -m narrator [--audience NAME|all] [--polish] [--seed N]
        python -m narrator --lean2graph DIR [--decl NAME] --texts FILE --out DIR
 
-Без --decl при --lean2graph излагается весь файл: итоговые теоремы группируются в макрокуски.
+Без --decl единственная итоговая теорема разбирается по шагам, несколько излагаются в обзоре.
 
 Для каждой аудитории пишет в каталог вывода:
   <аудитория>.md           — чистый текст изложения;
@@ -70,7 +70,7 @@ def main() -> None:
     ap.add_argument("--out", default=ROOT / "outputs")
     ap.add_argument("--lean2graph", metavar="DIR",
                     help="каталог запуска lean2graph (out/<project_id>); граф строится из него вместо --graph")
-    ap.add_argument("--decl", help="имя теоремы для --lean2graph (полное или короткое); без него — весь файл")
+    ap.add_argument("--decl", help="имя теоремы для --lean2graph (полное или короткое); без него — автовыбор")
     ap.add_argument("--texts", help="файл текстов узлов для --lean2graph (data/texts/*.texts.json)")
     args = ap.parse_args()
 

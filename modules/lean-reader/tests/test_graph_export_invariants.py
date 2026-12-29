@@ -28,6 +28,29 @@ def _as_attributes(item: dict, excluded: set[str]) -> dict:
     return {key: value for key, value in item.items() if key not in excluded}
 
 
+def test_proof_refs_use_the_matching_dag_profile(tmp_path: Path) -> None:
+    proof = ProofClaimGraph("project-test", "example")
+    proof.graph.add_node("step", kind="inference", status="complete", used_consts=[
+        {"name": "FullOnly"}, {"name": "Missing"}, {"name": "Shared"},
+    ])
+    for name in ("FullOnly", "Missing", "Shared"):
+        proof.graph.add_edge("step", f"decl:external:{name}", kind="refs", provenance="authored")
+
+    narrative_path, _ = proof.write(
+        tmp_path,
+        full_targets={"decl:external:FullOnly", "decl:external:Shared"},
+        narrative_targets={"decl:external:Shared"},
+    )
+    full = _read_graph(tmp_path / "example.full.json")
+    narrative = _read_graph(narrative_path)
+    assert {edge["target"] for edge in full["edges"]} == {
+        "decl:external:FullOnly", "decl:external:Shared",
+    }
+    assert [edge["target"] for edge in narrative["edges"]] == ["decl:external:Shared"]
+    assert full["nodes"][0]["unresolved_refs"] == ["Missing"]
+    assert full["nodes"][0]["status"] == "partial"
+
+
 def test_requested_real_graphs_satisfy_export_invariants(tmp_path: Path) -> None:
     proof_data = _read_graph(
         FIXTURE

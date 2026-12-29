@@ -2,8 +2,6 @@ from __future__ import annotations
 
 import hashlib
 import json
-import os
-import signal
 import subprocess
 import tempfile
 from pathlib import Path
@@ -12,6 +10,8 @@ from typing import BinaryIO
 from lean2graph.store.sqlite_store import RawStore
 from lean2graph.cache.cache import ModuleCache
 from lean2graph.logging_utils import log_event
+from lean2graph.extract.process import run_exporter
+from lean2graph.extract.sources import project_sources
 
 
 class PassAExtractor:
@@ -141,11 +141,8 @@ class PassAExtractor:
         only_decl: str | None = None,
     ) -> list[dict]:
         records: list[dict] = []
-        sources = sorted(
-            p
-            for p in root.rglob("*.lean")
-            if ".lake" not in p.parts and p.name != "lakefile.lean"
-        )
+        sources = project_sources(root)
+        dependencies = [*sources, root / "lakefile.lean", root / "lakefile.toml"]
         for source in sources:
             module = self.module_name(root, source)
             if only_module and module != only_module:
@@ -159,31 +156,28 @@ class PassAExtractor:
                 hashlib.sha256(source.read_bytes()).hexdigest(),
                 content,
             )
-            dependency_files = sorted(
-                p
-                for p in root.rglob("*.lean")
-                if ".lake" not in p.parts and p != source
-            )
             cache_key = (
                 cache.key(
                     source=source,
                     toolchain=toolchain,
                     exporter=self.exporter,
                     pass_name="pass_a",
-                    dependency_files=dependency_files,
+                    dependency_files=dependencies,
                     lake_manifest=root / "lake-manifest.json",
+                    project_id=project_id,
+                    module=module,
                 )
                 if cache is not None
                 else None
             )
-            cached_records = cache.get(cache_key) if cache is not None and cache_key else None
+            cached_records = cache.get(cache_key) if resume and cache is not None and cache_key else None
             if resume and cached_records is not None:
                 log_event("pass_a_cache_hit", project_id=project_id, module=module)
-                records.extend(cached_records)
                 for record in cached_records:
                     if record.get("record") == "declaration":
                         if only_decl and record.get("name") != only_decl:
                             continue
+                        records.append(record)
                         store.put_declaration(project_id, module, record)
                     elif record.get("record") == "constant_meta":
                         store.put_constant_meta(project_id, module, record)
@@ -199,6 +193,7 @@ class PassAExtractor:
                         )
                 if cache_hits is not None:
                     cache_hits.append(str(source.relative_to(root)))
+                store.connection.commit()
                 continue
             result_records: list[dict] = []
             command = [
@@ -213,20 +208,14 @@ class PassAExtractor:
             ]
             with tempfile.TemporaryFile() as stdout_file, tempfile.TemporaryFile() as stderr_file:
                 try:
-                    result = subprocess.run(
+                    result = run_exporter(
                         command,
                         cwd=root,
                         stdout=stdout_file,
                         stderr=stderr_file,
                         timeout=timeout_seconds,
-                        start_new_session=True,
                     )
                 except subprocess.TimeoutExpired:
-                    if "result" in locals() and getattr(result, "pid", None):
-                        try:
-                            os.killpg(result.pid, signal.SIGKILL)
-                        except (ProcessLookupError, PermissionError):
-                            pass
                     store.put_error(project_id, "module", module, "module timeout")
                     log_event("pass_a_module_timeout", project_id=project_id, module=module)
                     continue
@@ -239,7 +228,6 @@ class PassAExtractor:
 
                 stdout_file.seek(0)
                 module_records: list[dict] = []
-                module_meta: dict[str, dict] = {}
                 for line in stdout_file:
                     if not line.startswith(b"{"):
                         continue
@@ -257,7 +245,6 @@ class PassAExtractor:
                         module_records.append(record)
                     elif record.get("record") == "constant_meta":
                         store.put_constant_meta(project_id, module, record)
-                        module_meta[record.get("const_name", "")] = record
                         result_records.append(record)
                     elif record.get("record") == "error":
                         store.put_error(project_id, "declaration", module, record["message"])
@@ -275,30 +262,6 @@ class PassAExtractor:
                         result_records.append(record)
                 module_records = self.enrich_axioms(module_records)
                 for record in module_records:
-                    for ref in record.get("const_refs", []):
-                        meta = module_meta.get(ref.get("const_name", ""))
-                        if meta:
-                            for key in (
-                                "kind",
-                                "module_name",
-                                "is_instance",
-                                "is_class",
-                                "is_projection",
-                                "is_auto_generated",
-                                "is_auxiliary",
-                                "aux_parent",
-                                "aux_kind",
-                                "statement_pretty",
-                                "type_expr_id",
-                                "type_expr_raw",
-                                "docstring",
-                            ):
-                                if key in meta and key not in ref:
-                                    ref[key] = meta[key]
-                            if "module" not in ref and meta.get("module_name"):
-                                ref["module"] = meta.get("module_name")
-                            if not ref.get("statement_pretty"):
-                                ref["statement_pretty"] = meta.get("statement_pretty") or ref.get("const_name", "")
                     store.put_declaration(project_id, module, record)
                     records.append(record)
                 if result.returncode != 0:
@@ -321,8 +284,9 @@ class PassAExtractor:
                         records=len(module_records),
                         message=message[-4000:],
                     )
-            if cache is not None and cache_key and result.returncode == 0:
+            if cache is not None and cache_key and result.returncode == 0 and not only_decl:
                 cache.put(cache_key, "pass_a", result_records)
+            store.connection.commit()
             log_event(
                 "pass_a_module_complete",
                 project_id=project_id,

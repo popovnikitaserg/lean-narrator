@@ -13,6 +13,34 @@ RUN = ROOT / "tests" / "fixtures" / "lean2graph_real" / "project-683cb2be9fa7ff9
 TEXTS = ROOT / "data" / "texts" / "elementary_card_bound.texts.json"
 
 
+def test_interleaved_chunks_preserve_proof_dependencies():
+    rows = [
+        ("lemma", "lemma", "part", []),
+        ("definition", "definition", "setup", ["lemma"]),
+        ("step", "step", "part", ["definition"]),
+        ("theorem", "theorem", "goal", ["step"]),
+    ]
+    graph = ProofGraph.from_dict({
+        "theorem": "Example.theorem",
+        "chains": [
+            {"id": c, "titles": {r: c for r in ("kid", "plain", "formal")}}
+            for c in ("setup", "part", "goal")
+        ],
+        "nodes": [
+            {"id": name, "lean": name, "kind": kind, "role": "main", "chain": chain,
+             "function": "step", "deps": [{"id": d, "kind": "premise"} for d in deps],
+             "texts": {r: name for r in ("kid", "plain", "formal")}}
+            for name, kind, chain, deps in rows
+        ],
+    })
+    teller = Storyteller(graph, PhraseBank(ROOT / "data" / "phrasebank.json"))
+    audience = Audience.load_all(ROOT / "data" / "audiences.json")["student"]
+    sentences = teller.tell(audience)
+    assert any(chunk["interleaved"] for chunk in teller.chunk_log)
+    assert [node for sentence in sentences for node in sentence.nodes] == [row[0] for row in rows]
+    assert check_story(graph, sentences).ok
+
+
 class TestWholeFile(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

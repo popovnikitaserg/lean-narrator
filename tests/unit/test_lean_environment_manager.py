@@ -126,6 +126,25 @@ def count_calls(calls: list[list[str]], suffix: list[str]) -> int:
     return sum(command[-len(suffix):] == suffix for command in calls)
 
 
+def test_synthetic_project_detects_public_mathlib_imports(tmp_path, monkeypatch):
+    manager, calls = manager_with_fake_lake(tmp_path / "shared", monkeypatch)
+    project = tmp_path / "project"
+    project.mkdir()
+    (project / "Puncture.lean").write_text(
+        "module\n\npublic import Mathlib.Data.Nat.Basic\n"
+        "public meta import Mathlib.Tactic\nimport all Lean\n",
+        encoding="utf-8",
+    )
+
+    imports = manager._source_imports(project)
+    assert imports == ["Lean", "Mathlib.Data.Nat.Basic", "Mathlib.Tactic"]
+    assert manager._has_mathlib_import(project)
+    manager._write_synthetic_lakefile(project, imports)
+    assert "require mathlib from git" in (project / "lakefile.lean").read_text(encoding="utf-8")
+    manager._cache_get(project)
+    assert count_calls(calls, ["exe", "cache", "get", "Mathlib.Data.Nat.Basic", "Mathlib.Tactic"]) == 1
+
+
 def test_same_mathlib_environment_is_prepared_once_and_reused(tmp_path, monkeypatch):
     manager, calls = manager_with_fake_lake(tmp_path / "shared", monkeypatch)
     first = write_project(tmp_path / "src-a", project_name="alpha")

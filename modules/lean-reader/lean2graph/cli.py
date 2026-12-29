@@ -427,21 +427,6 @@ def _analyze_one(
                 "keep_aux": keep_aux,
             },
         )
-        existing_manifest = project_dir / "run_manifest.json"
-        if resume and existing_manifest.is_file():
-            try:
-                existing = json.loads(existing_manifest.read_text(encoding="utf-8"))
-                if existing.get("status") == "built" and not only_module and not only_decl:
-                    existing["parameters"]["resume"] = True
-                    existing["resume_hit"] = True
-                    existing_manifest.write_text(
-                        json.dumps(existing, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
-                        encoding="utf-8",
-                    )
-                    typer.echo(f"{project_id}\tresume-hit\t{existing_manifest}")
-                    return existing_manifest
-            except json.JSONDecodeError:
-                pass
         if result.status == "built":
             cache_hits: list[str] = []
             with RawStore(project_dir / "raw" / "facts.sqlite") as store:
@@ -504,6 +489,10 @@ def _analyze_one(
                         "to analyze the whole project."
                     )
                 pass_b_exporter = Path(__file__).resolve().parent / "lean_exporter" / "PassB.lean"
+                previous_error_id = store.connection.execute(
+                    "SELECT COALESCE(MAX(id), 0) FROM error WHERE project_id = ?",
+                    (project_id,),
+                ).fetchone()[0]
                 cache_store = ModuleCache(cache_root / "module-cache.sqlite")
                 try:
                     PassBExtractor(pass_b_exporter).run(
@@ -515,11 +504,21 @@ def _analyze_one(
                         toolchain=result.toolchain,
                         resume=resume,
                         cache_hits=cache_hits,
-                        only_module=only_module,
+                        only_module=declarations[0]["module"] if only_decl else only_module,
                         only_decl=only_decl,
                     )
                 finally:
                     cache_store.close()
+                pass_b_error = store.connection.execute(
+                    "SELECT name FROM error WHERE project_id = ? AND scope IN ('module', 'jsonl') AND id > ? "
+                    "ORDER BY id LIMIT 1",
+                    (project_id, previous_error_id),
+                ).fetchone()
+                if pass_b_error is not None:
+                    raise LoaderError(
+                        f"Pass B failed for module {pass_b_error[0]}; see "
+                        f"{project_dir / 'reports' / 'execution.log'}"
+                    )
                 with TraceMatcher(project_dir / "raw" / "facts.sqlite") as trace_matcher:
                     trace = trace_matcher.match_all()
                 proofs_dir = project_dir / "graphs" / "proofs"
@@ -528,16 +527,14 @@ def _analyze_one(
                 with sqlite3.connect(project_dir / "raw" / "facts.sqlite") as raw_connection:
                     raw_connection.row_factory = sqlite3.Row
                     tactic_records = [
-                        json.loads(row["payload_json"])
-                        for row in raw_connection.execute(
-                            "SELECT payload_json FROM tactic_node ORDER BY rowid"
-                        )
-                    ]
-                    term_records = [
-                        json.loads(row["payload_json"])
-                        for row in raw_connection.execute(
-                            "SELECT payload_json FROM expr_node WHERE kind = 'term' ORDER BY rowid"
-                        )
+                        {"module": row[0], "syntax_kind": row[1],
+                         "range": json.loads(row[2]) if row[2] else {}}
+                        for row in raw_connection.execute("""
+                            SELECT json_extract(payload_json, '$.module'),
+                                   json_extract(payload_json, '$.syntax_kind'),
+                                   json_extract(payload_json, '$.range')
+                            FROM tactic_node ORDER BY rowid
+                        """)
                     ]
                     known_declarations: dict[str, dict] = {}
                     constant_meta: dict[str, dict] = {}
@@ -589,6 +586,14 @@ def _analyze_one(
                             except ValueError:
                                 continue
                             known_declarations[name] = metadata
+                    dag = DeclarationDAG(project_id, scope, keep_aux=keep_aux)
+                    dag.add_project_declarations(
+                        declarations, source_files={}, tactic_records=tactic_records,
+                        constant_meta=constant_meta,
+                    )
+                    full_targets = set(dag.graph)
+                    narrative_targets = dag.narrative_node_ids()
+                    loaded_module = None
                     for declaration in declarations:
                         if declaration["kind"] not in {"thm", "theorem"}:
                             continue
@@ -641,24 +646,33 @@ def _analyze_one(
                             "Lean.Parser.Term.byTactic",
                         }
                         candidate_rows: list[tuple[str, dict]] = []
-                        all_payloads: list[dict] = []
                         bare_tokens = {"have", ",", "←", "rwa [", "(", ")", "by", "·", "|", "with", "at"}
-                        raw_tactic_rows = [
-                            (row["id"], json.loads(row["payload_json"]))
-                            for row in raw_connection.execute(
-                                "SELECT id, payload_json FROM tactic_node ORDER BY rowid"
-                            )
-                        ]
-                        all_payloads = [payload for _, payload in raw_tactic_rows]
-                        payload_by_record = {
-                            int(payload.get("record_index", payload.get("ordinal", -1))): payload
-                            for payload in all_payloads
-                        }
-                        payload_children: dict[int, list[int]] = {}
-                        for key, payload in payload_by_record.items():
-                            parent_key = payload.get("parent_tactic_id")
-                            if parent_key is not None:
-                                payload_children.setdefault(int(parent_key), []).append(key)
+                        if loaded_module != declaration["module"]:
+                            loaded_module = declaration["module"]
+                            module_id = f"decl:{project_id}:{loaded_module}"
+                            raw_tactic_rows = [
+                                (row["id"], json.loads(row["payload_json"]))
+                                for row in raw_connection.execute(
+                                    "SELECT id, payload_json FROM tactic_node WHERE decl_id = ? ORDER BY rowid",
+                                    (module_id,),
+                                )
+                            ]
+                            term_records = [
+                                json.loads(row["payload_json"])
+                                for row in raw_connection.execute(
+                                    "SELECT payload_json FROM expr_node WHERE decl_id = ? AND kind = 'term' ORDER BY rowid",
+                                    (module_id,),
+                                )
+                            ]
+                            payload_by_record = {
+                                int(payload.get("record_index", payload.get("ordinal", -1))): payload
+                                for _, payload in raw_tactic_rows
+                            }
+                            payload_children: dict[int, list[int]] = {}
+                            for key, payload in payload_by_record.items():
+                                parent_key = payload.get("parent_tactic_id")
+                                if parent_key is not None:
+                                    payload_children.setdefault(int(parent_key), []).append(key)
 
                         def gather_ident_refs(record_key: int) -> list[dict]:
                             result: list[dict] = []
@@ -670,6 +684,11 @@ def _analyze_one(
                                     continue
                                 seen_keys.add(current)
                                 current_payload = payload_by_record.get(current)
+                                if current != record_key and (
+                                    current in selected_keys
+                                    or (current_payload or {}).get("live") in (False, "false")
+                                ):
+                                    continue
                                 if current_payload:
                                     for item in current_payload.get("ident_refs", []) or []:
                                         if isinstance(item, dict):
@@ -687,8 +706,9 @@ def _analyze_one(
                                 if isinstance(payload_range, dict)
                                 else 1
                             )
-                            if not decl_match and not (
-                                matching_start <= tactic_line < next_start
+                            if not decl_match and (
+                                payload.get("decl_name") not in {None, "", "unknown"}
+                                or not matching_start <= tactic_line < next_start
                             ):
                                 continue
                             live = payload.get("live")
@@ -711,13 +731,17 @@ def _analyze_one(
                                 continue
                             if payload.get("synthetic_syntax", True):
                                 continue
-                            candidate_rows.append((row_id, payload))
+                            candidate_rows.append((row_id, dict(payload)))
 
                         selected_rows = candidate_rows
+                        selected_keys = {
+                            int(payload.get("record_index", payload.get("ordinal", -1)))
+                            for _, payload in selected_rows
+                        }
                         selected_rows.sort(
                             key=lambda item: (
-                                item[1].get("range", {}).get("start", {}).get("line", 0),
-                                item[1].get("range", {}).get("start", {}).get("column", 0),
+                                (item[1].get("range") or {}).get("start", {}).get("line", 0),
+                                (item[1].get("range") or {}).get("start", {}).get("column", 0),
                                 item[1].get("record_index", 0),
                             )
                         )
@@ -786,7 +810,9 @@ def _analyze_one(
                             term_records=term_records,
                             source_text=source_text,
                         )
-                        proof_graph.write(proofs_dir)
+                        proof_graph.write(
+                            proofs_dir, full_targets=full_targets, narrative_targets=narrative_targets
+                        )
                         log_event(
                             "proof_graph_written",
                             project_id=project_id,
@@ -813,14 +839,9 @@ def _analyze_one(
             used_in_steps = {key: len(value) for key, value in used_in_steps_sets.items()}
             graphs_dir = project_dir / "graphs"
             graphs_dir.mkdir(parents=True, exist_ok=True)
-            dag = DeclarationDAG(project_id, scope, keep_aux=keep_aux)
-            dag.add_project_declarations(
-                declarations,
-                source_files={},
-                tactic_records=tactic_records if result.status == "built" else [],
-                constant_meta=constant_meta if result.status == "built" else {},
-                used_in_steps=used_in_steps,
-            )
+            for node, data in dag.graph.nodes(data=True):
+                if data.get("project"):
+                    data["used_in_steps"] = used_in_steps.get(node, 0)
             declaration_by_name = {item["name"]: item for item in declarations}
             for name, parent in dag.folded_into.items():
                 parent_record = declaration_by_name.get(parent)
@@ -848,6 +869,7 @@ def _analyze_one(
                 dag=dag.graph,
                 dag_json_path=dag_json,
                 graphml_path=graphml,
+                constant_meta=constant_meta,
             )
             report.validate_dag_metadata(
                 declarations=declarations,

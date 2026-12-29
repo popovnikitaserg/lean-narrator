@@ -485,6 +485,7 @@ def test_pass_a_exporter_fixture(tmp_path: Path) -> None:
             store=store,
             timeout_seconds=300,
         )
+        metadata = store.iter_constant_meta("project-spike")
     names = {record["name"] for record in records}
     assert "have_exact" in names
     theorem = next(record for record in records if record["name"] == "have_exact")
@@ -497,13 +498,11 @@ def test_pass_a_exporter_fixture(tmp_path: Path) -> None:
     assert [item["name"] for item in theorem["statement_context"]["variables"]] == ["p", "q"]
     assert [item["name"] for item in theorem["statement_context"]["assumptions"]] == ["hp", "hq"]
     assert theorem["statement_context"]["goal_pretty"] == "p ∧ q"
-    assert all(ref["kind"] and ref["statement_pretty"] for ref in theorem["const_refs"])
+    assert all("type_expr_raw" not in ref for ref in theorem["const_refs"])
     assert all(
-        ref["type_expr_id"]
-        and ref["type_expr_raw"]
-        and "is_class" in ref
-        and "is_projection" in ref
-        and "is_auto_generated" in ref
+        metadata[ref["const_name"]]["type_expr_id"]
+        and "is_class" in metadata[ref["const_name"]]
+        and "is_projection" in metadata[ref["const_name"]]
         for ref in theorem["const_refs"]
     )
     with sqlite3.connect(store_path) as connection:
@@ -547,7 +546,7 @@ def test_pass_a_streams_exporter_output_to_temporary_file(
         stdout.write(json.dumps(record).encode("utf-8") + b"\n")
         return subprocess.CompletedProcess(command, 0)
 
-    monkeypatch.setattr("lean2graph.extract.pass_a.subprocess.run", fake_run)
+    monkeypatch.setattr("lean2graph.extract.pass_a.run_exporter", fake_run)
 
     with RawStore(tmp_path / "facts.sqlite") as store:
         records = PassAExtractor(exporter).run(

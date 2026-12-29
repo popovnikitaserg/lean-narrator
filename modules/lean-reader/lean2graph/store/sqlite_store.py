@@ -12,7 +12,9 @@ RAW_EXPRESSION_FIELDS = {
     "type_expr_raw",
     "expected_type_expr_raw",
 }
-USED_FVAR_FIELDS = {"fvar_id", "user_name", "inaccessible_name"}
+USED_FVAR_FIELDS = {
+    "fvar_id", "user_name", "inaccessible_name", "is_prop", "is_let", "occurrence_kinds",
+}
 
 
 def _compact_payload(value: object) -> object:
@@ -171,6 +173,8 @@ class RawStore:
                 origin TEXT NOT NULL,
                 schema_version TEXT NOT NULL
             );
+            CREATE INDEX IF NOT EXISTS tactic_node_decl_id_idx ON tactic_node(decl_id);
+            CREATE INDEX IF NOT EXISTS expr_node_decl_kind_idx ON expr_node(decl_id, kind);
             CREATE TABLE IF NOT EXISTS goal_state (
                 id TEXT PRIMARY KEY,
                 decl_id TEXT NOT NULL,
@@ -367,11 +371,13 @@ class RawStore:
                     expression["type_expr_raw"],
                     expression.get("type_pretty", ""),
                 )
+        self.connection.execute("DELETE FROM decl_axiom WHERE decl_id = ?", (decl_id,))
         for axiom_name in record.get("axioms", []):
             self.connection.execute(
                 "INSERT OR IGNORE INTO decl_axiom VALUES (?, ?, ?, ?, ?)",
                 (project_id, decl_id, axiom_name, "lean_env", SCHEMA_VERSION),
             )
+        self.connection.execute("DELETE FROM const_ref WHERE decl_id = ?", (decl_id,))
         for ref in record.get("const_refs", []):
             self.connection.execute(
                 """
@@ -403,7 +409,6 @@ class RawStore:
                     ref["type_expr_raw"],
                     ref.get("statement_pretty", ""),
                 )
-        self.connection.commit()
         return decl_id
 
     def put_expression(
@@ -466,7 +471,6 @@ class RawStore:
             "INSERT INTO error(project_id, scope, name, message, origin, schema_version) VALUES (?, ?, ?, ?, ?, ?)",
             (project_id, scope, name, message, "lean_env", SCHEMA_VERSION),
         )
-        self.connection.commit()
 
     def put_warning(
         self,
@@ -495,12 +499,15 @@ class RawStore:
                 SCHEMA_VERSION,
             ),
         )
-        self.connection.commit()
-
     def put_constant_meta(self, project_id: str, module: str, record: dict) -> None:
         const_name = record.get("const_name")
         if not const_name:
             return
+        if record.get("type_expr_id") and record.get("type_expr_raw"):
+            self.put_expression(
+                record["type_expr_id"], f"decl:{project_id}:{const_name}", "referenced_type",
+                record["type_expr_raw"], record.get("statement_pretty") or "",
+            )
         self.connection.execute(
             """
             INSERT OR REPLACE INTO constant_meta
@@ -511,7 +518,7 @@ class RawStore:
                 project_id,
                 const_name,
                 module,
-                json.dumps(record, ensure_ascii=False, sort_keys=True),
+                json.dumps(_compact_payload(record), ensure_ascii=False, sort_keys=True),
                 "lean_env",
                 SCHEMA_VERSION,
             ),
@@ -535,11 +542,11 @@ class RawStore:
         self.connection.execute("DELETE FROM tactic_node WHERE decl_id = ?", (decl_id,))
         self.connection.execute("DELETE FROM mvar_assignment WHERE decl_id = ?", (decl_id,))
         self.connection.execute("DELETE FROM step WHERE decl_id = ?", (decl_id,))
+        self.connection.execute("DELETE FROM goal_state WHERE decl_id = ?", (decl_id,))
         self.connection.execute(
             "DELETE FROM expr_node WHERE decl_id = ? AND origin = 'lean_infotree'",
             (decl_id,),
         )
-        self.connection.commit()
 
     def put_tactic(self, project_id: str, module: str, record: dict) -> str:
         ordinal = record["ordinal"]

@@ -22,9 +22,12 @@ from app.core.config import settings
 from app.core.exceptions import PipelineError
 
 
-_MATHLIB_IMPORT = re.compile(r"(?m)^\s*import\s+(?:Mathlib(?:\.[A-Za-z0-9_'.]+)?)(?:\s|$)")
-_LEAN_IMPORT = re.compile(r"(?m)^\s*import\s+([A-Za-z0-9_'.]+)")
+_LEAN_IMPORT = re.compile(r"(?m)^[ \t]*(?:public\s+)?(?:meta\s+)?import\s+(?:all\s+)?([A-Za-z0-9_'.]+)")
 _IGNORED_DIRS = {".git", ".lake", "__pycache__", ".pytest_cache"}
+
+
+def _is_mathlib_module(name: str) -> bool:
+    return name == "Mathlib" or name.startswith("Mathlib.")
 
 
 @dataclass(frozen=True)
@@ -197,7 +200,8 @@ class LeanEnvironmentManager:
         )
         return False, is_standalone
 
-    def _source_imports(self, project: Path) -> list[str]:
+    @staticmethod
+    def _source_imports(project: Path) -> list[str]:
         imports: set[str] = set()
         for path in project.rglob("*.lean"):
             if any(part in _IGNORED_DIRS for part in path.relative_to(project).parts):
@@ -229,7 +233,7 @@ class LeanEnvironmentManager:
             "lean_lib LeanNarrator where\n"
             f"  roots := #[{roots}]\n"
         )
-        if any(name == "Mathlib" or name.startswith("Mathlib.") for name in imports):
+        if any(_is_mathlib_module(name) for name in imports):
             lakefile += (
                 "\nrequire mathlib from git\n"
                 '  "https://github.com/leanprover-community/mathlib4.git"\n'
@@ -354,15 +358,7 @@ class LeanEnvironmentManager:
 
     @staticmethod
     def _has_mathlib_import(project: Path) -> bool:
-        for path in project.rglob("*.lean"):
-            if any(part in _IGNORED_DIRS for part in path.relative_to(project).parts):
-                continue
-            try:
-                if _MATHLIB_IMPORT.search(path.read_text(encoding="utf-8")):
-                    return True
-            except (OSError, UnicodeDecodeError):
-                continue
-        return False
+        return any(_is_mathlib_module(name) for name in LeanEnvironmentManager._source_imports(project))
 
     def _package_dir(self, project: Path, manifest: dict) -> Path:
         relative = Path(str(manifest.get("packagesDir") or ".lake/packages"))
@@ -467,7 +463,7 @@ class LeanEnvironmentManager:
         imports = self._source_imports(project)
         modules = [
             name for name in imports
-            if name == "Mathlib" or name.startswith("Mathlib.")
+            if _is_mathlib_module(name)
         ]
         command = [settings.lake_executable, "exe", "cache", "get"]
         if modules and "Mathlib" not in modules:

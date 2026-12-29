@@ -59,8 +59,11 @@ class ModuleCache:
         pass_name: str,
         dependency_files: Iterable[Path] | None = None,
         lake_manifest: Path | None = None,
+        project_id: str = "",
+        module: str = "",
     ) -> str:
         digest = hashlib.sha256()
+        digest.update(json.dumps([project_id, module]).encode("utf-8"))
         digest.update(source.read_bytes())
         digest.update((toolchain or "none").encode("utf-8"))
         digest.update(exporter.read_bytes())
@@ -75,6 +78,8 @@ class ModuleCache:
         digest.update(pass_name.encode("utf-8"))
         if pass_name == "pass_b":
             digest.update(self.STREAM_SCHEMA_VERSION.encode("ascii"))
+        elif pass_name == "pass_a":
+            digest.update(b"full-module-only")
         return digest.hexdigest()
 
     def get(self, key: str) -> list[dict] | None:

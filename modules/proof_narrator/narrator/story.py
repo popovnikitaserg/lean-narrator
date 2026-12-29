@@ -127,7 +127,7 @@ class Storyteller:
                 m = self.g.nodes[d]
                 if m.kind != "mathlib" and len(m.member_of) == 1 and m.member_of[0] != n.member_of[0]:
                     deps[n.member_of[0]].add(m.member_of[0])
-        if "setup" in deps:
+        if "setup" in deps and not deps["setup"]:
             for c in ids:
                 if c != "setup":
                     deps[c].add("setup")
@@ -138,7 +138,13 @@ class Storyteller:
                     profiles[c][k] = profiles[c].get(k, 0) + v
         profiles = {c: ({k: v / sum(p.values()) for k, v in p.items()} if p else {}) for c, p in profiles.items()}
         start = {d: 1.0 for d in aud.known_domains}
-        order, log = order_chunks(deps, profiles, {c: i for i, c in enumerate(ids)}, start)
+        first_step: dict[str, int] = {}
+        for i, node_id in enumerate(self.g.topological_order()):
+            for c in self.g.nodes[node_id].member_of:
+                first_step.setdefault(c, i)
+        order, log = order_chunks(
+            deps, profiles, {c: i for i, c in enumerate(ids)}, start, fallback_rank=first_step,
+        )
         rank = {c: i for i, c in enumerate(order)}
         chain_of = {}
         for n in self.g.nodes.values():

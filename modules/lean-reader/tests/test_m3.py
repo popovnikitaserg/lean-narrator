@@ -44,6 +44,8 @@ def test_store_raw_tactic_and_partial_assignment(tmp_path: Path) -> None:
                             {
                                 "fvar_id": "f-h",
                                 "user_name": "h",
+                                "is_prop": True,
+                                "is_let": False,
                                 "type_expr_raw": "raw type",
                             }
                         ],
@@ -61,7 +63,9 @@ def test_store_raw_tactic_and_partial_assignment(tmp_path: Path) -> None:
     )
     assignment = tactic_payload["assignments"][0]
     assert "expr_raw" not in assignment
-    assert assignment["used_fvars"] == [{"fvar_id": "f-h", "user_name": "h"}]
+    assert assignment["used_fvars"] == [
+        {"fvar_id": "f-h", "user_name": "h", "is_prop": True, "is_let": False}
+    ]
     expression_payload = json.loads(
         connection.execute(
             "select payload_json from expr_node where id = 'expr:test:proof'"
@@ -114,7 +118,7 @@ def test_pass_b_streams_output_and_resumes_from_record_cache(
         )
         return subprocess.CompletedProcess(command, 0)
 
-    monkeypatch.setattr("lean2graph.extract.pass_b.subprocess.run", fake_run)
+    monkeypatch.setattr("lean2graph.extract.pass_b.run_exporter", fake_run)
     with ModuleCache(tmp_path / "module-cache.sqlite") as cache:
         with RawStore(tmp_path / "facts.sqlite") as store:
             extractor = PassBExtractor(exporter)
@@ -156,6 +160,14 @@ def test_pass_b_fixture(tmp_path: Path) -> None:
             store=store,
             timeout_seconds=300,
         )
+        tactics = [
+            json.loads(row[0])
+            for row in store.connection.execute("SELECT payload_json FROM tactic_node")
+        ]
     assert counts["tactic"] > 0
     assert counts["term"] > 0
     assert counts["macro"] > 0
+    assert any(
+        fvar.get("user_name") == "hp" and fvar.get("is_prop") is True
+        for tactic in tactics for fvar in tactic.get("used_fvars", [])
+    )

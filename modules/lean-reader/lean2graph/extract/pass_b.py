@@ -1,13 +1,13 @@
 from __future__ import annotations
 
 import json
-import os
-import signal
 import subprocess
 import tempfile
 from pathlib import Path
 from typing import BinaryIO
 from lean2graph.cache.cache import ModuleCache
+from lean2graph.extract.process import run_exporter
+from lean2graph.extract.sources import project_sources
 from lean2graph.logging_utils import log_event
 
 from lean2graph.store.sqlite_store import RawStore
@@ -52,37 +52,30 @@ class PassBExtractor:
         only_decl: str | None = None,
     ) -> dict[str, int]:
         counts = {"tactic": 0, "term": 0, "macro": 0, "error": 0}
-        sources = sorted(
-            p
-            for p in root.rglob("*.lean")
-            if ".lake" not in p.parts and p.name != "lakefile.lean"
-        )
+        sources = project_sources(root)
+        dependencies = [*sources, root / "lakefile.lean", root / "lakefile.toml"]
         for source in sources:
             module = self.module_name(root, source)
             if only_module and module != only_module:
                 continue
             log_event("pass_b_module_start", project_id=project_id, module=module)
-            # store.clear_infotree_module(project_id, module)
-            dependency_files = sorted(
-                p
-                for p in root.rglob("*.lean")
-                if ".lake" not in p.parts and p != source
-            )
             cache_key = (
                 cache.key(
                     source=source,
                     toolchain=toolchain,
                     exporter=self.exporter,
                     pass_name="pass_b",
-                    dependency_files=dependency_files,
+                    dependency_files=dependencies,
                     lake_manifest=root / "lake-manifest.json",
+                    project_id=project_id,
+                    module=module,
                 )
                 if cache is not None
                 else None
             )
             streamed_records = (
                 cache.iter_stream_records(cache_key)
-                if cache is not None and cache_key
+                if resume and cache is not None and cache_key
                 else None
             )
             if resume and streamed_records is not None:
@@ -118,6 +111,7 @@ class PassBExtractor:
                         counts["error"] += 1
                 if cache_hits is not None:
                     cache_hits.append(str(source.relative_to(root)))
+                store.connection.commit()
                 continue
 
             if cache is not None and cache_key:
@@ -134,13 +128,12 @@ class PassBExtractor:
             ]
             with tempfile.TemporaryFile() as stdout_file, tempfile.TemporaryFile() as stderr_file:
                 try:
-                    result = subprocess.run(
+                    result = run_exporter(
                         command,
                         cwd=root,
                         stdout=stdout_file,
                         stderr=stderr_file,
                         timeout=timeout_seconds,
-                        start_new_session=True,
                     )
                 except subprocess.TimeoutExpired:
                     store.put_error(project_id, "module", module, "Pass B module timeout")
@@ -159,11 +152,13 @@ class PassBExtractor:
                 stdout_file.seek(0)
 
                 cache_records: list[dict] = []
-                records: list[dict] = []
                 cached_count = 0
+                cache_bytes = 0
+                malformed = False
 
-                # Сначала только читаем результат.
-                # Пока ничего не записываем в основное хранилище.
+                if not only_decl:
+                    store.clear_infotree_module(project_id, module)
+
                 for line_number, line in enumerate(stdout_file, start=1):
                     if not line.lstrip().startswith(b"{"):
                         continue
@@ -171,6 +166,7 @@ class PassBExtractor:
                     try:
                         record = json.loads(line)
                     except json.JSONDecodeError as exc:
+                        malformed = True
                         store.put_error(
                             project_id,
                             "jsonl",
@@ -183,13 +179,12 @@ class PassBExtractor:
                     if not isinstance(record, dict):
                         continue
 
-                    records.append(record)
-
                     # Кэшируем полный поток, не применяя only_decl.
                     if cache is not None and cache_key:
                         cache_records.append(record)
+                        cache_bytes += len(line)
 
-                        if len(cache_records) == 64:
+                        if len(cache_records) == 64 or cache_bytes >= 2 * 1024 * 1024:
                             cache.append_stream_records(
                                 cache_key,
                                 cached_count,
@@ -197,22 +192,8 @@ class PassBExtractor:
                             )
                             cached_count += len(cache_records)
                             cache_records.clear()
+                            cache_bytes = 0
 
-                # Дописываем оставшиеся записи в кэш.
-                if cache is not None and cache_key and cache_records:
-                    cache.append_stream_records(
-                        cache_key,
-                        cached_count,
-                        cache_records,
-                    )
-
-                # При ошибке exporter старые данные модуля не удаляем,
-                # но уже прочитанные записи сохраняем, чтобы не терять частичный результат.
-                if result.returncode == 0 and not only_decl:
-                    store.clear_infotree_module(project_id, module)
-
-                # Записываем результат завершившегося exporter (в том числе частичный).
-                for record in records:
                     if only_decl and record.get("decl_name") not in {
                         only_decl,
                         "unknown",
@@ -248,8 +229,10 @@ class PassBExtractor:
                         )
                         counts["error"] += 1
 
-                if result.returncode == 0:
+                if result.returncode == 0 and not malformed:
                     if cache is not None and cache_key:
+                        if cache_records:
+                            cache.append_stream_records(cache_key, cached_count, cache_records)
                         cache.complete_stream(cache_key)
                 else:
                     if cache is not None and cache_key:
@@ -275,6 +258,7 @@ class PassBExtractor:
                         records=sum(counts[k] for k in ("tactic", "term", "macro")),
                         message=message[-4000:],
                     )
+            store.connection.commit()
             log_event(
                 "pass_b_module_complete",
                 project_id=project_id,

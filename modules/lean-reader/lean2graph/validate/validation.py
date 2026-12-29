@@ -206,6 +206,7 @@ class ValidationReport:
         dag: nx.DiGraph,
         dag_json_path: Path,
         graphml_path: Path,
+        constant_meta: dict[str, dict] | None = None,
     ) -> None:
         self.add(
             "V1",
@@ -224,15 +225,17 @@ class ValidationReport:
             matched_toolchain,
         )
         project_names = {record["name"] for record in declarations}
+        resolved_names = project_names | {
+            name for name, metadata in (constant_meta or {}).items()
+            if metadata.get("kind") not in {None, "", "unknown"}
+        }
         unresolved: list[str] = []
         resolved = 0
         total = 0
         for record in declarations:
             for ref in record.get("const_refs", []):
                 total += 1
-                if ref["const_name"] in project_names:
-                    resolved += 1
-                elif ref["const_name"].startswith(("Nat.", "Lean.", "And.", "Eq.", "Bool.", "List.", "Option.", "Classical.", "Decidable.", "Prop", "Type", "Nat", "And", "Eq", "Bool", "List", "Option")):
+                if ref["const_name"] in resolved_names:
                     resolved += 1
                 else:
                     unresolved.append(ref["const_name"])
@@ -704,6 +707,12 @@ class ValidationReport:
             declaration_ids = set()
             declaration_names = {}
             reference_failures.append("declaration_dag.full.json:missing_or_invalid")
+        try:
+            narrative_dag = json.loads((graphs_dir / "declaration_dag.narrative.json").read_text(encoding="utf-8"))
+            narrative_ids = {node["id"] for node in narrative_dag.get("nodes", [])}
+        except (OSError, json.JSONDecodeError, KeyError, TypeError):
+            narrative_ids = set()
+            reference_failures.append("declaration_dag.narrative.json:missing_or_invalid")
 
         output_root = graphs_dir.parent
         output_json_files = set(graphs_dir.rglob("*.json"))
@@ -748,6 +757,7 @@ class ValidationReport:
         for proof_file in proof_files:
             try:
                 data = json.loads(proof_file.read_text(encoding="utf-8"))
+                profile_ids = narrative_ids if data.get("profile") == "narrative" else declaration_ids
                 nodes_by_id = {node["id"]: node for node in data["nodes"]}
                 ids = set(nodes_by_id)
                 refs_by_inference: dict[str, set[str]] = {}
@@ -799,7 +809,7 @@ class ValidationReport:
                     target = nodes_by_id.get(edge.get("target"), {})
                     if edge.get("kind") == "refs":
                         ref_target = str(edge.get("target", ""))
-                        if ref_target not in declaration_ids:
+                        if ref_target not in profile_ids:
                             reference_failures.append(f"{proof_file.name}:{edge['target']}")
                         if source.get("kind") == "inference":
                             refs_by_inference.setdefault(edge["source"], set()).add(
@@ -820,7 +830,7 @@ class ValidationReport:
                         if source.get("kind") != "inference" or target.get("kind") != "inference":
                             semantic_failures.append(f"{proof_file.name}:invalid-next-step-endpoints")
                     elif edge.get("kind") == "refs":
-                        if source.get("kind") != "inference" or str(edge.get("target", "")) not in declaration_ids:
+                        if source.get("kind") != "inference" or str(edge.get("target", "")) not in profile_ids:
                             semantic_failures.append(f"{proof_file.name}:invalid-ref-endpoints")
 
                 for inference_id, expected_fvars in used_fvars_by_inference.items():
@@ -1078,27 +1088,38 @@ class ValidationReport:
 
         # V25: InfoTree parent/range integrity.
         v25_failures: list[str] = []
-        tactic_payloads: list[dict] = []
+        by_record = {}
         try:
             with sqlite3.connect(store_path) as connection:
-                tactic_payloads = [
+                parent_facts = [
                     json.loads(row[0])
-                    for row in connection.execute("SELECT payload_json FROM tactic_node")
+                    for row in connection.execute("""
+                        SELECT json_object(
+                            'module', json_extract(payload_json, '$.module'),
+                            'record_index', COALESCE(json_extract(payload_json, '$.record_index'),
+                                                     json_extract(payload_json, '$.ordinal')),
+                            'parent_tactic_id', json_extract(payload_json, '$.parent_tactic_id'),
+                            'syntax_kind', json_extract(payload_json, '$.syntax_kind'),
+                            'source_text', substr(trim(json_extract(payload_json, '$.source_text')), 1, 16),
+                            'range', json_extract(payload_json, '$.range')
+                        ) FROM tactic_node
+                    """)
                 ]
-            by_record = {}
-            for payload in tactic_payloads:
+            for payload in parent_facts:
                 key = payload.get("record_index", payload.get("ordinal"))
                 if key is not None:
-                    by_record[int(key)] = payload
-            for payload in tactic_payloads:
-                key = payload.get("record_index", payload.get("ordinal"))
+                    by_record[(payload.get("module"), int(key))] = payload
+            for payload in parent_facts:
+                module = payload.get("module")
+                key = f"{module}:{payload.get('record_index', payload.get('ordinal'))}"
                 parent = payload.get("parent_tactic_id")
                 if parent is None:
                     continue
-                if int(parent) not in by_record:
+                parent_key = (module, int(parent))
+                if parent_key not in by_record:
                     v25_failures.append(f"{key}:missing_parent:{parent}")
                     continue
-                parent_payload = by_record[int(parent)]
+                parent_payload = by_record[parent_key]
                 child_range = payload.get("range")
                 parent_syntax = str(parent_payload.get("syntax_kind", ""))
                 parent_text = str(parent_payload.get("source_text", "")).strip()
@@ -1122,39 +1143,43 @@ class ValidationReport:
         except Exception as exc:
             v25_failures.append(str(exc))
         self.add(
-            "V25", "blocking", "infotree_integrity", len(tactic_payloads),
+            "V25", "blocking", "infotree_integrity", len(by_record),
             sorted(set(v25_failures))[:20], not v25_failures,
         )
 
         # V27: fragments are own-level.
         v27_failures: list[str] = []
-        for payload in tactic_payloads:
-            own: set[str] = set()
-            for assignment in payload.get("assignments", []) or []:
-                for const in assignment.get("consts", []) or []:
-                    if isinstance(const, dict) and const.get("name"):
-                        own.add(str(const["name"]))
-            for const in payload.get("used_consts", []) or []:
-                name = const.get("name") if isinstance(const, dict) else str(const)
-                if name and str(name) not in own and payload.get("assignments"):
-                    v27_failures.append(f"{payload.get('record_index')}:{name}")
+        v28_failures: list[str] = []
+        live_false = 0
+        live_unknown = 0
+        try:
+            with sqlite3.connect(store_path) as connection:
+                for (raw,) in connection.execute("SELECT payload_json FROM tactic_node"):
+                    payload = json.loads(raw)
+                    own = {
+                        str(const["name"])
+                        for assignment in payload.get("assignments", []) or []
+                        for const in assignment.get("consts", []) or []
+                        if isinstance(const, dict) and const.get("name")
+                    }
+                    for const in payload.get("used_consts", []) or []:
+                        name = const.get("name") if isinstance(const, dict) else str(const)
+                        if name and str(name) not in own and payload.get("assignments"):
+                            v27_failures.append(f"{payload.get('record_index')}:{name}")
+                    live = payload.get("live")
+                    if live is False or live == "false":
+                        live_false += 1
+                    elif live == "unknown" or live is None:
+                        live_unknown += 1
+                        if not payload.get("live_reason"):
+                            v28_failures.append(str(payload.get("record_index")))
+        except (sqlite3.Error, ValueError) as exc:
+            v27_failures.append(str(exc))
+            v28_failures.append(str(exc))
         self.add(
             "V27", "blocking", "fragment_const_scope", len(v27_failures),
             sorted(set(v27_failures))[:20], not v27_failures,
         )
-
-        # V28: liveness.
-        v28_failures: list[str] = []
-        live_false = 0
-        live_unknown = 0
-        for payload in tactic_payloads:
-            live = payload.get("live")
-            if live is False or live == "false":
-                live_false += 1
-            elif live == "unknown" or live is None:
-                live_unknown += 1
-                if not payload.get("live_reason"):
-                    v28_failures.append(str(payload.get("record_index")))
         self.add(
             "V28", "warning", "step_liveness",
             {"false": live_false, "unknown": live_unknown},
@@ -1167,12 +1192,13 @@ class ValidationReport:
         v29_failures: list[str] = []
         v30_failures: list[str] = []
         v33_failures: list[str] = []
-        dag_ids: set[str] = set()
-        try:
-            dag_full = json.loads((graphs_dir / "declaration_dag.full.json").read_text(encoding="utf-8"))
-            dag_ids = {node["id"] for node in dag_full.get("nodes", [])}
-        except (OSError, json.JSONDecodeError):
-            dag_ids = set()
+        dag_ids: dict[str, set[str]] = {}
+        for profile in ("full", "narrative"):
+            try:
+                data = json.loads((graphs_dir / f"declaration_dag.{profile}.json").read_text(encoding="utf-8"))
+                dag_ids[profile] = {node["id"] for node in data.get("nodes", [])}
+            except (OSError, json.JSONDecodeError):
+                dag_ids[profile] = set()
         for proof_path in sorted(proof_dir.glob("*.json")):
             try:
                 proof = json.loads(proof_path.read_text(encoding="utf-8"))
@@ -1204,7 +1230,7 @@ class ValidationReport:
                     if edge.get("provenance") == "authored":
                         authored += 1
                     target = str(edge.get("target", ""))
-                    if target not in dag_ids:
+                    if target not in dag_ids.get(profile, dag_ids["full"]):
                         v30_failures.append(f"{proof_path.name}:{target}")
                     if profile == "narrative" and edge.get("provenance") == "automation_default":
                         v29_failures.append(f"{proof_path.name}:automation_default-ref")

@@ -580,6 +580,23 @@ class DeclarationDAG:
                     result.add("norm_num")
         return {name: True for name in sorted(result & tactic_names)}
 
+    def narrative_edge_keys(self):
+        for source, target, key, data in self.graph.edges(data=True, keys=True):
+            target_data = self.graph.nodes[target]
+            role = target_data.get("target_role")
+            project = target_data.get("project")
+            if role == "type_abbrev":
+                if project and data.get("type") == "type_uses":
+                    yield source, target, key
+            elif project or role in {"lemma", "definition"}:
+                yield source, target, key
+
+    def narrative_node_ids(self) -> set[str]:
+        nodes = {node for node, data in self.graph.nodes(data=True) if data.get("project")}
+        for source, target, _ in self.narrative_edge_keys():
+            nodes.update((source, target))
+        return nodes
+
     def write(self, directory: Path) -> tuple[Path, Path]:
         self.normalize_graph()
         directory.mkdir(parents=True, exist_ok=True)
@@ -651,21 +668,12 @@ class DeclarationDAG:
         for node, data in self.graph.nodes(data=True):
             if data.get("project"):
                 narrative.add_node(node, **data)
-        for source, target, key, data in self.graph.edges(data=True, keys=True):
-            target_data = self.graph.nodes[target]
-            target_role = target_data.get("target_role")
-            is_project_target = bool(target_data.get("project"))
-            include = False
-            if target_role == "type_abbrev":
-                include = is_project_target and data.get("type") == "type_uses"
-            elif is_project_target or target_role in {"lemma", "definition"}:
-                include = True
-            if include:
-                if source not in narrative:
-                    narrative.add_node(source, **self.graph.nodes[source])
-                if target not in narrative:
-                    narrative.add_node(target, **target_data)
-                narrative.add_edge(source, target, key=key, **data)
+        for source, target, key in self.narrative_edge_keys():
+            if source not in narrative:
+                narrative.add_node(source, **self.graph.nodes[source])
+            if target not in narrative:
+                narrative.add_node(target, **self.graph.nodes[target])
+            narrative.add_edge(source, target, key=key, **self.graph.edges[source, target, key])
         narrative_path = directory / "declaration_dag.narrative.json"
         narrative_path.write_text(
             json.dumps(

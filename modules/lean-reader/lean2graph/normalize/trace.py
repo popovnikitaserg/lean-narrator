@@ -52,7 +52,7 @@ class TraceMatcher:
     def match_all(self) -> TraceResult:
         tactic_rows = self.connection.execute(
             "SELECT id, decl_id, payload_json FROM tactic_node"
-        ).fetchall()
+        )
         declarations = self.connection.execute(
             "SELECT id, name, value_pretty FROM declaration WHERE kind IN ('thm', 'theorem')"
         ).fetchall()

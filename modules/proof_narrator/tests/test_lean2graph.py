@@ -17,6 +17,27 @@ TEXTS = ROOT / "data" / "texts" / "elementary_card_bound.texts.json"
 
 
 class TestConvert(unittest.TestCase):
+    def test_selects_single_final_theorem_automatically(self):
+        explicit, report = convert(RUN, "elementary_card_bound", TEXTS)
+        automatic, automatic_report = convert(RUN, None, TEXTS)
+        self.assertEqual(explicit, automatic)
+        self.assertEqual(automatic_report["selected_declaration"], report["selected_declaration"])
+        self.assertTrue(any(source.startswith("proofs/") for source in automatic_report["sources"]))
+
+    def test_multiple_final_theorems_keep_project_overview(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            run = Path(tmp) / "run"
+            shutil.copytree(RUN, run)
+            path = run / "graphs" / "declaration_dag.full.json"
+            dag = json.loads(path.read_text(encoding="utf-8"))
+            theorem = next(n for n in dag["nodes"] if n["name"].endswith(".elementary_card_bound"))
+            dag["nodes"].append({**theorem, "id": "decl:example:Other.independent", "name": "Other.independent"})
+            path.write_text(json.dumps(dag), encoding="utf-8")
+            overview, report = convert(run, None, TEXTS)
+            self.assertEqual(len(overview["goals"]), 2)
+            self.assertIsNone(report["selected_declaration"])
+            self.assertFalse(any(source.startswith("proofs/") for source in report["sources"]))
+
     def test_structure_from_lean2graph(self):
         raw, rep = convert(RUN, "elementary_card_bound", TEXTS)
         nodes = {n["id"]: n for n in raw["nodes"]}

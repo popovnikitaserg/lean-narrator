@@ -245,27 +245,43 @@ def getRefMetadata (env : Environment) (projectId : String) (name : Name)
       typeExprRaw := rawExpr ci.type
     }
 
-partial def collectRefs (expr : Expr) (origin : String) (usageKind : String)
-    (result : Array (Name × String × String)) : Array (Name × String × String) :=
+def refChildren (expr : Expr) (usageKind : String) : Array (Expr × String) :=
   match expr with
-  | .const name _ =>
-      result.push (name, origin, usageKind)
-  | .app fn arg =>
-      let result := collectRefs fn origin "applied_head" result
-      collectRefs arg origin "argument" result
-  | .lam _ binding body _ =>
-      let result := collectRefs binding origin "type_level" result
-      collectRefs body origin usageKind result
-  | .forallE _ binding body _ =>
-      let result := collectRefs binding origin "type_level" result
-      collectRefs body origin "type_level" result
-  | .letE _ type value body _ =>
-      let result := collectRefs type origin "type_level" result
-      let result := collectRefs value origin "argument" result
-      collectRefs body origin usageKind result
-  | .mdata _ expr => collectRefs expr origin usageKind result
-  | .proj _ _ expr => collectRefs expr origin "argument" result
-  | _ => result
+  | .app fn arg => #[(fn, "applied_head"), (arg, "argument")]
+  | .lam _ binding body _ => #[(binding, "type_level"), (body, usageKind)]
+  | .forallE _ binding body _ => #[(binding, "type_level"), (body, "type_level")]
+  | .letE _ type value body _ => #[(type, "type_level"), (value, "argument"), (body, usageKind)]
+  | .mdata _ child => #[(child, usageKind)]
+  | .proj _ _ child => #[(child, "argument")]
+  | _ => #[]
+
+partial def refPostorder (key : Expr × String) :
+    StateM (Std.HashSet (Expr × String) × Array (Expr × String)) Unit := do
+  if (← get).1.contains key then return
+  modify fun (seen, nodes) => (seen.insert key, nodes)
+  for child in refChildren key.1 key.2 do
+    refPostorder child
+  modify fun (seen, nodes) => (seen, nodes.push key)
+
+def collectRefs (expr : Expr) (origin : String) (usageKind : String)
+    (result : Std.HashMap (Name × String × String) Nat) :
+    Std.HashMap (Name × String × String) Nat := Id.run do
+  let root := (expr, usageKind)
+  let (_, (_, nodes)) := (refPostorder root).run ({}, #[])
+  let mut weights : Std.HashMap (Expr × String) Nat := {}
+  weights := weights.insert root 1
+  let mut result := result
+  -- Propagate multiplicity from parents to children without expanding the shared terms.
+  for key in nodes.reverse do
+    let count := weights.getD key 0
+    match key.1 with
+    | .const name _ =>
+        let ref := (name, origin, key.2)
+        result := result.insert ref (result.getD ref 0 + count)
+    | _ =>
+        for child in refChildren key.1 key.2 do
+          weights := weights.insert child (weights.getD child 0 + count)
+  return result
 
 def constantMetadataJson (env : Environment) (projectId moduleName : String)
     (name : Name) (metadata : RefMetadata) (auxParent : Option Name) (auxKind : Option String)
@@ -299,10 +315,12 @@ unsafe def main (args : List String) : IO Unit := do
 
   Lean.initSearchPath (← Lean.findSysroot)
   Lean.enableInitializersExecution
+  let importStart ← IO.monoMsNow
   let input ← IO.FS.readFile fileName
   let inputCtx := Parser.mkInputContext input fileName
   let (header, parserState, headerMessages) ← Parser.parseHeader inputCtx
   let (beforeEnv, headerMessages) ← Elab.processHeader header {} headerMessages inputCtx
+  let importMs := (← IO.monoMsNow) - importStart
   let initialState := { Command.mkState beforeEnv headerMessages {} with infoState.enabled := true }
   let frontendContext : Frontend.Context := { inputCtx := inputCtx }
   let frontendStateRef ← IO.mkRef ({
@@ -312,8 +330,13 @@ unsafe def main (args : List String) : IO Unit := do
   } : Frontend.State)
   let declarationContexts ← IO.mkRef ({} : Std.HashMap Name Json)
   let mut finished := false
+  let mut frontendMs : Nat := 0
+  let mut contextMs : Nat := 0
   while !finished do
+    let commandStart ← IO.monoMsNow
     let done ← Frontend.processCommand.run frontendContext frontendStateRef
+    let contextStart ← IO.monoMsNow
+    frontendMs := frontendMs + (contextStart - commandStart)
     let frontendState ← frontendStateRef.get
     let commandState := frontendState.commandState
     let env := commandState.env
@@ -336,7 +359,9 @@ unsafe def main (args : List String) : IO Unit := do
       commands := #[]
     }
     finished := done
+    contextMs := contextMs + ((← IO.monoMsNow) - contextStart)
 
+  let exportStart ← IO.monoMsNow
   let frontendState ← frontendStateRef.get
   let commandState := frontendState.commandState
   for message in commandState.messages.toList do
@@ -382,29 +407,25 @@ unsafe def main (args : List String) : IO Unit := do
 
   let metadataCacheRef ← IO.mkRef ({} : Std.HashMap Name RefMetadata)
   let emittedMeta ← IO.mkRef ({} : Std.HashMap Name Bool)
-  for pair in env.constants.toList do
+  for pair in env.constants.map₂.toList do
     let name := pair.1
     if beforeEnv.constants.find? name |>.isSome then
       continue
     if let some ci := env.find? name then
       let kind := constantKind env name ci
-      let typeRefs := collectRefs ci.type "type" "type_level" #[]
-      let valueRefs :=
+      let typeRefs := collectRefs ci.type "type" "type_level" {}
+      let refsMap :=
         match ci.value? (allowOpaque := true) with
         | some value =>
           let origin := if kind == "def" || kind == "instance" || kind == "opaque" then "body" else "proof"
-          collectRefs value origin "applied_head" #[]
-        | none => #[]
-      let mut refsMap : Std.HashMap String (Name × String × String × Nat) := {}
-      for (usedName, origin, usageKind) in typeRefs ++ valueRefs do
-        let key := s!"{usedName}|{origin}|{usageKind}"
-        match refsMap.get? key with
-        | some (n, o, u, count) => refsMap := refsMap.insert key (n, o, u, count + 1)
-        | none => refsMap := refsMap.insert key (usedName, origin, usageKind, 1)
+          collectRefs value origin "applied_head" typeRefs
+        | none => typeRefs
       let mut refsJson : Array Json := #[]
-      let cache ← metadataCacheRef.get
-      for key in refsMap.keys.toArray.qsort (· < ·) do
-        if let some (usedName, origin, usageKind, count) := refsMap.get? key then
+      for key in refsMap.keys.toArray.qsort (fun (n, o, u) (n', o', u') =>
+          if n != n' then n.toString < n'.toString else if o != o' then o < o' else u < u') do
+        if let some count := refsMap.get? key then
+          let (usedName, origin, usageKind) := key
+          let cache ← metadataCacheRef.get
           let metadata ← match cache.get? usedName with
             | some metadata => pure metadata
             | none =>
@@ -516,3 +537,5 @@ unsafe def main (args : List String) : IO Unit := do
         ("truncated", Json.bool false),
       ]
       IO.println <| Json.mkObj fields |>.compress
+  let exportMs := (← IO.monoMsNow) - exportStart + contextMs
+  IO.eprintln s!"lean2graph timing: import_ms={importMs} frontend_ms={frontendMs} export_ms={exportMs}"

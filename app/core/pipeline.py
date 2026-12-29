@@ -51,9 +51,7 @@ class AnalysisPipeline:
             analysis.updated_at = now()
             session.commit()
 
-            result = self.lean.analyze_project(
-                prepared["project"], graphs_out, analysis.declaration
-            )
+            result = self.lean.analyze_project(prepared["project"], graphs_out)
             run_dir = Path(result["run_dir"])
 
             analysis.stage = "narrative_generation"
@@ -96,6 +94,8 @@ class AnalysisPipeline:
                     "lean": result["manifest"],
                     "lean_environment": result["environment"],
                     "narrative": generated["stdout"],
+                    "audience": analysis.audience,
+                    "polish": bool(analysis.polish),
                 }, ensure_ascii=False, indent=2),
                 encoding="utf-8",
             )
