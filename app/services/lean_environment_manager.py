@@ -31,6 +31,10 @@ def _is_mathlib_module(name: str) -> bool:
     return name == "Mathlib" or name.startswith("Mathlib.")
 
 
+def _missing_lake_package(error: PipelineError) -> bool:
+    return "configuration file is missing a package declaration" in str(error).replace("`", "")
+
+
 @dataclass(frozen=True)
 class LeanEnvironment:
     fingerprint: str
@@ -478,7 +482,14 @@ class LeanEnvironmentManager:
         command = [settings.lake_executable, "exe", "cache", "get"]
         if modules and "Mathlib" not in modules:
             command.extend(modules)
-        self._run(command, project, progress=progress)
+        try:
+            self._run(command, project, progress=progress)
+        except PipelineError as exc:
+            if not _missing_lake_package(exc):
+                raise
+            if progress:
+                progress.note("Повторная загрузка конфигурации Lake из исходников (lake -R)")
+            self._run([command[0], "-R", *command[1:]], project, progress=progress)
 
     def _materialize_locked_packages(
         self, project: Path, manifest: dict, *, progress: AnalysisProgress | None = None,
@@ -556,6 +567,12 @@ class LeanEnvironmentManager:
                     with self._file_lock("mathlib-cache-download", progress=progress):
                         self._cache_get(project, progress=progress)
                 except PipelineError as exc:
+                    detail = str(exc)
+                    if _missing_lake_package(exc) or "package configuration has errors" in detail:
+                        raise PipelineError(
+                            f"Lake не смог загрузить конфигурацию проекта или зависимости в {project}. "
+                            f"Проверьте объявления package в lakefile.lean или имя пакета в lakefile.toml.\n{detail}"
+                        ) from exc
                     cache_warning = str(exc)
             toolchain_lock = self._sha256(toolchain.encode("utf-8"))[:16]
             if progress:

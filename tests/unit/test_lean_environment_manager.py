@@ -212,6 +212,36 @@ def test_cold_environment_reports_first_run_stages(tmp_path, monkeypatch):
     ]
 
 
+@pytest.mark.parametrize("reconfigured", [True, False])
+def test_missing_package_reconfigures_lake_before_build(tmp_path, monkeypatch, reconfigured):
+    manager, calls = manager_with_fake_lake(tmp_path / "shared", monkeypatch)
+    original_run = manager._run
+    attempts = []
+
+    def run(command, project, **options):
+        if "cache" in command:
+            attempts.append(command)
+            if len(attempts) == 1 or not reconfigured:
+                raise PipelineError("error: configuration file is missing a `package` declaration")
+            return "cache fetched"
+        return original_run(command, project, **options)
+
+    monkeypatch.setattr(manager, "_run", run)
+    source = write_project(tmp_path / "source")
+    if reconfigured:
+        environment = manager.prepare(source, tmp_path / "job")
+        assert environment.mathlib_cache_warning is None
+        assert count_calls(calls, ["build"]) == 1
+    else:
+        with pytest.raises(PipelineError, match=r"конфигурацию.*project"):
+            manager.prepare(source, tmp_path / "job")
+        assert count_calls(calls, ["build"]) == 0
+
+    assert len(attempts) == 2
+    first, second = attempts
+    assert second == [first[0], "-R", *first[1:]]
+
+
 def test_different_toolchains_create_distinct_environments(tmp_path, monkeypatch):
     manager, _calls = manager_with_fake_lake(tmp_path / "shared", monkeypatch)
     first = manager.prepare(write_project(tmp_path / "src-a"), tmp_path / "job-a")
