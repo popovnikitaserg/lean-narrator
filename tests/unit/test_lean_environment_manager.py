@@ -73,6 +73,14 @@ def manager_with_fake_lake(shared: Path, monkeypatch, *, fail_build: bool = Fals
         if command[0] == "git":
             if command[1] == "init":
                 (Path(command[2]) / ".git").mkdir(parents=True, exist_ok=True)
+            elif command[1] == "clone":
+                source, destination = map(Path, command[-2:])
+                destination.mkdir()
+                if "--bare" not in command:
+                    (destination / ".git").mkdir()
+                (destination / ".locked-rev").write_text(
+                    (source / ".locked-rev").read_text(encoding="utf-8"), encoding="utf-8",
+                )
             elif "fetch" in command:
                 package_dir = Path(command[2])
                 (package_dir / ".locked-rev").write_text(command[-1], encoding="utf-8")
@@ -219,6 +227,10 @@ def test_missing_package_reconfigures_lake_before_build(tmp_path, monkeypatch, r
     attempts = []
 
     def run(command, project, **options):
+        if "translate-config" in command:
+            if any(option.endswith("/packages/mathlib") for option in command):
+                raise PipelineError("error: configuration file is missing a `package` declaration")
+            return ""
         if "cache" in command:
             attempts.append(command)
             if len(attempts) == 1 or not reconfigured:
@@ -233,13 +245,39 @@ def test_missing_package_reconfigures_lake_before_build(tmp_path, monkeypatch, r
         assert environment.mathlib_cache_warning is None
         assert count_calls(calls, ["build"]) == 1
     else:
-        with pytest.raises(PipelineError, match=r"конфигурацию.*project"):
+        with pytest.raises(PipelineError, match=r"packages/mathlib/lakefile.toml"):
             manager.prepare(source, tmp_path / "job")
         assert count_calls(calls, ["build"]) == 0
 
     assert len(attempts) == 2
     first, second = attempts
     assert second == [first[0], "-R", *first[1:]]
+
+
+@pytest.mark.parametrize("from_legacy_environment", [False, True])
+def test_git_sources_reused_across_different_manifests(tmp_path, monkeypatch, from_legacy_environment):
+    manager, calls = manager_with_fake_lake(tmp_path / "shared", monkeypatch)
+    first = manager.prepare(write_project(tmp_path / "first"), tmp_path / "job-a")
+    if from_legacy_environment:
+        for cache in manager.package_sources_dir.iterdir():
+            manager._remove_tree(cache)
+
+    source = write_project(tmp_path / "second")
+    lockfile = source / "lake-manifest.json"
+    manifest = json.loads(lockfile.read_text())
+    manifest["packages"].append({
+        "name": "Other", "type": "git", "url": "https://example.invalid/other.git", "rev": REV_A,
+    })
+    lockfile.write_text(json.dumps(manifest), encoding="utf-8")
+    second = manager.prepare(source, tmp_path / "job-b")
+
+    assert first.fingerprint != second.fingerprint
+    assert second.manifest == manifest
+    fetches = [cmd for cmd in calls if "fetch" in cmd]
+    assert len(fetches) == 2
+    assert Path(fetches[-1][2]).name == "Other"
+    assert manager._git_head(second.root / "packages" / "mathlib") == REV_A
+    assert manager._git_head(second.root / "packages" / "Other") == REV_A
 
 
 def test_different_toolchains_create_distinct_environments(tmp_path, monkeypatch):
@@ -293,6 +331,7 @@ def test_failed_build_does_not_publish_partial_environment(tmp_path, monkeypatch
         manager.prepare(source, tmp_path / "job")
 
     assert not list(manager.environments_dir.glob("*"))
+    assert len(list(manager.package_sources_dir.iterdir())) == 1
 
 
 def test_gc_preserves_active_environment_then_removes_expired_one(tmp_path, monkeypatch):

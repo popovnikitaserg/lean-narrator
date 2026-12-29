@@ -15,6 +15,7 @@ from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from typing import Iterator, Sequence
 from urllib.parse import urlparse
 
@@ -33,6 +34,14 @@ def _is_mathlib_module(name: str) -> bool:
 
 def _missing_lake_package(error: PipelineError) -> bool:
     return "configuration file is missing a package declaration" in str(error).replace("`", "")
+
+
+def _git_source(package: dict) -> tuple[str, str] | None:
+    source = package.get("source")
+    source = source if isinstance(source, dict) else package
+    if source.get("type") == "git":
+        return str(source.get("url") or ""), str(package.get("rev") or "").lower()
+    return None
 
 
 @dataclass(frozen=True)
@@ -59,6 +68,7 @@ class LeanEnvironmentManager:
         self.command_timeout = command_timeout or settings.job_timeout
         self.toolchains_dir = self.shared_root / "toolchains"
         self.environments_dir = self.shared_root / "environments"
+        self.package_sources_dir = self.shared_root / "package-sources"
         self.mathlib_cache_dir = self.shared_root / "mathlib-cache"
         self.lake_artifact_cache_dir = self.shared_root / "lake-artifact-cache"
         self.locks_dir = self.shared_root / "locks"
@@ -66,6 +76,7 @@ class LeanEnvironmentManager:
         for directory in (
             self.toolchains_dir,
             self.environments_dir,
+            self.package_sources_dir,
             self.mathlib_cache_dir,
             self.lake_artifact_cache_dir,
             self.locks_dir,
@@ -428,7 +439,7 @@ class LeanEnvironmentManager:
                 return False
             if package_path.stat().st_mode & 0o222:
                 return False
-            expected_rev = str(package.get("rev") or "")
+            expected_rev = str(package.get("rev") or "").lower()
             if expected_rev:
                 if not (package_path / ".git").exists():
                     return False
@@ -491,6 +502,100 @@ class LeanEnvironmentManager:
                 progress.note("Повторная загрузка конфигурации Lake из исходников (lake -R)")
             self._run([command[0], "-R", *command[1:]], project, progress=progress)
 
+    def _publish_package_source(
+        self, checkout: Path, cache: Path, revision: str, project: Path,
+        *, progress: AnalysisProgress | None = None,
+    ) -> None:
+        staging = cache.with_suffix(".tmp")
+        self._remove_tree(staging)
+        try:
+            self._run(
+                ["git", "clone", "--bare", "--local", "--no-hardlinks", str(checkout), str(staging)],
+                project, progress=progress,
+            )
+            if self._git_head(staging) != revision:
+                raise PipelineError("Git source cache does not match the locked commit")
+            os.replace(staging, cache)
+        finally:
+            self._remove_tree(staging)
+
+    def _seed_package_source(
+        self, source: tuple[str, str], cache: Path, project: Path,
+        *, progress: AnalysisProgress | None = None,
+    ) -> None:
+        for environment in sorted(self.environments_dir.iterdir()):
+            if not re.fullmatch(r"[a-f0-9]{64}", environment.name) or not environment.is_dir():
+                continue
+            try:
+                lock = self._file_lock(f"environment-{environment.name}", shared=True, blocking=False)
+                with lock:
+                    manifest = json.loads((environment / "manifest.json").read_text(encoding="utf-8"))
+                    for package in manifest.get("packages", []):
+                        if not isinstance(package, dict) or _git_source(package) != source:
+                            continue
+                        name = package.get("name")
+                        if not isinstance(name, str) or Path(name).name != name or name in {"", ".", ".."}:
+                            continue
+                        checkout = environment / "packages" / name
+                        if (checkout / ".git").is_dir() and self._git_head(checkout) == source[1]:
+                            self._publish_package_source(checkout, cache, source[1], project, progress=progress)
+                            return
+            except (FileNotFoundError, BlockingIOError, json.JSONDecodeError):
+                continue
+
+    def _materialize_git_package(
+        self, destination: Path, source: tuple[str, str], project: Path,
+        *, progress: AnalysisProgress | None = None,
+    ) -> None:
+        url, revision = source
+        key = self._sha256(self._canonical_json([url, revision]))
+        cache = self.package_sources_dir / key
+        with self._file_lock(f"package-source-{key}", progress=progress):
+            cached = cache.is_dir() and self._git_head(cache) == revision
+            if not cached:
+                self._remove_tree(cache)
+            if (destination / ".git").is_dir() and self._git_head(destination) == revision:
+                if not cached:
+                    self._publish_package_source(destination, cache, revision, project, progress=progress)
+                return
+            self._remove_tree(destination)
+            if not cached:
+                self._seed_package_source(source, cache, project, progress=progress)
+            if cache.is_dir():
+                if progress:
+                    progress.note(f"{destination.name}: Git-кэш, {revision[:12]}")
+                self._run(
+                    ["git", "clone", "--local", "--no-hardlinks", str(cache), str(destination)],
+                    project, progress=progress,
+                )
+                self._run(
+                    ["git", "-C", str(destination), "remote", "set-url", "origin", url],
+                    project, progress=progress,
+                )
+            else:
+                if progress:
+                    progress.note(f"{destination.name}: загрузка Git, {revision[:12]}")
+                self._run(["git", "init", str(destination)], project, progress=progress)
+                self._run(
+                    ["git", "-C", str(destination), "remote", "add", "origin", url],
+                    project, progress=progress,
+                )
+                self._run(
+                    ["git", "-C", str(destination), "fetch", *(["--progress"] if progress else []),
+                     "--depth", "1", "origin", revision],
+                    project, progress=progress,
+                )
+                self._run(
+                    ["git", "-C", str(destination), "checkout", "--detach", "FETCH_HEAD"],
+                    project, progress=progress,
+                )
+            if self._git_head(destination) != revision:
+                raise PipelineError(
+                    f"{destination.name}: checkout does not match the locked commit in lake-manifest.json"
+                )
+            if not cache.is_dir():
+                self._publish_package_source(destination, cache, revision, project, progress=progress)
+
     def _materialize_locked_packages(
         self, project: Path, manifest: dict, *, progress: AnalysisProgress | None = None,
     ) -> Path:
@@ -503,43 +608,58 @@ class LeanEnvironmentManager:
             if Path(name).name != name or name in {".", ".."} or Path(name).is_absolute():
                 raise PipelineError(f"Недопустимое имя Lake dependency: {name!r}")
             destination = package_dir / name
-            revision = str(package.get("rev") or "")
-            if destination.is_dir():
-                if revision and (destination / ".git").exists():
-                    if self._git_head(destination) == revision:
-                        continue
-                self._remove_tree(destination)
-            source = package.get("source")
-            source_data = source if isinstance(source, dict) else package
-            if source_data.get("type") != "git":
+            source = _git_source(package)
+            if source is None:
                 raise PipelineError(
                     f"Зависимость {name} не является закреплённым Git-пакетом; "
                     "этот вид Lake dependency пока нельзя безопасно разделить."
                 )
-            url = str(source_data.get("url") or "")
+            url, revision = source
             if not re.fullmatch(r"[0-9a-fA-F]{40}|[0-9a-fA-F]{64}", revision):
                 raise PipelineError(f"{name}: lake-manifest.json не задаёт точный commit SHA")
             parsed = urlparse(url)
             if not (parsed.scheme in {"https", "http", "ssh", "git"} or url.startswith("git@")):
                 raise PipelineError(f"{name}: unsupported git source in Lake manifest")
-            if not revision:
-                raise PipelineError(f"{name}: lake-manifest.json не задаёт точный commit")
-            self._run(["git", "init", str(destination)], project, progress=progress)
-            self._run(["git", "-C", str(destination), "remote", "add", "origin", url], project, progress=progress)
-            self._run(
-                ["git", "-C", str(destination), "fetch", *(["--progress"] if progress else []),
-                 "--depth", "1", "origin", revision],
-                project, progress=progress,
-            )
-            self._run(
-                ["git", "-C", str(destination), "checkout", "--detach", "FETCH_HEAD"],
-                project, progress=progress,
-            )
-            if self._git_head(destination) != revision:
-                raise PipelineError(
-                    f"{name}: fetched revision does not match the locked commit in lake-manifest.json"
-                )
+            self._materialize_git_package(destination, source, project, progress=progress)
         return package_dir
+
+    def _find_invalid_lakefile(
+        self, project: Path, manifest: dict, packages: Path,
+    ) -> str | None:
+        configs: list[tuple[Path, str | None]] = [(project, None)]
+        for package in manifest.get("packages", []):
+            source = package.get("source")
+            source = source if isinstance(source, dict) else package
+            checkout = (packages / package["name"]).resolve()
+            package_root = (checkout / (source.get("subDir") or ".")).resolve()
+            if not package_root.is_relative_to(checkout):
+                continue
+            config_file = package.get("configFile")
+            if config_file and not (package_root / config_file).resolve().is_relative_to(package_root):
+                continue
+            configs.append((package_root, config_file))
+
+        deadline = time.monotonic() + min(60, self.command_timeout)
+        with TemporaryDirectory(prefix="lake-config-") as directory:
+            for i, (package_root, config_file) in enumerate(configs):
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    break
+                options = [f"--dir={package_root}"]
+                if config_file:
+                    options.append(f"--file={config_file}")
+                try:
+                    self._run(
+                        [settings.lake_executable, "-R", *options, "translate-config", "toml",
+                         str(Path(directory) / f"{i}.toml")],
+                        project, timeout=min(10, max(1, int(remaining))),
+                    )
+                except PipelineError as exc:
+                    if _missing_lake_package(exc) or "package configuration has errors" in str(exc):
+                        if config_file is None:
+                            config_file = "lakefile.lean" if (package_root / "lakefile.lean").is_file() else "lakefile.toml"
+                        return f"{package_root / config_file}\n{exc}"
+        return None
 
     def _build_environment(
         self,
@@ -569,6 +689,9 @@ class LeanEnvironmentManager:
                 except PipelineError as exc:
                     detail = str(exc)
                     if _missing_lake_package(exc) or "package configuration has errors" in detail:
+                        invalid_file = self._find_invalid_lakefile(project, manifest, package_source)
+                        if invalid_file:
+                            detail = invalid_file
                         raise PipelineError(
                             f"Lake не смог загрузить конфигурацию проекта или зависимости в {project}. "
                             f"Проверьте объявления package в lakefile.lean или имя пакета в lakefile.toml.\n{detail}"

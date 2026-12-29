@@ -171,6 +171,7 @@ curl -X POST http://127.0.0.1:8000/api/v1/analyses \
 shared/lean/
   toolchains/             # elan toolchains и метаданные их установки
   environments/<hash>/    # закреплённые пакеты, manifest и metadata
+  package-sources/<hash>/ # Git-исходники по URL и точному commit SHA
   mathlib-cache/           # официальный MATHLIB_CACHE_DIR (.ltar cache)
   lake-artifact-cache/     # Lake LAKE_ARTIFACT_CACHE
   locks/                   # межпроцессные file locks
@@ -184,6 +185,10 @@ Fingerprint учитывает конкретный commit Mathlib, полный
 синтетический проект для одиночного `.lean`: его Mathlib pin явно задаётся
 `STANDALONE_MATHLIB_REVISION` (по умолчанию `v4.34.1`), toolchain —
 `STANDALONE_LEAN_TOOLCHAIN`.
+
+Git-исходники переиспользуются между окружениями с разными manifest, если совпадают
+URL и commit SHA. Кэш пополняется и из уже готовых окружений. Он хранит только
+Git-репозиторий; рабочие деревья и артефакты сборки остаются раздельными.
 
 Пакеты первого окружения подготавливаются один раз, Mathlib cache загружается
 официальной командой `lake exe cache get` в `MATHLIB_CACHE_DIR`. Затем dependency
