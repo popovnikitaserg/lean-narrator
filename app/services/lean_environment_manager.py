@@ -94,8 +94,27 @@ class LeanEnvironmentManager:
             fcntl.flock(descriptor, fcntl.LOCK_UN)
             os.close(descriptor)
 
+    @staticmethod
+    def _find_elan() -> str | None:
+        configured = os.path.expanduser(settings.elan_executable)
+        executable = shutil.which(configured)
+        if executable or configured != "elan":
+            return executable
+        homes = [Path.home() / ".elan"]
+        if elan_home := os.environ.get("ELAN_HOME"):
+            homes.insert(0, Path(elan_home).expanduser())
+        for home in homes:
+            if executable := shutil.which(str(home / "bin" / "elan")):
+                return executable
+        return None
+
     def runtime_env(self) -> dict[str, str]:
         env = os.environ.copy()
+        if elan := self._find_elan():
+            elan_bin = str(Path(elan).absolute().parent)
+            path = env.get("PATH", os.defpath).split(os.pathsep)
+            if elan_bin not in path:
+                env["PATH"] = os.pathsep.join([*path, elan_bin])
         env.update({
             "ELAN_HOME": str(self.shared_root),
             "LEAN2GRAPH_CACHE_DIR": str(self.shared_root / "lean2graph-cache"),
@@ -138,11 +157,11 @@ class LeanEnvironmentManager:
         return output
 
     def _ensure_toolchain(self, toolchain: str) -> None:
-        elan = shutil.which(settings.elan_executable)
+        elan = self._find_elan()
         if elan is None:
             raise PipelineError(
-                "Не найден elan. Установите elan для поддержки изолированных "
-                "версий Lean или задайте ELAN_EXECUTABLE."
+                f"Не найден elan ({settings.elan_executable!r}). Установите elan "
+                "на машине, где запущен сервер, или задайте абсолютный путь в ELAN_EXECUTABLE."
             )
         safe = re.sub(r"[^A-Za-z0-9._-]", "-", toolchain)
         with self._file_lock(f"toolchain-{safe}"):

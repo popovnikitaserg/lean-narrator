@@ -11,6 +11,7 @@ from pathlib import Path
 import pytest
 
 from app.core.exceptions import PipelineError
+from app.core.config import settings
 from app.services.lean_environment_manager import LeanEnvironmentManager
 
 
@@ -124,6 +125,28 @@ def manager_with_fake_lake(shared: Path, monkeypatch, *, fail_build: bool = Fals
 
 def count_calls(calls: list[list[str]], suffix: list[str]) -> int:
     return sum(command[-len(suffix):] == suffix for command in calls)
+
+
+def test_finds_elan_outside_server_path(tmp_path, monkeypatch):
+    bin_dir = tmp_path / "home" / ".elan" / "bin"
+    bin_dir.mkdir(parents=True)
+    elan = bin_dir / "elan"
+    elan.touch(mode=0o755)
+    monkeypatch.setenv("HOME", str(tmp_path / "home"))
+    monkeypatch.setenv("PATH", str(tmp_path / "empty-path"))
+    monkeypatch.delenv("ELAN_HOME", raising=False)
+    monkeypatch.setattr(settings, "elan_executable", "elan")
+    manager = LeanEnvironmentManager(tmp_path / "shared")
+
+    assert manager._find_elan() == str(elan)
+    env = manager.runtime_env()
+    assert str(bin_dir) in env["PATH"].split(os.pathsep)
+    assert env["ELAN_HOME"] == str(manager.shared_root)
+
+    monkeypatch.setattr(settings, "elan_executable", "~/.elan/bin/elan")
+    assert manager._find_elan() == str(elan)
+    monkeypatch.setattr(settings, "elan_executable", str(tmp_path / "wrong-elan"))
+    assert manager._find_elan() is None
 
 
 def test_synthetic_project_detects_public_mathlib_imports(tmp_path, monkeypatch):

@@ -25,21 +25,39 @@
 ## Требования
 
 - Python 3.11+;
-- для локального запуска — `elan` (Lean toolchains устанавливаются отдельно и хранятся
-  в shared store); команды `lean` и `lake` предоставляются выбранным toolchain;
+- для локальной установки — `make`, `git` и `curl` (если `elan` ещё не установлен);
+  команды `lean` и `lake` предоставляются выбранным Lean toolchain;
 - Docker образ содержит `elan`, а устанавливаемые toolchains и зависимости живут в постоянном volume;
 - внешний API-ключ нужен только для опциональной LLM-полировки.
 
 ## Локальная установка
+
+Из корня репозитория подготовьте `elan`:
+
+```bash
+make setup
+```
+
+Команда использует уже установленный `elan` из `PATH`, `$ELAN_HOME/bin` или
+`~/.elan/bin`. Если его нет, установщик скачает `elan` в `$ELAN_HOME`
+(по умолчанию `~/.elan`) без `sudo` и изменения файлов профиля оболочки.
+Повторный запуск проверяет установленную версию. При первом анализе сервер
+устанавливает нужную версию Lean в общий каталог `SHARED_LEAN_DIR`.
+
+Затем подготовьте Python-окружение и запустите сервер:
 
 ```bash
 python3 -m venv .venv
 . .venv/bin/activate
 pip install -r requirements.txt
 pip install -e modules/lean-reader
-cp .env.example .env
+test -f .env || cp .env.example .env
 python -m uvicorn app.main:app --env-file .env --host 127.0.0.1 --port 8000
 ```
+
+Если `elan` находится в нестандартном каталоге, укажите абсолютный путь в
+`ELAN_EXECUTABLE` в `.env`. Для проверки этого же пути в setup вызовите
+`make setup ELAN_EXECUTABLE=/абсолютный/путь/к/elan`.
 
 Swagger UI: `http://127.0.0.1:8000/docs`.
 
@@ -210,7 +228,7 @@ Lake path dependencies пока не публикуются в shared store: д�
 - `Повреждённый ZIP-архив` — вход не является допустимым ZIP.
 - `Архив содержит небезопасный путь` — обнаружен абсолютный путь или `..`.
 - `Lean Reader завершился с ошибкой` — проверьте лог build и project toolchain.
-- `elan` / toolchain error — проверьте доступность elan и сеть для первой установки.
+- `elan` / toolchain error — выполните `make setup` и проверьте доступ к сети для установки toolchain.
 - missing `lake-manifest.json` при наличии Lake dependencies — добавьте lock-файл,
   чтобы версии не обновлялись автоматически.
 - cache get может быть недоступен; если возможно, анализатор попробует собрать
