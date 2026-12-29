@@ -706,7 +706,7 @@ class LeanEnvironmentManager:
             if package_source.is_symlink():
                 raise PipelineError("Lake packagesDir unexpectedly became a symlink during preparation")
             if package_source.exists():
-                shutil.move(str(package_source), str(staging / "packages"))
+                shutil.copytree(package_source, staging / "packages", symlinks=True)
             else:
                 (staging / "packages").mkdir()
             self._make_readonly(staging / "packages")
@@ -759,7 +759,7 @@ class LeanEnvironmentManager:
         workspace.mkdir(parents=True, exist_ok=True)
         project = workspace / "project"
         if project.exists():
-            shutil.rmtree(project)
+            self._remove_tree(project)
         is_file, standalone = self._prepare_project_copy(source, project)
         imports = self._source_imports(project)
         if standalone:
@@ -811,16 +811,17 @@ class LeanEnvironmentManager:
                     project, fingerprint, manifest, toolchain, mathlib_revision, payload,
                     progress=progress,
                 )
-            packages_path = environment / "packages"
-            project_packages = self._package_dir(project, manifest)
-            project_packages.parent.mkdir(parents=True, exist_ok=True)
-            if project_packages.exists() or project_packages.is_symlink():
-                raise PipelineError(
-                    f"Обнаружен неожиданный packagesDir в изолированном workspace: {project_packages}"
-                )
-            project_packages.symlink_to(packages_path, target_is_directory=True)
-            if project_packages.resolve() != packages_path.resolve():
-                raise PipelineError("Lake packagesDir не ссылается на shared environment")
+            else:
+                # Another project can need modules absent from the shared snapshot.
+                project_packages = self._package_dir(project, manifest)
+                if project_packages.exists() or project_packages.is_symlink():
+                    raise PipelineError(
+                        f"Обнаружен неожиданный packagesDir в изолированном workspace: {project_packages}"
+                    )
+                if progress:
+                    progress.note("Подготовка локальной копии пакетов и артефактов Lake")
+                shutil.copytree(environment / "packages", project_packages, symlinks=True)
+                self._make_writable(project_packages)
             last_used = environment / ".last_used"
             last_used.touch()
 

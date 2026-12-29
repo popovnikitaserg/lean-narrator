@@ -189,10 +189,20 @@ def test_same_mathlib_environment_is_prepared_once_and_reused(tmp_path, monkeypa
     assert count_calls(calls, ["exe", "cache", "get", "Mathlib.Data.Nat.Basic"]) == 1
     assert count_calls(calls, ["build"]) == 1
     assert count_calls(calls, ["fetch", "--depth", "1", "origin", REV_A]) == 1
-    assert (environment_b.project_dir / ".lake/packages").is_symlink()
-    assert (environment_b.project_dir / ".lake/packages").resolve() == (
-        environment_a.root / "packages"
-    ).resolve()
+    packages_a = environment_a.project_dir / ".lake/packages"
+    packages_b = environment_b.project_dir / ".lake/packages"
+    cached = environment_a.root / "packages"
+    for packages in (packages_a, packages_b):
+        assert not packages.is_symlink()
+        assert (packages / "mathlib/Mathlib.lean").read_text() == "-- shared\n"
+
+    rebuilt = packages_b / "mathlib/.lake/build/ir/Mathlib/Util/New.setup.json"
+    rebuilt.parent.mkdir(parents=True)
+    rebuilt.write_text("{}")
+    (packages_b / "mathlib/Mathlib.lean").write_text("-- changed\n")
+    assert (cached / "mathlib/Mathlib.lean").read_text() == "-- shared\n"
+    assert (packages_a / "mathlib/Mathlib.lean").read_text() == "-- shared\n"
+    assert not (cached / rebuilt.relative_to(packages_b)).exists()
 
 
 def test_different_mathlib_revisions_create_distinct_environments(tmp_path, monkeypatch):
