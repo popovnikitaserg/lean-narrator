@@ -7,7 +7,7 @@ from pathlib import Path
 from fastapi import APIRouter, UploadFile, File, Form, HTTPException
 
 from app.core.config import settings
-from app.core.exceptions import ValidationAppError
+from app.services.analysis_progress import LOG_NAME, read_log_tail
 from app.storage.database import SessionLocal
 from app.storage.models import Analysis
 from app.workers.analysis_worker import AnalysisWorker
@@ -78,4 +78,5 @@ def get_status(analysis_id: str):
             created_at=analysis.created_at,
             updated_at=analysis.updated_at,
             error=analysis.error,
+            log_tail=read_log_tail(settings.workspace_dir / analysis.id / LOG_NAME),
         )

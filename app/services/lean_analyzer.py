@@ -7,6 +7,7 @@ from pathlib import Path
 
 from app.core.config import settings
 from app.core.exceptions import PipelineError
+from app.services.analysis_progress import AnalysisProgress
 from app.services.lean_environment_manager import LeanEnvironmentManager
 
 
@@ -18,9 +19,14 @@ class LeanAnalyzerAdapter:
     def __init__(self) -> None:
         self.environments = LeanEnvironmentManager()
 
-    def analyze_project(self, project: Path, out: Path, declaration: str | None = None) -> dict:
+    def analyze_project(
+        self, project: Path, out: Path, declaration: str | None = None, *,
+        progress: AnalysisProgress | None = None,
+    ) -> dict:
         out.mkdir(parents=True, exist_ok=True)
-        environment = self.environments.prepare(project, out.parent / "lean-environment")
+        environment = self.environments.prepare(
+            project, out.parent / "lean-environment", progress=progress,
+        )
         command = [
             sys.executable, "-m", "lean2graph", "analyze", str(environment.project_dir),
             "--out", str(out),
@@ -34,14 +40,16 @@ class LeanAnalyzerAdapter:
         if declaration:
             command.extend(["--only-decl", declaration])
         try:
+            if progress:
+                progress.stage("lean_analysis", "Построение графов Lean Reader")
             with self.environments.lease(environment):
-                completed = subprocess.run(
-                    command,
-                    cwd=LEAN_READER,
-                    capture_output=True,
-                    text=True,
-                    timeout=settings.lean_reader_timeout,
-                    env=self.environments.runtime_env(),
+                options = {
+                    "cwd": LEAN_READER, "timeout": settings.lean_reader_timeout,
+                    "env": self.environments.runtime_env(),
+                }
+                completed = (
+                    progress.run(command, **options) if progress else
+                    subprocess.run(command, **options, capture_output=True, text=True)
                 )
         except subprocess.TimeoutExpired as exc:
             raise PipelineError(

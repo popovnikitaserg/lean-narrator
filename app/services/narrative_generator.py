@@ -9,6 +9,7 @@ from pathlib import Path
 
 from app.core.config import settings
 from app.core.exceptions import PipelineError
+from app.services.analysis_progress import AnalysisProgress
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -53,6 +54,7 @@ class NarrativeGeneratorAdapter:
         texts: Path | None = None,
         *,
         normalized_input: bool = False,
+        progress: AnalysisProgress | None = None,
     ) -> dict:
         out.mkdir(parents=True, exist_ok=True)
         if not normalized_input:
@@ -78,13 +80,10 @@ class NarrativeGeneratorAdapter:
         if settings.llm_api_key:
             env["ANTHROPIC_API_KEY"] = settings.llm_api_key
         try:
-            completed = subprocess.run(
-                command,
-                cwd=PROOF_NARRATOR,
-                capture_output=True,
-                text=True,
-                timeout=settings.job_timeout,
-                env=env,
+            options = {"cwd": PROOF_NARRATOR, "timeout": settings.job_timeout, "env": env}
+            completed = (
+                progress.run(command, **options) if progress else
+                subprocess.run(command, **options, capture_output=True, text=True)
             )
         except subprocess.TimeoutExpired as exc:
             raise PipelineError("Превышено время генерации нарратива") from exc

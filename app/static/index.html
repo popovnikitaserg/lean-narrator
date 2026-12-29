@@ -35,6 +35,11 @@
   .bar { height: 8px; background: #e6e8ec; border-radius: 4px; overflow: hidden; margin: 8px 0; }
   .bar > div { height: 100%; background: var(--accent); width: 0; transition: width .4s; }
   .err { color: var(--bad); white-space: pre-wrap; font-family: ui-monospace, monospace; font-size: 12px; }
+  .command-log { margin-top: 8px; font-size: 13px; }
+  .command-log summary { cursor: pointer; }
+  .command-log pre { max-height: 260px; overflow: auto; margin: 6px 0 0; padding: 8px;
+    background: var(--bg2); border: 1px solid var(--line); border-radius: 4px;
+    font: 12px/1.5 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
   .tabs { display: flex; gap: 4px; flex-wrap: wrap; border-bottom: 1px solid var(--line); margin-bottom: 12px; }
   .tabs button { background: none; color: #333; border: none; border-bottom: 2px solid transparent; border-radius: 0; padding: 6px 10px; }
   .tabs button.active { border-bottom-color: var(--accent); color: var(--accent); }
@@ -108,6 +113,10 @@
       <div class="bar"><div id="stBar"></div></div>
       <div id="stMsg" class="hint"></div>
       <div id="stErr" class="err"></div>
+      <details id="stLogBox" class="command-log" hidden open>
+        <summary>Вывод команд</summary>
+        <pre id="stLog" tabindex="0"></pre>
+      </details>
     </div>
     <div id="result">
       <div class="empty">Загрузите файл слева или откройте один из недавних запусков.</div>
@@ -119,7 +128,13 @@
 // ---------- настройки ----------
 const API = new URLSearchParams(location.search).get('api') || '';
 const AUD_TITLES = { school: 'Школьник', student: 'Студент', phd: 'PhD', combinatorics: 'Комбинаторик', algebra: 'Алгебраист' };
-const STAGES = { queued: 'В очереди', preparing: 'Подготовка', lean_analysis: 'Строим граф (Lean)', narrative_generation: 'Пишем текст', completed: 'Готово', failed: 'Ошибка' };
+const STAGES = {
+  queued: 'В очереди', preparing: 'Подготовка', project_preparation: 'Подготовка',
+  lean_toolchain: 'Установка Lean', lean_dependencies: 'Зависимости Lake',
+  mathlib_cache: 'Скачивание Mathlib', lean_build: 'Сборка Lake',
+  lean_analysis: 'Строим граф (Lean)', narrative_generation: 'Пишем текст',
+  completed: 'Готово', failed: 'Ошибка'
+};
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -171,6 +186,7 @@ function renderRecent() {
 
 // ---------- запуск и опрос статуса ----------
 let pollTimer = null;
+let pollVersion = 0;
 $('form').onsubmit = async (e) => {
   e.preventDefault();
   const f = $('file').files[0];
@@ -204,22 +220,36 @@ function showStatus(s, id) {
   $('stErr').innerHTML = !err ? '' : err.includes('\n')
     ? `<div class="first">${esc(last)}</div><details><summary>подробнее</summary>${esc(err)}</details>`
     : `<div class="first">${esc(err)}</div>`;
+  const log = $('stLog');
+  const text = s.log_tail || '';
+  $('stLogBox').hidden = !text;
+  if (log.textContent !== text) {
+    const atBottom = log.scrollHeight - log.scrollTop - log.clientHeight < 24;
+    log.textContent = text;
+    if (atBottom) log.scrollTop = log.scrollHeight;
+  }
 }
 
 async function track(id) {
   clearTimeout(pollTimer);
+  const version = ++pollVersion;
+  $('stLog').textContent = '';
+  $('stLogBox').hidden = true;
+  $('stLogBox').open = true;
   $('result').innerHTML = '<div class="empty">Ждём результат…</div>';
   const t0 = Date.now();
   const tick = async () => {
     try {
       const s = await (await api('/api/v1/analyses/' + id)).json();
+      if (version !== pollVersion) return;
       showStatus(s, id);
       if (s.status === 'completed') return loadResult(id);
       if (s.status === 'failed') { $('result').innerHTML = ''; return; }
-      const sec = Math.round((Date.now() - t0) / 1000);
+      const sec = Math.max(0, Math.round((Date.now() - (Date.parse(s.created_at) || t0)) / 1000));
       $('stMsg').textContent = (s.progress?.message || '') + ` · прошло ${sec} с`;
       pollTimer = setTimeout(tick, 1500);
     } catch (err) {
+      if (version !== pollVersion) return;
       showStatus({ status: 'failed', progress: { stage: 'failed', percent: 0 }, error: err.message }, id);
       $('result').innerHTML = '';
     }
@@ -415,7 +445,7 @@ function paneFiles() {
 renderRecent();
 const savedAnalysis = new URLSearchParams(location.search).get('analysis') || '';
 if (/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(savedAnalysis)) {
-  loadResult(savedAnalysis);
+  track(savedAnalysis);
 }
 api('/health').then(r => r.json()).then(j => {
     $('health').textContent = j.demo ? 'демо-сервер: Lean не запускается, берётся готовый граф' : 'сервер работает';

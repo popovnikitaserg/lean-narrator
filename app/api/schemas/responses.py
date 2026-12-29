@@ -14,4 +14,5 @@ class StatusResponse(BaseModel):
     created_at: str
     updated_at: str
     error: str | None = None
+    log_tail: str = ""
 

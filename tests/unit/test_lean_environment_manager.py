@@ -12,6 +12,7 @@ import pytest
 
 from app.core.exceptions import PipelineError
 from app.core.config import settings
+from app.services.analysis_progress import AnalysisProgress
 from app.services.lean_environment_manager import LeanEnvironmentManager
 
 
@@ -59,11 +60,11 @@ def write_project(
 
 def manager_with_fake_lake(shared: Path, monkeypatch, *, fail_build: bool = False):
     manager = LeanEnvironmentManager(shared, command_timeout=5)
-    monkeypatch.setattr(manager, "_ensure_toolchain", lambda _toolchain: None)
+    monkeypatch.setattr(manager, "_ensure_toolchain", lambda _toolchain, **_kwargs: None)
     calls: list[list[str]] = []
     lock = threading.Lock()
 
-    def run(command, cwd, timeout=None):
+    def run(command, cwd, timeout=None, *, progress=None):
         with lock:
             calls.append(list(command))
         if command[1:4] == ["exe", "cache", "get"]:
@@ -198,6 +199,17 @@ def test_different_mathlib_revisions_create_distinct_environments(tmp_path, monk
     )
     assert first.fingerprint != second.fingerprint
     assert first.root != second.root
+
+
+def test_cold_environment_reports_first_run_stages(tmp_path, monkeypatch):
+    manager, _ = manager_with_fake_lake(tmp_path / "shared", monkeypatch)
+    source = write_project(tmp_path / "source")
+    stages = []
+    progress = AnalysisProgress(tmp_path / "commands.log", lambda stage, _: stages.append(stage))
+    manager.prepare(source, tmp_path / "job", progress=progress)
+    assert stages == [
+        "lean_toolchain", "lean_dependencies", "lean_dependencies", "mathlib_cache", "lean_build",
+    ]
 
 
 def test_different_toolchains_create_distinct_environments(tmp_path, monkeypatch):

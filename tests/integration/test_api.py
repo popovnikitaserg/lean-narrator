@@ -1,6 +1,10 @@
-from fastapi.testclient import TestClient
+import shutil
+from contextlib import nullcontext
+from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock
+
+from fastapi.testclient import TestClient
 
 from app.core.pipeline import AnalysisPipeline
 from app.core.config import settings
@@ -44,9 +48,25 @@ def test_ready():
         response = client.get("/ready")
         assert response.status_code == 200
         assert response.json()["status"] in {"ready", "not_ready"}
-import shutil
-from pathlib import Path
 
+def test_running_analysis_status_includes_command_output(tmp_path, monkeypatch):
+    workspace = tmp_path / "example"
+    workspace.mkdir()
+    (workspace / "commands.log").write_text("Downloading Mathlib cache: 12%\n", encoding="utf-8")
+    analysis = SimpleNamespace(
+        id="example", status="building", stage="mathlib_cache", message="Downloading",
+        progress=25, error=None, created_at="2026-01-01", updated_at="2026-01-01",
+    )
+    monkeypatch.setattr(settings, "workspace_dir", tmp_path)
+    monkeypatch.setattr("app.api.routes.analyses.SessionLocal", lambda: nullcontext(
+        SimpleNamespace(get=lambda *_: analysis),
+    ))
+
+    response = TestClient(app).get("/api/v1/analyses/example")
+    assert response.status_code == 200
+    status = response.json()
+    assert status["progress"]["stage"] == "mathlib_cache"
+    assert status["log_tail"] == "Downloading Mathlib cache: 12%\n"
 
 
 def test_select_theorem_uses_saved_proof_and_reuses_narrative(tmp_path, monkeypatch):

@@ -20,6 +20,7 @@ from urllib.parse import urlparse
 
 from app.core.config import settings
 from app.core.exceptions import PipelineError
+from app.services.analysis_progress import AnalysisProgress
 
 
 _LEAN_IMPORT = re.compile(r"(?m)^[ \t]*(?:public\s+)?(?:meta\s+)?import\s+(?:all\s+)?([A-Za-z0-9_'.]+)")
@@ -80,7 +81,8 @@ class LeanEnvironmentManager:
 
     @contextmanager
     def _file_lock(
-        self, key: str, *, shared: bool = False, blocking: bool = True
+        self, key: str, *, shared: bool = False, blocking: bool = True,
+        progress: AnalysisProgress | None = None,
     ) -> Iterator[None]:
         path = self.locks_dir / f"{key}.lock"
         descriptor = os.open(path, os.O_CREAT | os.O_RDWR, 0o600)
@@ -88,7 +90,14 @@ class LeanEnvironmentManager:
         if not blocking:
             operation |= fcntl.LOCK_NB
         try:
-            fcntl.flock(descriptor, operation)
+            if progress and blocking:
+                try:
+                    fcntl.flock(descriptor, operation | fcntl.LOCK_NB)
+                except BlockingIOError:
+                    progress.note(f"Ожидание другой задачи ({key})")
+                    fcntl.flock(descriptor, operation)
+            else:
+                fcntl.flock(descriptor, operation)
             yield
         finally:
             fcntl.flock(descriptor, fcntl.LOCK_UN)
@@ -132,16 +141,13 @@ class LeanEnvironmentManager:
         cwd: Path,
         *,
         timeout: int | None = None,
+        progress: AnalysisProgress | None = None,
     ) -> str:
         try:
-            result = subprocess.run(
-                list(command),
-                cwd=cwd,
-                env=self.runtime_env(),
-                capture_output=True,
-                text=True,
-                timeout=timeout or self.command_timeout,
-                check=False,
+            options = {"cwd": cwd, "env": self.runtime_env(), "timeout": timeout or self.command_timeout}
+            result = (
+                progress.run(command, **options) if progress else
+                subprocess.run(command, **options, capture_output=True, text=True, check=False)
             )
         except subprocess.TimeoutExpired as exc:
             raise PipelineError(
@@ -153,10 +159,10 @@ class LeanEnvironmentManager:
         output = "\n".join(part for part in (result.stdout, result.stderr) if part).strip()
         if result.returncode:
             detail = output[-4000:] or f"exit code {result.returncode}"
-            raise PipelineError(f"{' '.join(command)} завершилась с ошибкой:\n{detail}")
+            raise PipelineError(f"Команда {Path(command[0]).name} завершилась с ошибкой:\n{detail}")
         return output
 
-    def _ensure_toolchain(self, toolchain: str) -> None:
+    def _ensure_toolchain(self, toolchain: str, *, progress: AnalysisProgress | None = None) -> None:
         elan = self._find_elan()
         if elan is None:
             raise PipelineError(
@@ -164,27 +170,11 @@ class LeanEnvironmentManager:
                 "на машине, где запущен сервер, или задайте абсолютный путь в ELAN_EXECUTABLE."
             )
         safe = re.sub(r"[^A-Za-z0-9._-]", "-", toolchain)
-        with self._file_lock(f"toolchain-{safe}"):
+        with self._file_lock(f"toolchain-{safe}", progress=progress):
             marker = self.toolchains_dir / f"{safe}.json"
-            env = self.runtime_env()
-            try:
-                result = subprocess.run(
-                    [elan, "toolchain", "install", toolchain],
-                    env=env,
-                    capture_output=True,
-                    text=True,
-                    timeout=self.command_timeout,
-                    check=False,
-                )
-            except subprocess.TimeoutExpired as exc:
-                raise PipelineError(f"Установка Lean toolchain {toolchain} превысила timeout") from exc
-            except OSError as exc:
-                raise PipelineError(f"Не удалось установить Lean toolchain {toolchain}: {exc}") from exc
-            if result.returncode:
-                detail = (result.stderr or result.stdout).strip()
-                raise PipelineError(
-                    f"Не удалось подготовить Lean toolchain {toolchain}: {detail[-3000:]}"
-                )
+            self._run(
+                [elan, "toolchain", "install", toolchain], self.shared_root, progress=progress,
+            )
             marker.write_text(
                 json.dumps(
                     {"toolchain": toolchain, "installed_at": self._now()},
@@ -274,7 +264,8 @@ class LeanEnvironmentManager:
         return manifest
 
     def _resolve_manifest(
-        self, project: Path, toolchain: str, *, generated_standalone: bool
+        self, project: Path, toolchain: str, *, generated_standalone: bool,
+        progress: AnalysisProgress | None = None,
     ) -> dict:
         path = self._manifest_path(project)
         if path.is_file():
@@ -306,7 +297,7 @@ class LeanEnvironmentManager:
             ))
         )
         resolution_file = self.resolutions_dir / f"{resolution_key}.json"
-        with self._file_lock(f"resolution-{resolution_key}"):
+        with self._file_lock(f"resolution-{resolution_key}", progress=progress):
             if resolution_file.is_file():
                 try:
                     manifest = json.loads(resolution_file.read_text(encoding="utf-8"))
@@ -319,7 +310,7 @@ class LeanEnvironmentManager:
                     )
                     return manifest
 
-            self._run([settings.lake_executable, "update"], project)
+            self._run([settings.lake_executable, "update"], project, progress=progress)
             if not path.is_file():
                 raise PipelineError("Lake update не создал lake-manifest.json")
             manifest = self._load_manifest(project)
@@ -478,7 +469,7 @@ class LeanEnvironmentManager:
             current_path.chmod(stat.S_IMODE(current_path.stat().st_mode) | 0o700)
         shutil.rmtree(path)
 
-    def _cache_get(self, project: Path) -> None:
+    def _cache_get(self, project: Path, *, progress: AnalysisProgress | None = None) -> None:
         imports = self._source_imports(project)
         modules = [
             name for name in imports
@@ -487,10 +478,10 @@ class LeanEnvironmentManager:
         command = [settings.lake_executable, "exe", "cache", "get"]
         if modules and "Mathlib" not in modules:
             command.extend(modules)
-        self._run(command, project)
+        self._run(command, project, progress=progress)
 
     def _materialize_locked_packages(
-        self, project: Path, manifest: dict
+        self, project: Path, manifest: dict, *, progress: AnalysisProgress | None = None,
     ) -> Path:
         package_dir = self._package_dir(project, manifest)
         package_dir.mkdir(parents=True, exist_ok=True)
@@ -522,15 +513,16 @@ class LeanEnvironmentManager:
                 raise PipelineError(f"{name}: unsupported git source in Lake manifest")
             if not revision:
                 raise PipelineError(f"{name}: lake-manifest.json не задаёт точный commit")
-            self._run(["git", "init", str(destination)], project)
-            self._run(["git", "-C", str(destination), "remote", "add", "origin", url], project)
+            self._run(["git", "init", str(destination)], project, progress=progress)
+            self._run(["git", "-C", str(destination), "remote", "add", "origin", url], project, progress=progress)
             self._run(
-                ["git", "-C", str(destination), "fetch", "--depth", "1", "origin", revision],
-                project,
+                ["git", "-C", str(destination), "fetch", *(["--progress"] if progress else []),
+                 "--depth", "1", "origin", revision],
+                project, progress=progress,
             )
             self._run(
                 ["git", "-C", str(destination), "checkout", "--detach", "FETCH_HEAD"],
-                project,
+                project, progress=progress,
             )
             if self._git_head(destination) != revision:
                 raise PipelineError(
@@ -546,22 +538,31 @@ class LeanEnvironmentManager:
         toolchain: str,
         mathlib_revision: str | None,
         payload: dict,
+        *,
+        progress: AnalysisProgress | None = None,
     ) -> Path:
         environment = self.environments_dir / fingerprint
         staging = self.environments_dir / f".{fingerprint}.{uuid.uuid4().hex}.tmp"
         cache_warning: str | None = None
         try:
             staging.mkdir(parents=True)
-            package_source = self._materialize_locked_packages(project, manifest)
+            if progress:
+                progress.stage("lean_dependencies", "Подготовка исходников зависимостей Lake")
+            package_source = self._materialize_locked_packages(project, manifest, progress=progress)
             if mathlib_revision:
+                if progress:
+                    progress.stage("mathlib_cache", "Скачивание готовых артефактов Mathlib")
                 try:
-                    with self._file_lock("mathlib-cache-download"):
-                        self._cache_get(project)
+                    with self._file_lock("mathlib-cache-download", progress=progress):
+                        self._cache_get(project, progress=progress)
                 except PipelineError as exc:
                     cache_warning = str(exc)
             toolchain_lock = self._sha256(toolchain.encode("utf-8"))[:16]
-            with self._file_lock(f"lake-artifacts-{toolchain_lock}"):
-                self._run([settings.lake_executable, "build"], project)
+            if progress:
+                message = "Кэш Mathlib недоступен. Сборка из исходников" if cache_warning else "Сборка Lake"
+                progress.stage("lean_build", message)
+            with self._file_lock(f"lake-artifacts-{toolchain_lock}", progress=progress):
+                self._run([settings.lake_executable, "build"], project, progress=progress)
             if package_source.is_symlink():
                 raise PipelineError("Lake packagesDir unexpectedly became a symlink during preparation")
             if package_source.exists():
@@ -610,7 +611,9 @@ class LeanEnvironmentManager:
             self._remove_tree(staging)
             raise
 
-    def prepare(self, source: Path, workspace: Path) -> LeanEnvironment:
+    def prepare(
+        self, source: Path, workspace: Path, *, progress: AnalysisProgress | None = None,
+    ) -> LeanEnvironment:
         source = source.resolve()
         workspace = workspace.resolve()
         workspace.mkdir(parents=True, exist_ok=True)
@@ -632,10 +635,19 @@ class LeanEnvironmentManager:
             toolchain_path.write_text(toolchain + "\n", encoding="utf-8")
         if not toolchain:
             raise PipelineError("Не удалось определить Lean toolchain")
-        self._ensure_toolchain(toolchain)
+        if progress:
+            progress.stage("lean_toolchain", f"Проверка и установка Lean: {toolchain}")
+        self._ensure_toolchain(toolchain, progress=progress)
 
+        if progress:
+            message = (
+                "Проверка зависимостей Lake, включая исходники Mathlib"
+                if any(_is_mathlib_module(name) for name in imports)
+                else "Проверка и загрузка зависимостей Lake"
+            )
+            progress.stage("lean_dependencies", message)
         manifest = self._resolve_manifest(
-            project, toolchain, generated_standalone=standalone or is_file
+            project, toolchain, generated_standalone=standalone or is_file, progress=progress,
         )
         has_mathlib = any(
             isinstance(package, dict) and package.get("name") == "mathlib"
@@ -649,14 +661,15 @@ class LeanEnvironmentManager:
 
         fingerprint, mathlib_revision, payload = self._fingerprint(toolchain, manifest)
         environment = self.environments_dir / fingerprint
-        with self._file_lock(f"environment-{fingerprint}"):
+        with self._file_lock(f"environment-{fingerprint}", progress=progress):
             for stale in self.environments_dir.glob(f".{fingerprint}.*.tmp"):
                 self._remove_tree(stale)
             if not self._verify_environment(environment, fingerprint, manifest):
                 if environment.exists():
                     self._remove_tree(environment)
                 self._build_environment(
-                    project, fingerprint, manifest, toolchain, mathlib_revision, payload
+                    project, fingerprint, manifest, toolchain, mathlib_revision, payload,
+                    progress=progress,
                 )
             packages_path = environment / "packages"
             project_packages = self._package_dir(project, manifest)

@@ -32,7 +32,7 @@ def _adapter_with_fake_reader(monkeypatch, tmp_path: Path, status: str, build_lo
     )
     adapter = object.__new__(LeanAnalyzerAdapter)
     adapter.environments = SimpleNamespace(
-        prepare=lambda *_args: environment,
+        prepare=lambda *_args, **_kwargs: environment,
         lease=lambda _environment: nullcontext(),
         runtime_env=lambda: {},
     )
