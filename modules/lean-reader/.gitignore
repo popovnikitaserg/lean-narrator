@@ -9,6 +9,7 @@ __pycache__/
 # Distribution / packaging
 .Python
 build/
+!/lean2graph/build/
 develop-eggs/
 dist/
 downloads/
